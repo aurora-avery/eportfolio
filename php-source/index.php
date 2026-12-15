@@ -147,7 +147,7 @@
 				
 				<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                     <div class="post-media wow fadeIn">
-                        <img src="images/https://1drv.ms/i/c/7d4e838bf1927634/Eb2Ac1fGCcpHmwWTdksnsLoB_nHk40ZmlXHnX2KgT6muPA?e=0rPK3V" alt="" class="img-fluid img-rounded"> 
+                        <img alt="Code editor showing my tennis match predictor in Python, with a terminal running the Streamlit app" class="img-fluid" height="800" loading="lazy" src="images/about-code.png" width="1200"> 
                     </div><!-- end media -->
                 </div><!-- end col -->
 			</div>
