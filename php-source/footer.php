@@ -6,7 +6,7 @@
                         <div class="widget-title">
                             <h3>Personal Interests</h3>
                         </div>
-                        <p>Building webpages, playing RPG video games, walks in nature, cooking</p>
+                        <p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
                         
                     </div><!-- end clearfix -->
                 </div><!-- end col -->
