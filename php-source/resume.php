@@ -72,7 +72,7 @@
         <br>
 		<h1>Education: </h1>
 		
-		<p>Henry Ford College, Expected Graduation: 2027 - Associate of Science, Computer Science</p>
+		<p>Henry Ford College, Expected Graduation: May 2028 - Associate of Science, Computer Science</p>
 		
         <br>
 		<h1>Experience: </h1>
@@ -81,10 +81,10 @@
         <p>Technical Co-op - Energy Gas Business Relationship Management</p>
         <p>June 2026 - Present</p>
         <ul>
-            <li>Maintain operational visability of the EG-BRM ServiceNow ticket dashboard, escalating
-                work-stoppage issues for immediate attention and proactively following up on aging ticets 
+            <li>Maintain operational visibility of the EG-BRM ServiceNow ticket dashboard, escalating
+                work-stoppage issues for immediate attention and proactively following up on aging tickets 
                 to maintain documented progress and prevent extended periods of inactivity. </li>
-            <li>Own day-today Networking POC coordination, ensuring relevant stakeholders
+            <li>Own day-to-day Networking POC coordination, ensuring relevant stakeholders
                 receive timely information regarding network updates, maintenance, issues, and required actions. </li>
             <li>Maintain oversight of VRA expirations and new VRA needs, coordinating with 
                 project leaders to initiate or renew VRAs and prevent gaps in project requirements. </li>
@@ -111,10 +111,11 @@
 		</ul>
 
         <br>
-		<h1>Certificatons: </h1>
+		<h1>Certifications: </h1>
         	<ul>
             <li>IBM certificate for Prompt Engineering</li>
             <li>Electric Minds Mentorship - certificate from DTE Energy & Infosys</li>
+<li>CodePath WEB 101: Intro to Web Development - certificate (<a href="https://aurora-avery.github.io/AAvery_WEB101/" target="_blank" rel="noopener">see the site I built in the program</a>)</li>
 		</ul>
 
 		

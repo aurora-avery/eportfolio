@@ -10,7 +10,7 @@
 
 <body>
 
-     <h1>Tuition Calculator - Fall 2025 Semester</h1>
+     <h1>Tuition Calculator - Winter & Summer 2027 Semesters</h1>
 
      <form action="tuition2.php" method="post">
 

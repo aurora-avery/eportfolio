@@ -3,9 +3,7 @@
 <body>
 <?php
 $servername = "localhost";
-$username = "YOUR_DB_USER";
-$password = "YOUR_DB_PASSWORD";
-$database = "YOUR_DB_NAME";
+// Database login removed: this ran on the college server and is not used by the static site.
 try {
  $conn = new PDO("mysql:host=$servername;dbname=$database", $username, $password);
  $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
