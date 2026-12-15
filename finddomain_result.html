@@ -1,0 +1,3 @@
+<div id="domain"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('domain');const e=(q.get('email')||'').slice(0,25);
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){el.innerHTML='<p>Invalid email address. Please go back and re-enter.</p>';return}
+const d=e.split('@').pop();el.innerHTML=d==='hawkmail.hfcc.edu'?'<p>Your email address comes from the correct domain name: hawkmail.hfcc.edu</p>':'<p>Your email address did not come from the correct domain name.</p>';})();</script>

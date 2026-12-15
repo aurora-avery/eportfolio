@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Date and Time Calculations</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        ol {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        li {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<h1>Time Calculations</h1>
+<ol>
+<li hidden="" id="li-daysto"></li><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const m=document.getElementById('li-daysto');const add=h=>m.insertAdjacentHTML('beforebegin',h);const now=new Date();const day=86400000;const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const tom=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);add(`<li>Minutes left in the current day: <strong>${Math.floor((tom-now)/60000)}</strong></li>`);
+const el=new Date(2028,10,7);if(now>el)add('<li>Election Day (Nov 7, 2028) has already passed.</li>');else add(`<li>Days until Election Day (Nov 7 2028): <strong>${Math.floor((el-now)/day)}</strong></li>`);
+const tg=y=>{const d=new Date(y,10,1);const off=(4-d.getDay()+7)%7;return new Date(y,10,1+off+21)};let y=now.getFullYear();let t=tg(y);if(t<now){y++;t=tg(y)}
+add(`<li>Days until Thanksgiving (${y}): <strong>${Math.floor((t-now)/day)}</strong></li>`);
+add(`<li>Days until New Year: <strong>${Math.floor((new Date(now.getFullYear()+1,0,1)-now)/day)}</strong></li>`);})();</script>
+</ol>
+</body>
+</html>

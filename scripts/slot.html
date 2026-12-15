@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Buffalo-Style Slot Machine (Demo Only)</title>
+<style>
+    body {
+        background: #4b2600;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: gold;
+        text-shadow: 2px 2px 4px #000;
+    }
+
+    #game {
+        display: none;
+        margin-top: 20px;
+    }
+
+    #reels {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 25px 0;
+    }
+
+    .reel {
+        width: 90px;
+        height: 90px;
+        background: #000;
+        border: 3px solid gold;
+        border-radius: 10px;
+        font-size: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #balance, #message {
+        font-size: 20px;
+        margin: 10px 0;
+    }
+
+    #spinBtn {
+        padding: 10px 20px;
+        font-size: 20px;
+        background: gold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        color: #000;
+        margin-bottom: 15px;
+    }
+
+    #spinBtn:disabled {
+        opacity: 0.5;
+    }
+
+    #startArea input {
+        padding: 10px;
+        font-size: 18px;
+        width: 150px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    #startBtn {
+        padding: 10px 20px;
+        background: orange;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* --- Legend styles --- */
+    #legend {
+        margin-top: 20px;
+        background: rgba(0,0,0,0.4);
+        border: 2px solid gold;
+        padding: 15px;
+        border-radius: 10px;
+        width: 60%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+    #legend h2 {
+        text-align: center;
+        color: gold;
+        margin-top: 0;
+    }
+    #legend ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.5em;
+    }
+    #legend li span.symbol {
+        font-size: 28px;
+        vertical-align: middle;
+        margin-right: 8px;
+    }
+</style>
+</head>
+<body>
+<h1>Buffalo-Style Slot Machine (Demo)</h1>
+<div id="startArea">
+<p>Enter starting credits:</p>
+<input id="startingCredits" min="1" placeholder="e.g. 100" type="number"/>
+<br/>
+<button id="startBtn">Start Game</button>
+</div>
+<div id="game">
+<div id="balance"></div>
+<div id="reels">
+<div class="reel" id="r1">?</div>
+<div class="reel" id="r2">?</div>
+<div class="reel" id="r3">?</div>
+<div class="reel" id="r4">?</div>
+<div class="reel" id="r5">?</div>
+</div>
+<button id="spinBtn">SPIN (Cost: 5 credits)</button>
+<div id="message"></div>
+<!-- █████ PAYOUT LEGEND █████ -->
+<div id="legend">
+<h2>Payout Legend</h2>
+<ul>
+<li><span class="symbol">🦬</span>3 Buffalo = 45 credits</li>
+<li><span class="symbol">🦬</span>4 Buffalo = 60 credits</li>
+<li><span class="symbol">🦬</span>5 Buffalo = 75 credits</li>
+<br/>
+<li>⭐ Any other symbol:</li>
+<li>3 of a kind = 15 credits</li>
+<li>4 of a kind = 20 credits</li>
+<li>5 of a kind = 25 credits</li>
+</ul>
+</div>
+</div>
+<script>
+const symbols = ["🦬", "🦅", "🐺", "🐃", "🌙", "A", "K", "Q", "J"];
+let balance = 0;
+
+document.getElementById("startBtn").onclick = () => {
+    const val = parseInt(document.getElementById("startingCredits").value);
+    if (isNaN(val) || val <= 0) {
+        alert("Enter a valid starting amount.");
+        return;
+    }
+
+    balance = val;
+    document.getElementById("balance").innerText = "Credits: " + balance;
+    document.getElementById("startArea").style.display = "none";
+    document.getElementById("game").style.display = "block";
+};
+
+document.getElementById("spinBtn").onclick = spin;
+
+function spin() {
+    if (balance < 5) {
+        document.getElementById("message").innerText = "Not enough credits!";
+        return;
+    }
+
+    balance -= 5;
+    document.getElementById("balance").innerText = "Credits: " + balance;
+
+    const reelElems = [
+        document.getElementById("r1"),
+        document.getElementById("r2"),
+        document.getElementById("r3"),
+        document.getElementById("r4"),
+        document.getElementById("r5")
+    ];
+
+    reelElems.forEach((reel, i) => {
+        reel.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        reel.style.opacity = 0.4;
+        setTimeout(() => {
+            reel.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            reel.style.opacity = 1;
+        }, 300 + (i * 150));
+    });
+
+    setTimeout(() => finalizeSpin(reelElems), 1000);
+}
+
+function finalizeSpin(reels) {
+    const result = reels.map(r => {
+        const sym = symbols[Math.floor(Math.random() * symbols.length)];
+        r.innerText = sym;
+        return sym;
+    });
+
+    const winAmount = calculateWin(result);
+    balance += winAmount;
+
+    if (winAmount > 0) {
+        document.getElementById("message").innerText = "WIN! +" + winAmount + " credits";
+    } else {
+        document.getElementById("message").innerText = "No win.";
+    }
+
+    document.getElementById("balance").innerText = "Credits: " + balance;
+}
+
+function calculateWin(arr) {
+    const counts = {};
+    arr.forEach(s => counts[s] = (counts[s] || 0) + 1);
+
+    let win = 0;
+
+    // Buffalo payouts
+    if (counts["🦬"] >= 3) {
+        win += counts["🦬"] * 15;  
+    }
+
+    // Other symbols
+    for (const sym in counts) {
+        if (sym !== "🦬" && counts[sym] >= 3) {
+            win += counts[sym] * 5;
+        }
+    }
+
+    return win;
+}
+</script>
+</body>
+</html>

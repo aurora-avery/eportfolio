@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>3D Solar System - Three.js (No Build)</title>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #060b21 0%, #02030b 45%, #000000 100%);
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, -system-ui, sans-serif;
+      color: #e5e7eb;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      display: block;
+    }
+
+    #hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      padding: 10px 14px;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 253, 0.35);
+      font-size: 12px;
+      line-height: 1.5;
+      pointer-events: none;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.65);
+      z-index: 10;
+    }
+
+    #hud h1 {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0 0 4px 0;
+      font-weight: 500;
+    }
+
+    #hud .hint {
+      opacity: 0.8;
+    }
+
+    #hud .planet-hint {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      opacity: 0.9;
+    }
+
+    #hud .tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 253, 0.35);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #9ca3af;
+    }
+
+    #hud #focusLabel {
+      margin-top: 4px;
+      color: #a5b4fc;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="hud">
+<h1>Solar System • 3D - use mouse wheel and button to move system around)</h1>
+<div class="hint">
+      Drag to orbit • Scroll to zoom • Right-click to pan<br/>
+      Stylized scale &amp; speed (for fun, not astronomy homework).
+    </div>
+<div class="planet-hint">
+<div class="tag">☼ Sun</div>
+<div class="tag">☿ Mercury</div>
+<div class="tag">♀ Venus</div>
+<div class="tag">⊕ Earth + Moon</div>
+<div class="tag">♂ Mars</div>
+<div class="tag">♃ Jupiter</div>
+<div class="tag">♄ Saturn</div>
+</div>
+<div id="focusLabel"></div>
+</div>
+<!-- Three.js (classic, global THREE) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<!-- OrbitControls attaches to THREE.OrbitControls in this version -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+    // --- Renderer ---
+    const canvas = document.getElementById("scene");
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true
+    });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+
+    // --- Scene & Camera ---
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x000000, 0.0012);
+
+    const camera = new THREE.PerspectiveCamera(
+      60,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      4000
+    );
+    camera.position.set(-120, 80, 180);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.rotateSpeed = 0.4;
+    controls.zoomSpeed = 0.6;
+    controls.minDistance = 40;
+    controls.maxDistance = 800;
+    controls.target.set(0, 0, 0);
+
+    // --- Lights ---
+    scene.add(new THREE.AmbientLight(0x222233, 0.7));
+
+    const sunLight = new THREE.PointLight(0xffffff, 3.2, 0, 2);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(1024, 1024);
+    scene.add(sunLight);
+
+    // --- Starfield ---
+    (function createStarfield() {
+      const starCount = 5000;
+      const positions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount * 3; i += 3) {
+        const r = 800 + Math.random() * 1000;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        positions[i] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i + 1] = r * Math.sin(phi) * Math.sin(theta);
+        positions[i + 2] = r * Math.cos(phi);
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 1.2,
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.9
+      });
+
+      const stars = new THREE.Points(geometry, material);
+      scene.add(stars);
+    })();
+
+    // --- Sun & Glow ---
+    const sunGeo = new THREE.SphereGeometry(12, 64, 64);
+    const sunMat = new THREE.MeshStandardMaterial({
+      color: 0xffdd66,
+      emissive: 0xffaa33,
+      emissiveIntensity: 2.2,
+      roughness: 0.25,
+      metalness: 0.1
+    });
+    const sun = new THREE.Mesh(sunGeo, sunMat);
+    scene.add(sun);
+    sunLight.position.copy(sun.position);
+
+    const glowGeo = new THREE.SphereGeometry(14.5, 48, 48);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0xffdd88,
+      transparent: true,
+      opacity: 0.10,
+      blending: THREE.AdditiveBlending
+    });
+    const sunGlow = new THREE.Mesh(glowGeo, glowMat);
+    scene.add(sunGlow);
+
+    // --- Planet Setup ---
+    const planets = [];
+    const focusLabel = document.getElementById("focusLabel");
+
+    function createOrbitRing(distance, color) {
+      const ringGeo = new THREE.RingGeometry(distance - 0.15, distance + 0.15, 180);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: color || 0x222638,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.33
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      scene.add(ring);
+    }
+
+    function createPlanet(config) {
+      const {
+        name,
+        radius,
+        distance,
+        color,
+        orbitSpeed,
+        rotationSpeed,
+        hasRings,
+        ringColor
+      } = config;
+
+      const pivot = new THREE.Object3D();
+      scene.add(pivot);
+
+      const geo = new THREE.SphereGeometry(radius, 48, 48);
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.9,
+        metalness: 0.05
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.x = distance;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      pivot.add(mesh);
+
+      if (hasRings) {
+        const ringGeo = new THREE.RingGeometry(radius * 1.6, radius * 3.0, 72);
+        const ringMat = new THREE.MeshStandardMaterial({
+          color: ringColor || 0xe5e7eb,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.8,
+          roughness: 0.7,
+          metalness: 0.2
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 2.3;
+        mesh.add(ring);
+      }
+
+      createOrbitRing(distance);
+
+      const planetData = {
+        name,
+        pivot,
+        mesh,
+        distance,
+        orbitSpeed,
+        rotationSpeed
+      };
+      planets.push(planetData);
+      return planetData;
+    }
+
+    // --- Planets (stylized distances/speeds) ---
+    const mercury = createPlanet({
+      name: "Mercury",
+      radius: 1.6,
+      distance: 20,
+      color: 0xb3b3b3,
+      orbitSpeed: 1.6,
+      rotationSpeed: 2.0
+    });
+
+    const venus = createPlanet({
+      name: "Venus",
+      radius: 2.4,
+      distance: 28,
+      color: 0xf5deb3,
+      orbitSpeed: 1.2,
+      rotationSpeed: 1.0
+    });
+
+    const earth = createPlanet({
+      name: "Earth",
+      radius: 2.6,
+      distance: 36,
+      color: 0x4fc3f7,
+      orbitSpeed: 1.0,
+      rotationSpeed: 3.0
+    });
+
+    const mars = createPlanet({
+      name: "Mars",
+      radius: 2.0,
+      distance: 44,
+      color: 0xff6f61,
+      orbitSpeed: 0.8,
+      rotationSpeed: 2.5
+    });
+
+    const jupiter = createPlanet({
+      name: "Jupiter",
+      radius: 6.0,
+      distance: 60,
+      color: 0xf4a460,
+      orbitSpeed: 0.35,
+      rotationSpeed: 4.0
+    });
+
+    const saturn = createPlanet({
+      name: "Saturn",
+      radius: 5.0,
+      distance: 78,
+      color: 0xf5e0b7,
+      orbitSpeed: 0.28,
+      rotationSpeed: 3.0,
+      hasRings: true,
+      ringColor: 0xe5e7eb
+    });
+
+    // --- Earth's Moon ---
+    (function createMoon() {
+      const moonGeo = new THREE.SphereGeometry(0.7, 24, 24);
+      const moonMat = new THREE.MeshStandardMaterial({
+        color: 0xd4d4d8,
+        roughness: 0.9
+      });
+      const moon = new THREE.Mesh(moonGeo, moonMat);
+      moon.castShadow = true;
+      moon.receiveShadow = true;
+
+      const moonPivot = new THREE.Object3D();
+      earth.mesh.add(moonPivot);
+      moon.position.x = 5;
+      moonPivot.add(moon);
+
+      earth.moonPivot = moonPivot;
+      earth.moonMesh = moon;
+      earth.moonOrbitSpeed = 4.0;
+    })();
+
+    // --- Focus Label: nearest planet to camera ---
+    function updateFocusLabel() {
+      let closest = null;
+      let minDist = Infinity;
+
+      for (const p of planets) {
+        const worldPos = new THREE.Vector3();
+        p.mesh.getWorldPosition(worldPos);
+        const d = camera.position.distanceTo(worldPos);
+        if (d < minDist) {
+          minDist = d;
+          closest = p;
+        }
+      }
+
+      if (closest) {
+        focusLabel.textContent = "Viewing: " + closest.name;
+      }
+    }
+
+    // --- Animation Loop ---
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+
+      sun.rotation.y += delta * 0.25;
+      sunGlow.rotation.y += delta * 0.12;
+
+      for (const p of planets) {
+        p.pivot.rotation.y += delta * p.orbitSpeed;
+        p.mesh.rotation.y += delta * p.rotationSpeed;
+      }
+
+      if (earth.moonPivot) {
+        earth.moonPivot.rotation.y += delta * earth.moonOrbitSpeed;
+        earth.moonMesh.rotation.y += delta * 1.5;
+      }
+
+      controls.update();
+      updateFocusLabel();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // --- Resize ---
+    window.addEventListener("resize", function () {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  </script>
+</body>
+</html>

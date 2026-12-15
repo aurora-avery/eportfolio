@@ -1,0 +1,28 @@
+<script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const a=(q.get('color1')||'').slice(0,8),b=(q.get('color2')||'').slice(0,8);const s=[a,b].sort().join('+');
+const mix={'blue+green':'Cyan','green+red':'Yellow','blue+red':'Magenta','green+green':'Green','red+red':'Red','blue+blue':'Blue'}[s]||'';
+document.documentElement.style.setProperty('--mixcolor',mix||'white');document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.mixname').forEach(e=>e.textContent=mix));})();</script>
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="Color Picker" name="keywords"/>
+<meta content="Color Picker" name="description"/>
+<title>Color Mixer</title>
+<style>
+        .center-div
+        {
+        margin: 0 auto;
+        height: 300px;
+        width: 80%;
+        background-color: var(--mixcolor, white);
+        text-align: center;
+        }
+        </style>
+</head>
+<body>
+<div class="center-div">
+<h2> <span class="mixname"></span> is your mixed color</h2>
+</div>
+</body>
+</html>

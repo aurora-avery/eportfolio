@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Smart Rock Paper Scissors</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+    text-align: center;
+    padding-top: 50px;
+  }
+  h1 { color: #0ff; }
+  button {
+    font-size: 1.2em;
+    margin: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    background: #222;
+    color: #0ff;
+    transition: all 0.2s;
+  }
+  button:hover {
+    background: #0ff;
+    color: #111;
+  }
+  #result {
+    margin-top: 30px;
+    font-size: 1.3em;
+  }
+  #stats {
+    margin-top: 20px;
+    font-size: 1em;
+    color: #aaa;
+  }
+  #totals {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #0f0;
+  }
+</style>
+</head>
+<body>
+<h1>🤖 Advanced Smart Rock Paper Scissors</h1>
+<p>Can you outsmart the AI?</p>
+<div>
+<button onclick="play('rock')">🪨 Rock</button>
+<button onclick="play('paper')">📄 Paper</button>
+<button onclick="play('scissors')">✂️ Scissors</button>
+</div>
+<div id="result"></div>
+<div id="totals"></div>
+<div id="stats"></div>
+<script>
+const moves = ['rock', 'paper', 'scissors'];
+let history = [];  
+let transitionTable = {}; // second-order Markov table
+
+// Running totals
+let scores = {
+  human: 0,
+  computer: 0,
+  ties: 0
+};
+
+function play(userMove) {
+  const aiMove = aiPredictMove();
+  const result = getResult(userMove, aiMove);
+  updateScores(result);
+  updateHistory(userMove);
+  displayResult(userMove, aiMove, result);
+  updateStats();
+  updateTotals();
+}
+
+// --- AI Logic ---
+function aiPredictMove() {
+  if (history.length < 3) {
+    // not enough data to predict
+    return moves[Math.floor(Math.random() * 3)];
+  }
+
+  const lastTwo = history.slice(-2).join(',');
+  const nextMoves = transitionTable[lastTwo] || { rock: 0, paper: 0, scissors: 0 };
+
+  const predictedUserMove = Object.keys(nextMoves)
+    .reduce((a, b) => nextMoves[a] > nextMoves[b] ? a : b);
+
+  return counterMove(predictedUserMove);
+}
+
+function counterMove(move) {
+  if (move === 'rock') return 'paper';
+  if (move === 'paper') return 'scissors';
+  if (move === 'scissors') return 'rock';
+}
+
+function getResult(user, ai) {
+  if (user === ai) return "tie";
+  if (
+    (user === 'rock' && ai === 'scissors') ||
+    (user === 'paper' && ai === 'rock') ||
+    (user === 'scissors' && ai === 'paper')
+  ) return "human";
+  return "computer";
+}
+
+// --- Game State Updates ---
+function updateHistory(userMove) {
+  if (history.length >= 2) {
+    const lastTwo = history.slice(-2).join(',');
+    if (!transitionTable[lastTwo]) {
+      transitionTable[lastTwo] = { rock: 0, paper: 0, scissors: 0 };
+    }
+    transitionTable[lastTwo][userMove]++;
+  }
+  history.push(userMove);
+}
+
+function updateScores(result) {
+  if (result === "human") scores.human++;
+  else if (result === "computer") scores.computer++;
+  else scores.ties++;
+}
+
+// --- Display ---
+function displayResult(userMove, aiMove, result) {
+  const resultText = {
+    human: "🎉 You win!",
+    computer: "💻 Computer wins!",
+    tie: "🤝 It's a tie!"
+  }[result];
+
+  document.getElementById('result').innerHTML = `
+    You chose <b>${userMove}</b><br>
+    Computer chose <b>${aiMove}</b><br>
+    <h2>${resultText}</h2>
+  `;
+}
+
+function updateTotals() {
+  document.getElementById('totals').innerHTML = `
+    🧮 <b>Running Totals</b><br>
+    Human Wins: ${scores.human} | 
+    Computer Wins: ${scores.computer} | 
+    Ties: ${scores.ties}
+  `;
+}
+
+function updateStats() {
+  const total = history.length;
+  document.getElementById('stats').innerHTML = `
+    Total rounds: ${total}<br>
+    User move distribution:<br>
+    Rock: ${countMoves('rock')} | 
+    Paper: ${countMoves('paper')} | 
+    Scissors: ${countMoves('scissors')}
+  `;
+}
+
+function countMoves(move) {
+  return history.filter(m => m === move).length;
+}
+</script>
+</body>
+</html>

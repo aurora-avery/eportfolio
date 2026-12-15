@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Web Dev Interview Practice</title>
+<style>
+    body {
+      background: radial-gradient(circle at top, #111827 0%, #020817 60%, #000 100%);
+      color: #e5e7eb;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #0f172a;
+      padding: 20px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      border: 1px solid rgba(56,189,248,0.3);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #1e3a8a);
+      margin: 0 auto 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar-face {
+      position: absolute;
+      top: 15%;
+      left: 17%;
+      width: 66%;
+      height: 65%;
+      background: #fcd9b8;
+      border-radius: 50%;
+    }
+    .avatar-eye {
+      position: absolute;
+      top: 40%;
+      width: 8px;
+      height: 8px;
+      background: #111;
+      border-radius: 50%;
+    }
+    .avatar-eye.left { left: 30%; }
+    .avatar-eye.right { right: 30%; }
+    .avatar-smile {
+      position: absolute;
+      bottom: 25%;
+      left: 50%;
+      width: 30px;
+      height: 16px;
+      border-bottom: 3px solid #111;
+      border-radius: 0 0 40px 40px;
+      transform: translateX(-50%);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    p.intro {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option {
+      padding: 8px 10px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #1e293b;
+    }
+
+    .option:hover {
+      background: #0ea5e9;
+      color: #fff;
+    }
+
+    .option.correct {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+
+    .option.incorrect {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .feedback {
+      min-height: 24px;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .feedback.correct { color: #22c55e; }
+    .feedback.incorrect { color: #f87171; }
+
+    .controls {
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    button:disabled {
+      background: #1e293b;
+      color: #64748b;
+      cursor: default;
+    }
+
+    .score {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+<div class="avatar">
+<div class="avatar-face"></div>
+<div class="avatar-eye left"></div>
+<div class="avatar-eye right"></div>
+<div class="avatar-smile"></div>
+</div>
+<h1>Entry-Level Web Developer Interview</h1>
+<p class="intro">Hi, I’m Alex. Let’s go through a few entry-level web development questions!</p>
+<div class="question" id="questionText"></div>
+<div class="options" id="optionsContainer"></div>
+<div class="feedback" id="feedback"></div>
+<div class="controls">
+<button disabled="" id="nextBtn">Next ➜</button>
+</div>
+<div class="score" id="scoreLabel"></div>
+</div>
+<script>
+    const questions = [
+      {
+        question: "Which HTML tag defines the largest heading?",
+        options: ["<head>", "<h1>", "<header>", "<title>"],
+        correctIndex: 1
+      },
+      {
+        question: "Which CSS property changes the text color?",
+        options: ["font-color", "text-color", "color", "background-color"],
+        correctIndex: 2
+      },
+      {
+        question: "Which HTML element contains JavaScript code?",
+        options: ["<javascript>", "<js>", "<script>", "<code>"],
+        correctIndex: 2
+      },
+      {
+        question: "Which JavaScript method writes to the browser console?",
+        options: ["print()", "log()", "console.log()", "alert()"],
+        correctIndex: 2
+      },
+      {
+        question: "Which CSS selector targets an element by ID?",
+        options: [".classname", "#idname", "element", "*"],
+        correctIndex: 1
+      }
+    ];
+
+    const qText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreLabel = document.getElementById("scoreLabel");
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function showQuestion() {
+      const q = questions[currentIndex];
+      qText.textContent = `Q${currentIndex + 1}. ${q.question}`;
+      optionsContainer.innerHTML = "";
+      feedback.textContent = "";
+      nextBtn.disabled = true;
+      answered = false;
+
+      q.options.forEach((opt, idx) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.textContent = opt;
+        div.addEventListener("click", () => handleAnswer(idx, div));
+        optionsContainer.appendChild(div);
+      });
+
+      scoreLabel.textContent = `Score: ${score}/${questions.length}`;
+    }
+
+    function handleAnswer(idx, optionEl) {
+      if (answered) return;
+      answered = true;
+      const q = questions[currentIndex];
+      const allOpts = document.querySelectorAll(".option");
+
+      allOpts.forEach((el, i) => {
+        if (i === q.correctIndex) el.classList.add("correct");
+        if (i === idx && i !== q.correctIndex) el.classList.add("incorrect");
+      });
+
+      if (idx === q.correctIndex) {
+        feedback.textContent = "✅ Correct!";
+        feedback.className = "feedback correct";
+        score++;
+      } else {
+        feedback.textContent = "❌ Incorrect.";
+        feedback.className = "feedback incorrect";
+      }
+
+      nextBtn.disabled = currentIndex === questions.length - 1;
+      scoreLabel.textContent = `Score: ${score}/${questions.length}`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        showQuestion();
+      } else {
+        qText.textContent = "Interview complete!";
+        optionsContainer.innerHTML = "";
+        feedback.textContent = `Final Score: ${score}/${questions.length}`;
+        feedback.className = "feedback correct";
+        nextBtn.disabled = true;
+      }
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>

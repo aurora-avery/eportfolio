@@ -1,0 +1,64 @@
+<script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const n=(k,d,lo,hi)=>{const v=parseInt((q.get(k)||'').replace(/[^0-9]/g,'').slice(0,(k=='start'||k=='end')?4:2));return v>=lo&&v<=hi?v:d};
+let mo=n('month',1,1,12),dy=n('day',1,1,31),s=n('start',1850,1850,2010),e=n('end',1850,1850,2010);if(s>e)[s,e]=[e,s];
+const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.addEventListener('DOMContentLoaded',()=>{document.querySelector('.md').textContent=`${mo} / ${dy}`;document.querySelector('.yr').textContent=`${s} to ${e}`;
+const m=document.getElementById('days-rows');let h='';for(let y=s;y<=e;y++){const d=new Date(y,mo-1,dy);const ok=d.getMonth()===mo-1;h+=`<tr>
+<td>${y}</td>
+<td>${ok?names[d.getDay()]:'Invalid Date'}</td>
+</tr>`}m.insertAdjacentHTML('beforebegin',h);});})();</script>
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Day Results</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 420px;
+            padding: 15px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 420px;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #666;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<h2>Day of the Week Results</h2>
+<p><strong>Date:</strong> <span class="md"></span></p>
+<p><strong>Year Range:</strong> <span class="yr"></span></p>
+</div>
+<table>
+<tr>
+<th>Year</th>
+<th>Day of the Week</th>
+</tr>
+<tr hidden="" id="days-rows"></tr>
+</table>
+</body>
+</html>

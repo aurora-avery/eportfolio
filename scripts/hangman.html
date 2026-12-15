@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hangman with Hearts</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #4a90e2, #50a7f0);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    margin-bottom: 10px;
+  }
+  #wordDisplay {
+    font-size: 36px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+  }
+  #letters input {
+    width: 40px;
+    font-size: 20px;
+    text-align: center;
+    margin: 5px;
+  }
+  #message {
+    font-size: 20px;
+    margin: 10px 0;
+  }
+  #lives {
+    font-size: 24px;
+    margin: 10px 0;
+  }
+  button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #FF6F61;
+    color: #fff;
+  }
+  button:hover {
+    background-color: #FF4C3B;
+  }
+</style>
+</head>
+<body>
+<h1>Hangman with Hearts Game ❤️</h1>
+<div id="wordDisplay">_ _ _ _</div>
+<div id="letters">
+<input id="guessInput" maxlength="1" placeholder="Enter letter" type="text"/>
+<button id="guessBtn">Guess</button>
+</div>
+<div id="message"></div>
+<div id="lives"></div>
+<button id="restartBtn" style="display:none;">Restart Game</button>
+<script>
+const words = [
+  'javascript', 'hangman', 'programming', 'developer', 'computer', 
+  'keyboard', 'monitor', 'function', 'variable', 'internet',
+  'algorithm', 'database', 'software', 'hardware', 'network',
+  'browser', 'syntax', 'object', 'array', 'string'
+];
+
+let selectedWord = '';
+let guessedLetters = [];
+let maxLives = 6;
+let lives = maxLives;
+
+const wordDisplay = document.getElementById('wordDisplay');
+const guessInput = document.getElementById('guessInput');
+const guessBtn = document.getElementById('guessBtn');
+const message = document.getElementById('message');
+const livesDiv = document.getElementById('lives');
+const restartBtn = document.getElementById('restartBtn');
+
+function startGame() {
+  selectedWord = words[Math.floor(Math.random()*words.length)];
+  guessedLetters = [];
+  lives = maxLives;
+  updateWordDisplay();
+  updateLivesDisplay();
+  message.textContent = '';
+  restartBtn.style.display = 'none';
+  guessInput.value = '';
+  guessInput.disabled = false;
+  guessBtn.disabled = false;
+}
+
+function updateWordDisplay() {
+  let display = '';
+  for (let char of selectedWord) {
+    display += guessedLetters.includes(char) ? char + ' ' : '_ ';
+  }
+  wordDisplay.textContent = display.trim();
+}
+
+function updateLivesDisplay() {
+  livesDiv.textContent = 'Lives: ' + '❤️'.repeat(lives);
+}
+
+function checkGuess() {
+  const guess = guessInput.value.toLowerCase();
+  guessInput.value = '';
+  if (!guess || guess.length !== 1 || !/^[a-z]$/.test(guess)) {
+    message.textContent = 'Enter a valid single letter.';
+    return;
+  }
+  if (guessedLetters.includes(guess)) {
+    message.textContent = `You already guessed "${guess}"`;
+    return;
+  }
+  guessedLetters.push(guess);
+  if (!selectedWord.includes(guess)) {
+    lives--;
+    message.textContent = `"${guess}" is not in the word.`;
+  } else {
+    message.textContent = `"${guess}" is correct!`;
+  }
+  updateWordDisplay();
+  updateLivesDisplay();
+
+  // Check win/lose
+  if (!wordDisplay.textContent.includes('_')) {
+    message.textContent = '🎉 Congratulations! You won!';
+    endGame();
+  } else if (lives <= 0) {
+    message.textContent = `💀 Game over! The word was "${selectedWord}"`;
+    endGame();
+  }
+}
+
+function endGame() {
+  guessInput.disabled = true;
+  guessBtn.disabled = true;
+  restartBtn.style.display = 'inline-block';
+}
+
+guessBtn.addEventListener('click', checkGuess);
+guessInput.addEventListener('keypress', function(e){
+  if(e.key === 'Enter') checkGuess();
+});
+restartBtn.addEventListener('click', startGame);
+
+// Start first game
+startGame();
+</script>
+</body>
+</html>

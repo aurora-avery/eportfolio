@@ -1,0 +1,31 @@
+<script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let r=parseInt((q.get('rows')||'').slice(0,3));let c=parseInt((q.get('cols')||'').slice(0,3));if(!(r>=1))r=1;if(!(c>=1))c=1;r=Math.min(r,500);c=Math.min(c,50);
+let col=(q.get('color')||'').slice(0,7);if(!/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/.test(col))col='#dddddd';
+document.documentElement.style.setProperty('--cellcolor',col);
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.nrows').forEach(e=>e.textContent=r);document.querySelectorAll('.ncols').forEach(e=>e.textContent=c);
+const m=document.getElementById('table-rows');let h='';for(let i=1;i<=r;i++){h+=`<tr ${i%2==0?'class="alt"':''}>`;for(let j=1;j<=c;j++)h+=`<td>Row ${i}, Col ${j}</td>`;h+='</tr>'}m.insertAdjacentHTML('beforebegin',h);});})();</script>
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Your Generated Table</title>
+<style>
+        .alt {
+            background-color: var(--cellcolor, #dddddd);
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            border: 1px solid #444;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+<h2>Generated Table (<span class="nrows"></span> rows × <span class="ncols"></span> columns)</h2>
+<table>
+<tr hidden="" id="table-rows"></tr>
+</table>
+</body>
+</html>

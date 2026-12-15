@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Live Crypto Dashboard - BTC, ETH, USDT</title>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    :root {
+      --bg: #050816;
+      --card-bg: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --bad: #ef4444;
+      --good: #22c55e;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        -system, -ui-sans-serif, sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020817 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-x: hidden;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.04), transparent),
+                  var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(148, 163, 253, 0.06);
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.8),
+        inset 0 0 0 0.5px rgba(148, 163, 253, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .coin-name {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .coin-symbol {
+      font-size: 10px;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .change {
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .change.positive {
+      color: var(--good);
+    }
+
+    .change.negative {
+      color: var(--bad);
+    }
+
+    .label-sm {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Fixed-height chart wrapper to prevent layout loop */
+    .chart-wrapper {
+      margin-top: 14px;
+      height: 260px;
+      position: relative;
+    }
+
+    #priceChart {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .side-card-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .side-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .side-label {
+      color: var(--text);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .updated-at {
+      font-size: 9px;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 16px;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+<div>
+<div class="title">Crypto Currency Dashboard</div>
+<div class="subtitle">
+        Live prices for Bitcoin (BTC), Ethereum (ETH), and Tether (USDT), auto-updating every 5 seconds.
+      </div>
+</div>
+<div class="status">
+<span class="status-dot"></span>
+      Live feed active
+    </div>
+</header>
+<main class="layout">
+<!-- Left: Chart + price cards -->
+<section class="card">
+<div class="label-sm">3-Asset Overview</div>
+<div class="cards-grid">
+<div>
+<div class="coin-name">Bitcoin<span class="coin-symbol">BTC</span></div>
+<div class="price" id="btc-price">--</div>
+<div class="change" id="btc-change">24h: --</div>
+<div class="label-sm" id="btc-extra"></div>
+</div>
+<div>
+<div class="coin-name">Ethereum<span class="coin-symbol">ETH</span></div>
+<div class="price" id="eth-price">--</div>
+<div class="change" id="eth-change">24h: --</div>
+<div class="label-sm" id="eth-extra"></div>
+</div>
+<div>
+<div class="coin-name">Tether<span class="coin-symbol">USDT</span></div>
+<div class="price" id="usdt-price">--</div>
+<div class="change" id="usdt-change">24h: --</div>
+<div class="label-sm" id="usdt-extra"></div>
+</div>
+</div>
+<div class="chart-wrapper">
+<canvas id="priceChart"></canvas>
+</div>
+<div class="updated-at" id="updated-at">Waiting for first update…</div>
+</section>
+<!-- Right: meta info -->
+<aside class="card">
+<div class="side-card-title">Snapshot</div>
+<div class="side-list">
+<div class="side-row">
+<span class="side-label">Data Source</span>
+<span>CoinGecko Simple Price API</span>
+</div>
+<div class="side-row">
+<span class="side-label">Interval</span>
+<span>Every 5 seconds</span>
+</div>
+<div class="side-row">
+<span class="side-label">Assets</span>
+<span>BTC, ETH, USDT</span>
+</div>
+<div class="side-row">
+<span class="side-label">Note</span>
+<span>For monitoring only; not a trading interface.</span>
+</div>
+</div>
+</aside>
+</main>
+<script>
+    const API_URL =
+      "https://api.coingecko.com/api/v3/simple/price" +
+      "?ids=bitcoin,ethereum,tether" +
+      "&vs_currencies=usd" +
+      "&include_24hr_change=true";
+
+    const REFRESH_MS = 5000;
+    const MAX_POINTS = 50;
+
+    const labels = [];
+    const series = {
+      btc: [],
+      eth: [],
+      usdt: []
+    };
+
+    const ctx = document.getElementById("priceChart").getContext("2d");
+
+    const priceChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "BTC (USD)",
+            data: series.btc,
+            borderWidth: 1.6,
+            tension: 0.25,
+            pointRadius: 0,
+          },
+          {
+            label: "ETH (USD)",
+            data: series.eth,
+            borderWidth: 1.6,
+            tension: 0.25,
+            pointRadius: 0,
+          },
+          {
+            label: "USDT (USD)",
+            data: series.usdt,
+            borderWidth: 1.2,
+            tension: 0.25,
+            pointRadius: 0,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false, // uses .chart-wrapper height
+        plugins: {
+          legend: {
+            labels: {
+              color: "#9ca3af",
+              font: { size: 9 }
+            }
+          },
+          tooltip: {
+            mode: "index",
+            intersect: false,
+            backgroundColor: "rgba(15,23,42,0.96)",
+            borderColor: "rgba(148,163,253,0.3)",
+            borderWidth: 1,
+            titleColor: "#e5e7eb",
+            bodyColor: "#9ca3af",
+            titleFont: { size: 10 },
+            bodyFont: { size: 9 },
+            padding: 8
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: "#6b7280",
+              maxTicksLimit: 6,
+              font: { size: 8 }
+            },
+            grid: { display: false }
+          },
+          y: {
+            ticks: {
+              color: "#6b7280",
+              font: { size: 8 }
+            },
+            grid: {
+              color: "rgba(75,85,99,0.15)"
+            }
+          }
+        },
+        interaction: {
+          mode: "index",
+          intersect: false
+        }
+      }
+    });
+
+    function formatUSD(value) {
+      if (value >= 1000) {
+        return "$" + value.toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+      return "$" + value.toFixed(4);
+    }
+
+    function formatChange(val) {
+      const fixed =
+        Math.abs(val) >= 1 ? val.toFixed(2) : val.toFixed(3);
+      return (val >= 0 ? "+" : "") + fixed + "%";
+    }
+
+    function setChangeElement(el, value) {
+      el.classList.remove("positive", "negative");
+      if (value > 0) el.classList.add("positive");
+      else if (value < 0) el.classList.add("negative");
+      el.textContent = "24h: " + formatChange(value);
+    }
+
+    async function fetchAndUpdate() {
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        const btc = data.bitcoin?.usd;
+        const eth = data.ethereum?.usd;
+        const usdt = data.tether?.usd;
+        const btcCh = data.bitcoin?.usd_24h_change;
+        const ethCh = data.ethereum?.usd_24h_change;
+        const usdtCh = data.tether?.usd_24h_change;
+
+        if ([btc, eth, usdt].some(v => typeof v !== "number")) {
+          throw new Error("Unexpected API response");
+        }
+
+        document.getElementById("btc-price").textContent = formatUSD(btc);
+        document.getElementById("eth-price").textContent = formatUSD(eth);
+        document.getElementById("usdt-price").textContent = formatUSD(usdt);
+
+        setChangeElement(document.getElementById("btc-change"), btcCh || 0);
+        setChangeElement(document.getElementById("eth-change"), ethCh || 0);
+        setChangeElement(document.getElementById("usdt-change"), usdtCh || 0);
+
+        document.getElementById("btc-extra").textContent =
+          "Mkt leader • High volatility";
+        document.getElementById("eth-extra").textContent =
+          "Smart contracts hub";
+        document.getElementById("usdt-extra").textContent =
+          "USD-pegged stablecoin";
+
+        const now = new Date();
+        const label = now.toLocaleTimeString([], {
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+
+        labels.push(label);
+        series.btc.push(btc);
+        series.eth.push(eth);
+        series.usdt.push(usdt);
+
+        if (labels.length > MAX_POINTS) {
+          labels.shift();
+          series.btc.shift();
+          series.eth.shift();
+          series.usdt.shift();
+        }
+
+        priceChart.update("none");
+        document.getElementById("updated-at").textContent =
+          "Last updated: " + label;
+      } catch (err) {
+        console.error(err);
+        document.getElementById("updated-at").textContent =
+          "Error fetching data. Check connection or API limits.";
+      }
+    }
+
+    fetchAndUpdate();
+    setInterval(fetchAndUpdate, REFRESH_MS);
+  </script>
+</body>
+</html>

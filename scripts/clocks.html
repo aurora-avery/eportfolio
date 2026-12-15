@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>World Clocks - New York, London, Tokyo</title>
+<style>
+    :root {
+      --bg: #050816;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827 0, #020817 40%, #000 100%);
+      color: var(--text);
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      width: 100%;
+      padding: 40px 20px;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .title h1 {
+      font-size: 32px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .title p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .clock-card {
+      background: radial-gradient(circle at top, var(--accent-soft), #020817);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(148, 163, 253, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clock-card::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 253, 0.15);
+      top: -40px;
+      right: -40px;
+      filter: blur(0.4px);
+      opacity: 0.5;
+    }
+
+    .city-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .city-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .city-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 253, 0.35);
+      color: var(--accent);
+    }
+
+    .clock-face-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* Analog clock image-style */
+    .clock-face {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid rgba(148, 163, 253, 0.45);
+      box-shadow:
+        0 0 25px rgba(56, 189, 248, 0.12),
+        inset 0 0 16px rgba(15, 23, 42, 1);
+      background:
+        radial-gradient(circle, #0f172a 0, #020817 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* hour marks */
+    .clock-face::before {
+      content: "";
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      z-index: 5;
+    }
+
+    .tick {
+      position: absolute;
+      width: 2px;
+      height: 8px;
+      background: rgba(148, 163, 253, 0.55);
+      top: 6px;
+      left: 50%;
+      transform-origin: center 54px;
+      opacity: 0.9;
+    }
+
+    .tick.quarter {
+      height: 11px;
+      background: var(--accent);
+    }
+
+    .hand {
+      position: absolute;
+      transform-origin: bottom center;
+      bottom: 50%;
+      border-radius: 999px;
+      transform: translateX(-50%) rotate(0deg);
+    }
+
+    .hand.hour {
+      width: 4px;
+      height: 30px;
+      background: #e5e7eb;
+      box-shadow: 0 0 6px rgba(229, 231, 235, 0.35);
+    }
+
+    .hand.minute {
+      width: 3px;
+      height: 40px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+    }
+
+    .hand.second {
+      width: 2px;
+      height: 46px;
+      background: #f97316;
+      box-shadow: 0 0 8px rgba(248, 250, 252, 0.5);
+    }
+
+    .center-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f9fafb;
+      border: 2px solid #0f172a;
+      z-index: 6;
+    }
+
+    .time-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .digital {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .date-line {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tz-label {
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+<div class="title">
+<h1>World Clocks</h1>
+<p>Live time for New York, London, and Tokyo in sleek analog &amp; digital style.</p>
+</div>
+<div class="clock-grid">
+<!-- New York -->
+<div class="clock-card" data-city="newyork">
+<div class="city-label">Americas</div>
+<div class="city-name">
+          New York
+          <span class="city-tag">Eastern Time</span>
+</div>
+<div class="clock-face-wrap">
+<div class="clock-face">
+<!-- ticks generated by JS -->
+<div class="hand hour"></div>
+<div class="hand minute"></div>
+<div class="hand second"></div>
+<div class="center-dot"></div>
+</div>
+<div class="time-info">
+<div class="digital"></div>
+<div class="date-line"></div>
+<div class="tz-label">America/New_York</div>
+</div>
+</div>
+</div>
+<!-- London -->
+<div class="clock-card" data-city="london">
+<div class="city-label">Europe</div>
+<div class="city-name">
+          London
+          <span class="city-tag">UK Time</span>
+</div>
+<div class="clock-face-wrap">
+<div class="clock-face">
+<div class="hand hour"></div>
+<div class="hand minute"></div>
+<div class="hand second"></div>
+<div class="center-dot"></div>
+</div>
+<div class="time-info">
+<div class="digital"></div>
+<div class="date-line"></div>
+<div class="tz-label">Europe/London</div>
+</div>
+</div>
+</div>
+<!-- Tokyo -->
+<div class="clock-card" data-city="tokyo">
+<div class="city-label">Asia</div>
+<div class="city-name">
+          Tokyo
+          <span class="city-tag">Japan Time</span>
+</div>
+<div class="clock-face-wrap">
+<div class="clock-face">
+<div class="hand hour"></div>
+<div class="hand minute"></div>
+<div class="hand second"></div>
+<div class="center-dot"></div>
+</div>
+<div class="time-info">
+<div class="digital"></div>
+<div class="date-line"></div>
+<div class="tz-label">Asia/Tokyo</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Helper: add clock ticks
+    function createTicks(clockEl) {
+      for (let i = 0; i < 12; i++) {
+        const tick = document.createElement("div");
+        tick.classList.add("tick");
+        if (i % 3 === 0) tick.classList.add("quarter");
+        const angle = i * 30; // 360/12
+        tick.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+        clockEl.appendChild(tick);
+      }
+    }
+
+    document.querySelectorAll(".clock-face").forEach(createTicks);
+
+    const clocks = [
+      {
+        city: "newyork",
+        tz: "America/New_York"
+      },
+      {
+        city: "london",
+        tz: "Europe/London"
+      },
+      {
+        city: "tokyo",
+        tz: "Asia/Tokyo"
+      }
+    ];
+
+    function getTimeInZone(timeZone) {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        hour12: false,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const parts = formatter.formatToParts(now);
+      const obj = {};
+      parts.forEach(p => {
+        if (p.type !== "literal") obj[p.type] = p.value;
+      });
+
+      const year = parseInt(obj.year, 10);
+      const month = parseInt(obj.month, 10);
+      const day = parseInt(obj.day, 10);
+      const hour = parseInt(obj.hour, 10);
+      const minute = parseInt(obj.minute, 10);
+      const second = parseInt(obj.second, 10);
+
+      return { year, month, day, hour, minute, second };
+    }
+
+    function updateClocks() {
+      clocks.forEach(cfg => {
+        const card = document.querySelector(`.clock-card[data-city="${cfg.city}"]`);
+        if (!card) return;
+
+        const { year, month, day, hour, minute, second } = getTimeInZone(cfg.tz);
+
+        // Digital
+        const digitalEl = card.querySelector(".digital");
+        const dateEl = card.querySelector(".date-line");
+
+        const hh = String(hour).padStart(2, "0");
+        const mm = String(minute).padStart(2, "0");
+        const ss = String(second).padStart(2, "0");
+
+        digitalEl.textContent = `${hh}:${mm}:${ss}`;
+        dateEl.textContent = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+        // Analog hands
+        const face = card.querySelector(".clock-face");
+        const hourHand = face.querySelector(".hand.hour");
+        const minuteHand = face.querySelector(".hand.minute");
+        const secondHand = face.querySelector(".hand.second");
+
+        const secondDeg = (second / 60) * 360;
+        const minuteDeg = (minute / 60) * 360 + (second / 60) * 6;
+        const hourDeg = ((hour % 12) / 12) * 360 + (minute / 60) * 30;
+
+        hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+        secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+      });
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  </script>
+</body>
+</html>

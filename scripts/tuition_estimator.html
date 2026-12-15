@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<script src="../js/calculator.js"></script>
+</head>
+<body>
+<h1>Tuition Estimator</h1>
+<p>The information and costs below are correct as of the Fall 2020 semester.</p>
+<p>Enter the information below:</p>
+<form action="" name="calc1">
+<table>
+<tr><td>Lower Level Credit Hours (100-200):</td>
+<td>
+<input id="credithours1" name="credithours1" type="number"/>
+</td>
+</tr>
+<tr><td>Upper Level Credit Hours (300-400):</td>
+<td>
+<input id="credithours2" name="credithours2" type="number"/>
+</td>
+</tr>
+<tr><td>Student Type:</td>
+<td><select id="studenttype" name="studenttype">
+<option value="1">In District</option>
+<option value="2">Out of District</option>
+<option value="3">Out of State / International</option>
+</select>
+</td>
+</tr>
+<tr><td>
+<input onclick="calc()" type="button" value="Calculate"/>
+</td><td></td>
+</tr>
+</table>
+<p id="outputarea"></p>
+<p>Sources: <br/>
+<a href="https://www.hfcc.edu/tuition-and-payment">https://www.hfcc.edu/tuition-and-payment</a><br/>
+<a href="https://www.hfcc.edu/tuition-and-payment/calculator">https://www.hfcc.edu/tuition-and-payment/calculator</a><br/>
+</p>
+</form></body>
+</html>

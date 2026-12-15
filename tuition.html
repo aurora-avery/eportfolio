@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Tuition Calculator" name="description"/>
+<link href="css/custom2.css" rel="stylesheet" type="text/css"/>
+<title>HFC Tuition Calculator</title>
+</head>
+<body>
+<h1>Tuition Calculator - Fall 2025 Semester</h1>
+<form action="tuition2.html" method="get">
+<p>Residency:<br/>
+<select name="residency">
+<option value="id">In-District</option>
+<option value="od">Out-of-District</option>
+<option value="os">Out-of-State/International</option>
+</select>
+</p>
+<p>100-200 Credit Hours: <br/>
+<input max="90" min="0" name="lower" required="" type="number" value="0"/>
+</p>
+<p>300-400 Credit Hours:<br/>
+<input max="90" min="0" name="upper" required="" type="number" value="0"/>
+</p>
+<p>Would you like financial aid information?<br/>
+<select name="faid">
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</p>
+<p>
+<input type="submit" value="Calculate"/>
+</p>
+</form>
+</body>
+</html>

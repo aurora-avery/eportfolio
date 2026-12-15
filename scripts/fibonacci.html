@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Fibonacci Numbers</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f9f9f9;
+        color: #333;
+    }
+
+    h1 {
+        color: #2c3e50;
+    }
+
+    p {
+        max-width: 700px;
+        margin-bottom: 15px;
+    }
+
+    #fib-container {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        max-width: 700px;
+        height: 400px;
+        overflow-y: auto;
+    }
+
+    .fib-number {
+        font-weight: bold;
+    }
+
+    .even {
+        color: #3498db;
+    }
+
+    .odd {
+        color: #27ae60;
+    }
+
+    .prime {
+        color: #e74c3c;
+    }
+
+    .ratio {
+        font-size: 0.9em;
+        color: #e67e22;
+        margin-left: 10px;
+    }
+
+    .index {
+        font-size: 0.9em;
+        color: #7f8c8d;
+        margin-right: 5px;
+    }
+</style>
+</head>
+<body>
+<h1>Fibonacci Numbers</h1>
+<p>The <strong>Fibonacci sequence</strong> is a series of numbers in which each number is the sum of the two preceding ones. It usually starts with 0 and 1. For example: 0, 1, 1, 2, 3, 5, 8, 13, 21, and so on.</p>
+<p>Mathematically, it is defined as:</p>
+<p><code>F_0 = 0, F_1 = 1</code><br/>
+<code>F_n = F_(n-1) + F_(n-2)</code> for n ≥ 2.</p>
+<p>Fibonacci numbers appear in nature, such as in the arrangement of leaves, flowers, and seed heads. They are also used in computer algorithms, financial models, and art due to their connection to the <strong>golden ratio</strong>.</p>
+<p>The golden ratio, usually denoted by the Greek letter φ (phi), is a special number that appears in mathematics, nature, art, and architecture. It is the “perfect proportion” — an aesthetically pleasing and mathematically fascinating number.  Its approximate value is:</p>
+<p>𝜙 ≈ 1.6180339887 …</p>
+<p>On this page, we will display Fibonacci numbers sequentially up to 10,000,000, one number every 0.5 seconds. Numbers are color-coded for even/odd/prime, with index and ratio to previous number shown.</p>
+<div id="fib-container"></div>
+<script>
+    // Generate Fibonacci numbers up to a given limit
+    function generateFibonacci(limit) {
+        let fibNumbers = [0, 1];
+        while (true) {
+            let next = fibNumbers[fibNumbers.length - 1] + fibNumbers[fibNumbers.length - 2];
+            if (next > limit) break;
+            fibNumbers.push(next);
+        }
+        return fibNumbers;
+    }
+
+    // Check if a number is prime
+    function isPrime(num) {
+        if (num < 2) return false;
+        if (num === 2) return true;
+        if (num % 2 === 0) return false;
+        const sqrt = Math.sqrt(num);
+        for (let i = 3; i <= sqrt; i += 2) {
+            if (num % i === 0) return false;
+        }
+        return true;
+    }
+
+    const fibNumbers = generateFibonacci(10000000);
+    const container = document.getElementById('fib-container');
+
+    let index = 0;
+
+    function displayNextFibonacci() {
+        if (index >= fibNumbers.length) return;
+
+        const num = fibNumbers[index];
+        const p = document.createElement('p');
+
+        // Format number with commas
+        const formattedNum = num.toLocaleString();
+
+        // Determine class based on prime, even, odd
+        if (isPrime(num)) {
+            p.className = 'fib-number prime';
+        } else if (num % 2 === 0) {
+            p.className = 'fib-number even';
+        } else {
+            p.className = 'fib-number odd';
+        }
+
+        // Ratio to previous number
+        let ratioText = '';
+        if (index > 0) {
+            const ratio = (num / fibNumbers[index - 1]).toFixed(5);
+            ratioText = ` (ratio: ${ratio})`;
+        }
+
+        // Display index
+        const indexSpan = document.createElement('span');
+        indexSpan.className = 'index';
+        indexSpan.textContent = `[${index}]`;
+
+        p.appendChild(indexSpan);
+        p.appendChild(document.createTextNode(formattedNum + ratioText));
+        container.appendChild(p);
+
+        // Auto-scroll
+        container.scrollTop = container.scrollHeight;
+
+        index++;
+    }
+
+    // Display a number every 0.5 seconds
+    setInterval(displayNextFibonacci, 500);
+</script>
+</body>
+</html>

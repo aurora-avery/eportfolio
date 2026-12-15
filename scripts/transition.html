@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Color Flow + Chill Beat</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style>
+    :root {
+      --bg-color: #111827;
+      --twist: 0deg;
+      --zoom: 1.05;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: system-ui, sans-serif;
+    }
+
+    .color-stage {
+      position: fixed;
+      inset: 0;
+    }
+
+    .color-layer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.12), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(255,255,255,0.14), transparent 55%),
+                  var(--bg-color);
+      background-blend-mode: screen, soft-light, normal;
+      transition: background 2s ease-in-out, transform 2s ease-in-out, filter 2s ease-in-out;
+      transform-origin: center;
+      transform: scale(var(--zoom)) rotate(var(--twist));
+      filter: saturate(1.1);
+    }
+
+    .color-layer::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 20% 10%, rgba(255,255,255,0.08), transparent 60%),
+                  radial-gradient(circle at 80% 90%, rgba(255,255,255,0.06), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: 0.75;
+      filter: blur(18px);
+      animation: slowDrift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: translate3d(-10px, -10px, 0) scale(1); }
+      50% { transform: translate3d(10px, 15px, 0) scale(1.06); }
+      100% { transform: translate3d(-5px, -8px, 0) scale(1.02); }
+    }
+
+    .label {
+      position: fixed;
+      left: 50%;
+      bottom: 5vh;
+      transform: translateX(-50%);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.16), transparent);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+      pointer-events: none;
+    }
+
+    /* Hidden YouTube iframe */
+    #music {
+      position: fixed;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="color-stage">
+<div class="color-layer" id="colorLayer"></div>
+</div>
+<div class="label" id="label">Color flow + Chill Beats</div>
+<!-- YouTube chill beat embed (e.g., Lofi Girl livestream) -->
+<iframe allow="autoplay; encrypted-media" allowfullscreen="" frameborder="0" id="music" src="https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&amp;loop=1&amp;playlist=jfKfPfyJRdk"></iframe>
+<script>
+    const layer = document.getElementById("colorLayer");
+    const label = document.getElementById("label");
+
+    function randomColor() {
+      const hue = Math.floor(Math.random() * 360);
+      const saturation = 60 + Math.random() * 30;
+      const lightness = 40 + Math.random() * 15;
+      return { hue, css: `hsl(${hue}, ${saturation}%, ${lightness}%)` };
+    }
+
+    function updateColor() {
+      const { hue, css } = randomColor();
+      const twist = (Math.random() * 16 - 8).toFixed(2) + "deg";
+      const zoom = (1.02 + Math.random() * 0.12).toFixed(3);
+
+      document.documentElement.style.setProperty("--bg-color", css);
+      document.documentElement.style.setProperty("--twist", twist);
+      document.documentElement.style.setProperty("--zoom", zoom);
+
+      label.textContent = `Hue ${hue}°`;
+    }
+
+    updateColor();
+    setInterval(updateColor, 3000);
+  </script>
+</body>
+</html>

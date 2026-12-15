@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Cybersecurity Knowledge Quiz</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --correct: #22c55e;
+      --incorrect: #ef4444;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --radius-xl: 18px;
+      --transition-fast: 0.2s ease;
+      --shadow-soft: 0 18px 45px rgba(15,23,42,0.8);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", -system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,0.08), transparent),
+        radial-gradient(circle at bottom, rgba(129,140,248,0.06), transparent),
+        var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-main);
+    }
+
+    .quiz-wrapper {
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .quiz-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(9,9,11,0.98));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 26px 26px 22px;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-title-block h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .quiz-title-block h1 span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .quiz-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-meta {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.98);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 4px;
+    }
+
+    .pill span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #020817;
+      overflow: hidden;
+      border: 1px solid #111827;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent), #4f46e5);
+      transition: width var(--transition-fast);
+    }
+
+    .question-difficulty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #020817;
+      border: 1px solid #111827;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .question-difficulty span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .diff-easy span.dot { background: #22c55e; }
+    .diff-medium span.dot { background: #eab308; }
+    .diff-hard span.dot { background: #f97316; }
+
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      line-height: 1.5;
+      color: #e5e7eb;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .option {
+      position: relative;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid #111827;
+      background: rgba(9,9,11,0.9);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all var(--transition-fast);
+    }
+
+    .option-index {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .option:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(15,23,42,0.8);
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.06), rgba(9,9,11,1));
+    }
+
+    .option.selected {
+      border-color: var(--accent);
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(9,9,11,1));
+    }
+
+    .option.correct {
+      border-color: var(--correct);
+      background: radial-gradient(circle at top left, rgba(34,197,94,0.09), rgba(9,9,11,1));
+      box-shadow: 0 8px 22px rgba(22,163,74,0.25);
+    }
+
+    .option.incorrect {
+      border-color: var(--incorrect);
+      background: radial-gradient(circle at top left, rgba(239,68,68,0.09), rgba(9,9,11,1));
+      box-shadow: 0 8px 22px rgba(127,29,29,0.4);
+    }
+
+    .feedback {
+      min-height: 32px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .feedback.visible {
+      display: inline-flex;
+    }
+
+    .feedback.correct {
+      color: var(--correct);
+      border-color: rgba(34,197,94,0.4);
+      background: rgba(22,163,74,0.08);
+    }
+
+    .feedback.incorrect {
+      color: var(--incorrect);
+      border-color: rgba(239,68,68,0.4);
+      background: rgba(127,29,29,0.15);
+    }
+
+    .feedback span.icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    #next-btn {
+      background: linear-gradient(to right, var(--accent), #4f46e5);
+      color: #020817;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.9);
+    }
+
+    #next-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #next-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(15,23,42,1);
+    }
+
+    #restart-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    #restart-btn:hover {
+      background: var(--accent-soft);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.8);
+      transform: translateY(-1px);
+    }
+
+    .result {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1px solid #111827;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.08), rgba(9,9,11,1));
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .result h2 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .result p {
+      margin-bottom: 3px;
+      color: var(--text-muted);
+    }
+
+    .result strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 4px;
+      font-size: 0.78rem;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .tag.easy span.dot { background: #22c55e; }
+    .tag.medium span.dot { background: #eab308; }
+    .tag.hard span.dot { background: #f97316; }
+
+    @media (max-width: 600px) {
+      .quiz-card {
+        padding: 18px 14px 14px;
+      }
+      .quiz-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .quiz-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+<div class="quiz-card">
+<div class="quiz-header">
+<div class="quiz-title-block">
+<h1>Cybersecurity Knowledge Check <span>20 Questions • 1 Per Screen</span></h1>
+<div class="quiz-subtitle">
+          5 Easy • 10 Medium • 5 Hard — each question labeled by difficulty.
+        </div>
+</div>
+<div class="quiz-meta">
+<div class="pill">
+<span></span>
+<div>Secure your skills</div>
+</div>
+<div id="question-counter">Question 1 of 20</div>
+</div>
+</div>
+<div class="progress">
+<div>Progress</div>
+<div class="progress-bar">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+</div>
+<div class="question-difficulty diff-easy" id="difficulty-label">
+<span class="dot"></span>
+<span id="difficulty-text">Easy</span>
+</div>
+<div class="question-text" id="question-text"></div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback">
+<span class="icon">!</span>
+<span id="feedback-text"></span>
+</div>
+<div class="actions">
+<button id="restart-btn" style="display:none;">Restart Quiz</button>
+<button disabled="" id="next-btn">
+        Next Question
+        <span>⟶</span>
+</button>
+</div>
+<div class="result" id="result"></div>
+</div>
+</div>
+<script>
+  const questions = [
+    // 1-5 Easy
+    {
+      text: "Which of the following is the strongest example of a password?",
+      difficulty: "easy",
+      options: [
+        "password123",
+        "Summer2024",
+        "H0ckey!92#Cloud",
+        "johnsmith"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "Which message is most likely a phishing attempt?",
+      difficulty: "easy",
+      options: [
+        "\"Your package has shipped; track it from your usual retailer account.\"",
+        "\"Your bank: Unusual sign-in detected, log in ONLY via our official app.\"",
+        "\"Click here immediately to avoid account termination; provide your password now.\"",
+        "\"Meeting note from your manager attached in your company system.\""
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "What does the \"s\" in \"https://\" indicate?",
+      difficulty: "easy",
+      options: [
+        "The site is government-owned",
+        "The site uses secure encryption for data in transit",
+        "The site is virus-free",
+        "The site is hosted in your country"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "Why is using public Wi-Fi without protection risky?",
+      difficulty: "easy",
+      options: [
+        "It drains your battery faster",
+        "Other users may intercept your traffic",
+        "It slows down your device permanently",
+        "It automatically deletes your files"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "What is two-factor authentication (2FA)?",
+      difficulty: "easy",
+      options: [
+        "Using two different passwords for one account",
+        "Logging in from two devices at the same time",
+        "Combining something you know with something you have or are",
+        "Changing your password every two days"
+      ],
+      correctIndex: 2
+    },
+
+    // 6-15 Medium
+    {
+      text: "Which term best describes software designed to secretly access or damage a system?",
+      difficulty: "medium",
+      options: [
+        "Malware",
+        "Firewall",
+        "Patch",
+        "Certificate"
+      ],
+      correctIndex: 0
+    },
+    {
+      text: "A criminal calls pretending to be IT support and asks for your password. What attack is this?",
+      difficulty: "medium",
+      options: [
+        "Brute force attack",
+        "Social engineering",
+        "DDoS attack",
+        "Zero-day exploit"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "The principle of least privilege means:",
+      difficulty: "medium",
+      options: [
+        "Users should share accounts to reduce overhead",
+        "Users get maximum rights to avoid blocking their work",
+        "Users receive only the minimum access needed to do their job",
+        "Only administrators can use the network"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "Which of the following is the best action if you suspect your corporate account is compromised?",
+      difficulty: "medium",
+      options: [
+        "Ignore it and see if it happens again",
+        "Post on social media asking if others see issues",
+        "Immediately change your password and notify security/IT",
+        "Forward your password to a colleague to verify"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "Ransomware primarily:",
+      difficulty: "medium",
+      options: [
+        "Steals hardware from your office",
+        "Encrypts data and demands payment for decryption",
+        "Monitors network traffic legally",
+        "Optimizes your system performance"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "A VPN (Virtual Private Network) mainly helps by:",
+      difficulty: "medium",
+      options: [
+        "Increasing your screen brightness",
+        "Automatically blocking all malware",
+        "Encrypting your network traffic and masking your IP",
+        "Backing up all your files to the cloud"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "What is the most secure way to store passwords?",
+      difficulty: "medium",
+      options: [
+        "In a text file named \"notes.txt\" on your desktop",
+        "In a reputable password manager with strong master password",
+        "On sticky notes on your monitor",
+        "Memorizing one short password for all sites"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "An email from \"security@yourbank.com\" asks you to log in via a link with a slightly misspelled domain. This is:",
+      difficulty: "medium",
+      options: [
+        "Typosquatting / phishing",
+        "Multi-factor authentication",
+        "Certificate pinning",
+        "Patch management"
+      ],
+      correctIndex: 0
+    },
+    {
+      text: "Why are software updates (patches) important for security?",
+      difficulty: "medium",
+      options: [
+        "They only add new visual themes",
+        "They reduce legal liability only",
+        "They fix known vulnerabilities attackers could exploit",
+        "They shorten startup time"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "Which file attachment should raise the MOST suspicion in an unexpected email?",
+      difficulty: "medium",
+      options: [
+        "A known colleague sending a PDF from an ongoing project",
+        "A zipped .exe file from an unknown sender asking you to run it",
+        "A calendar invite from your manager",
+        "A receipt PDF from a purchase you recognize"
+      ],
+      correctIndex: 1
+    },
+
+    // 16-20 Hard
+    {
+      text: "Which option correctly describes the difference between encryption and hashing?",
+      difficulty: "hard",
+      options: [
+        "Both are reversible with the same key",
+        "Hashing is one-way; encryption is reversible with a key",
+        "Encryption is one-way; hashing is reversible",
+        "Neither is used to protect passwords"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "Multi-factor authentication that uses password + SMS code is:",
+      difficulty: "hard",
+      options: [
+        "Stronger than password-only, but weaker than app- or key-based codes",
+        "Weaker than using the same password twice",
+        "Equivalent to no authentication",
+        "Prohibited in all enterprises"
+      ],
+      correctIndex: 0
+    },
+    {
+      text: "An attacker tricks a user into installing a \"useful\" browser extension that steals cookies. This is best described as:",
+      difficulty: "hard",
+      options: [
+        "Insider threat",
+        "Malvertising / Trojan behavior",
+        "Denial-of-service",
+        "Physical tampering"
+      ],
+      correctIndex: 1
+    },
+    {
+      text: "What is a key reason default admin usernames/passwords on devices are dangerous?",
+      difficulty: "hard",
+      options: [
+        "They improve compatibility so attackers leave them alone",
+        "They are unique per device and cannot be guessed",
+        "They are widely known and easily scanned for by attackers",
+        "They cannot be changed by design"
+      ],
+      correctIndex: 2
+    },
+    {
+      text: "Which practice BEST aligns with secure corporate endpoint protection?",
+      difficulty: "hard",
+      options: [
+        "Allowing local admin rights to all for flexibility",
+        "Disabling logging to reduce storage use",
+        "Centralized EDR/antivirus, restricted admin rights, and enforced disk encryption",
+        "Using only perimeter firewalls and ignoring endpoints"
+      ],
+      correctIndex: 2
+    }
+  ];
+
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+
+  const questionTextEl = document.getElementById('question-text');
+  const optionsEl = document.getElementById('options');
+  const feedbackEl = document.getElementById('feedback');
+  const feedbackTextEl = document.getElementById('feedback-text');
+  const nextBtn = document.getElementById('next-btn');
+  const restartBtn = document.getElementById('restart-btn');
+  const resultEl = document.getElementById('result');
+  const progressFillEl = document.getElementById('progress-fill');
+  const questionCounterEl = document.getElementById('question-counter');
+  const difficultyLabelEl = document.getElementById('difficulty-label');
+  const difficultyTextEl = document.getElementById('difficulty-text');
+
+  function setDifficultyLabel(difficulty) {
+    difficultyLabelEl.classList.remove('diff-easy', 'diff-medium', 'diff-hard');
+    if (difficulty === 'easy') {
+      difficultyLabelEl.classList.add('diff-easy');
+      difficultyTextEl.textContent = 'Easy';
+    } else if (difficulty === 'medium') {
+      difficultyLabelEl.classList.add('diff-medium');
+      difficultyTextEl.textContent = 'Medium';
+    } else {
+      difficultyLabelEl.classList.add('diff-hard');
+      difficultyTextEl.textContent = 'Hard';
+    }
+  }
+
+  function loadQuestion() {
+    const q = questions[currentIndex];
+    answered = false;
+    nextBtn.disabled = true;
+    feedbackEl.className = 'feedback';
+    feedbackTextEl.textContent = '';
+    resultEl.style.display = 'none';
+
+    questionCounterEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+    setDifficultyLabel(q.difficulty);
+    questionTextEl.textContent = q.text;
+
+    const progressPercent = ((currentIndex) / questions.length) * 100;
+    progressFillEl.style.width = progressPercent + '%';
+
+    optionsEl.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const optDiv = document.createElement('div');
+      optDiv.className = 'option';
+      optDiv.dataset.index = idx;
+
+      const indexSpan = document.createElement('div');
+      indexSpan.className = 'option-index';
+      indexSpan.textContent = String.fromCharCode(65 + idx);
+
+      const textSpan = document.createElement('div');
+      textSpan.textContent = opt;
+
+      optDiv.appendChild(indexSpan);
+      optDiv.appendChild(textSpan);
+
+      optDiv.addEventListener('click', () => handleOptionClick(idx));
+
+      optionsEl.appendChild(optDiv);
+    });
+
+    if (currentIndex === questions.length - 1) {
+      nextBtn.textContent = 'View Results';
+    } else {
+      nextBtn.textContent = 'Next Question';
+    }
+  }
+
+  function handleOptionClick(selectedIndex) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentIndex];
+    const options = document.querySelectorAll('.option');
+
+    options.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+
+    options[selectedIndex].classList.add('selected');
+
+    const correctIndex = q.correctIndex;
+
+    options[correctIndex].classList.add('correct');
+
+    if (selectedIndex === correctIndex) {
+      score++;
+      feedbackEl.classList.add('visible', 'correct');
+      feedbackTextEl.textContent = "Correct. Well done — that aligns with cybersecurity best practices.";
+      feedbackEl.querySelector('.icon').textContent = "✓";
+    } else {
+      options[selectedIndex].classList.add('incorrect');
+      feedbackEl.classList.add('visible', 'incorrect');
+      feedbackTextEl.textContent =
+        `Incorrect. The correct answer is (${String.fromCharCode(65 + correctIndex)}): ${q.options[correctIndex]}.`;
+      feedbackEl.querySelector('.icon').textContent = "!";
+    }
+
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    const total = questions.length;
+    const percent = Math.round((score / total) * 100);
+
+    // Difficulty breakdown is fixed: 5 easy, 10 medium, 5 hard
+    const easyTotal = 5;
+    const medTotal = 10;
+    const hardTotal = 5;
+
+    // For a simple static quiz, we approximate counts by checking indexes
+    let easyCorrect = 0, medCorrect = 0, hardCorrect = 0;
+    questions.forEach((q, idx) => {
+      // We'll track per-question correctness by comparing score progression:
+      // To keep it simple & robust for this static page, store correctness on the question object.
+      if (q.userCorrect) {
+        if (q.difficulty === 'easy') easyCorrect++;
+        else if (q.difficulty === 'medium') medCorrect++;
+        else hardCorrect++;
+      }
+    });
+
+    resultEl.innerHTML = `
+      <h2>Your Results</h2>
+      <p>You scored <strong>${score}</strong> out of <strong>${total}</strong> (<strong>${percent}%</strong>).</p>
+      <div class="result-grid">
+        <div class="tag easy"><span class="dot"></span><span>Easy: ${easyCorrect}/${easyTotal}</span></div>
+        <div class="tag medium"><span class="dot"></span><span>Medium: ${medCorrect}/${medTotal}</span></div>
+        <div class="tag hard"><span class="dot"></span><span>Hard: ${hardCorrect}/${hardTotal}</span></div>
+      </div>
+      <p style="margin-top:4px;">Use this breakdown to identify where to strengthen your cybersecurity knowledge.</p>
+    `;
+    resultEl.style.display = 'block';
+    restartBtn.style.display = 'inline-flex';
+    nextBtn.style.display = 'none';
+    progressFillEl.style.width = '100%';
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (!answered) return;
+
+    // Mark correctness on question object for final breakdown
+    const q = questions[currentIndex];
+    if (!q.hasOwnProperty('userCorrect')) {
+      // Determine if last selection was correct by reading feedback style
+      q.userCorrect = feedbackEl.classList.contains('correct');
+    }
+
+    if (currentIndex === questions.length - 1) {
+      showResults();
+    } else {
+      currentIndex++;
+      loadQuestion();
+    }
+  });
+
+  restartBtn.addEventListener('click', () => {
+    score = 0;
+    currentIndex = 0;
+    questions.forEach(q => delete q.userCorrect);
+    nextBtn.style.display = 'inline-flex';
+    restartBtn.style.display = 'none';
+    loadQuestion();
+  });
+
+  // Initialize quiz
+  loadQuestion();
+</script>
+</body>
+</html>

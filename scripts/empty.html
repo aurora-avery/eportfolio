@@ -1,0 +1,175 @@
+<script>
+  const API_KEY = "PASTE_YOUR_COINMARKETCAP_KEY"; // 🔑 replace with your real key
+  const API_URL = 
+    "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest" +
+    "?symbol=BTC,ETH,USDT&convert=USD";
+
+  const REFRESH_MS = 5000;
+  const MAX_POINTS = 50;
+
+  const labels = [];
+  const series = { btc: [], eth: [], usdt: [] };
+
+  const ctx = document.getElementById("priceChart").getContext("2d");
+
+  const priceChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "BTC (USD)",
+          data: series.btc,
+          borderWidth: 1.6,
+          tension: 0.25,
+          pointRadius: 0,
+        },
+        {
+          label: "ETH (USD)",
+          data: series.eth,
+          borderWidth: 1.6,
+          tension: 0.25,
+          pointRadius: 0,
+        },
+        {
+          label: "USDT (USD)",
+          data: series.usdt,
+          borderWidth: 1.2,
+          tension: 0.25,
+          pointRadius: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: "#9ca3af",
+            font: { size: 9 },
+          },
+        },
+        tooltip: {
+          mode: "index",
+          intersect: false,
+          backgroundColor: "rgba(15,23,42,0.96)",
+          borderColor: "rgba(148,163,253,0.3)",
+          borderWidth: 1,
+          titleColor: "#e5e7eb",
+          bodyColor: "#9ca3af",
+          titleFont: { size: 10 },
+          bodyFont: { size: 9 },
+          padding: 8,
+        },
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: "#6b7280",
+            maxTicksLimit: 6,
+            font: { size: 8 },
+          },
+          grid: { display: false },
+        },
+        y: {
+          ticks: {
+            color: "#6b7280",
+            font: { size: 8 },
+          },
+          grid: {
+            color: "rgba(75,85,99,0.15)",
+          },
+        },
+      },
+      interaction: { mode: "index", intersect: false },
+    },
+  });
+
+  function formatUSD(value) {
+    if (value >= 1000) {
+      return "$" + value.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+    return "$" + value.toFixed(4);
+  }
+
+  function formatChange(val) {
+    const fixed = Math.abs(val) >= 1 ? val.toFixed(2) : val.toFixed(3);
+    return (val >= 0 ? "+" : "") + fixed + "%";
+  }
+
+  function setChangeElement(el, value) {
+    el.classList.remove("positive", "negative");
+    if (value > 0) el.classList.add("positive");
+    else if (value < 0) el.classList.add("negative");
+    el.textContent = "24h: " + formatChange(value);
+  }
+
+  async function fetchAndUpdate() {
+    try {
+      const res = await fetch(API_URL, {
+        headers: { "X-CMC_PRO_API_KEY": API_KEY },
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+
+      const btc = json.data.BTC.quote.USD.price;
+      const eth = json.data.ETH.quote.USD.price;
+      const usdt = json.data.USDT.quote.USD.price;
+
+      const btcCh = json.data.BTC.quote.USD.percent_change_24h;
+      const ethCh = json.data.ETH.quote.USD.percent_change_24h;
+      const usdtCh = json.data.USDT.quote.USD.percent_change_24h;
+
+      document.getElementById("btc-price").textContent = formatUSD(btc);
+      document.getElementById("eth-price").textContent = formatUSD(eth);
+      document.getElementById("usdt-price").textContent = formatUSD(usdt);
+
+      setChangeElement(document.getElementById("btc-change"), btcCh);
+      setChangeElement(document.getElementById("eth-change"), ethCh);
+      setChangeElement(document.getElementById("usdt-change"), usdtCh);
+
+      document.getElementById("btc-extra").textContent =
+        "Mkt leader • High volatility";
+      document.getElementById("eth-extra").textContent =
+        "Smart contracts hub";
+      document.getElementById("usdt-extra").textContent =
+        "USD-pegged stablecoin";
+
+      const now = new Date();
+      const label = now.toLocaleTimeString([], {
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+
+      labels.push(label);
+      series.btc.push(btc);
+      series.eth.push(eth);
+      series.usdt.push(usdt);
+
+      if (labels.length > MAX_POINTS) {
+        labels.shift();
+        series.btc.shift();
+        series.eth.shift();
+        series.usdt.shift();
+      }
+
+      priceChart.update("none");
+      document.getElementById("updated-at").textContent =
+        "Last updated: " + label;
+    } catch (err) {
+      console.error(err);
+      document.getElementById("updated-at").textContent =
+        "Error fetching data. Check API key or limits.";
+    }
+  }
+
+  fetchAndUpdate();
+  setInterval(fetchAndUpdate, REFRESH_MS);
+</script>

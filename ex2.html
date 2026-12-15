@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width," initial-scale='1.0"' name="viewport"/>
+<link href="css/custom2.css" rel="stylesheet" type="text/css"/>
+<title>Basic PHP</title>
+</head>
+<body>
+<div id="tt"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('tt');const a=1+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*12);window.__answer='Answer = '+a*b;el.outerHTML=`<p>Random times table: ${a} * ${b} = ____</p>`;})();</script>
+<script>
+        function showValue() {
+            const phpValue = "" + window.__answer + "";
+            document.getElementById('output') .innerText = phpValue;
+        }
+    </script>
+<div id="output" style="margin-top: 20px; font-weight: bold;"></div>
+<br/>
+<button onclick="showValue()">Show Answer</button>
+<button onclick="location.reload() ;">Try Another Problem</button>
+</body>
+</html>

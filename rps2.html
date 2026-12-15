@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Rock Paper Scissors Game" name="description"/>
+<link href="css/custom2.css" rel="stylesheet" type="text/css"/>
+<title>Rock Paper Scissors Game</title>
+</head>
+<body>
+<h1>Rock Paper Scissors Game</h1>
+<div id="rps"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('rps');const p=(q.get('player')||'').slice(0,1);const c=['r','p','s'][Math.floor(Math.random()*3)];
+const img={r:['rock','rock'],p:['paper','paper'],s:['scissors','scissors']};let o='';
+if(img[p])o+=`<p><img src="images/${img[p][0]}1.png" alt="image of hand as ${img[p][1]}"></p>`;
+o+=`<p><img src="images/${img[c][0]}2.png" alt="image of hand as ${img[c][1]}"></p> `;
+const win={r:'s',p:'r',s:'p'};if(!img[p])o+='<p>Pick rock, paper or scissors.</p>';else if(p===c)o+="<p>It's a draw</p>";else o+=win[p]===c?'<p>You win!</p>':'<p>Computer wins</p>';el.innerHTML=o;})();</script>
+<p>
+<button onclick="location.reload()" type="button">Replay</button>
+<button onclick="history.back()" type="button">Change Play</button>
+</p>
+</body>
+</html>

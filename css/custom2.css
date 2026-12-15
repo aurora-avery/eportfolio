@@ -1,0 +1,216 @@
+/* ---------- Table Styling ---------- */
+/* Table container for responsiveness */
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+/* Basic table styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  color: #333;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Table header */
+th {
+  background-color: #4CAF50; /* professional green */
+  color: white;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #3e8e41;
+}
+
+/* Table rows */
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Zebra striping for rows */
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover effect on rows */
+tbody tr:hover {
+  background-color: #e0f7e9;
+}
+
+/* Responsive font size for smaller screens */
+@media (max-width: 600px) {
+  table {
+    font-size: 14px;
+  }
+}
+
+
+/* added in to have buttons */
+
+.responsive-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+#countdown {
+     font-size: 2rem;
+     color: #2c3e50;
+}
+
+
+
+.run-button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 5px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.run-button:hover {
+  background-color: lightblue;
+}
+
+
+/* This is what keeps the hyperlinks highlighted blue  */
+a {
+  color: blue;
+  font-weight: bold;
+  text-decoration: none; /* optional: removes underline */
+}
+
+a:hover {
+  text-decoration: underline; /* optional: underline on hover */
+}
+
+
+/* Hide spinners in Chrome, Safari, Edge, and Opera */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+ 
+/* Hide spinners in Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* This is where I will update form for only my contact.php page */
+/* Container to hold the gradient background and center the card */
+.contact-wrapper {
+    background: linear-gradient(135deg, #cbf3c6 0%, #89c8e6 100%); /* Purple/Pink gradient from image */
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The main split card */
+.contact-card {
+    display: flex;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Left side styling (Teal) */
+.contact-left {
+    background-color: #00bcd4; /* Teal color */
+    color: #ffffff;
+    padding: 60px 40px;
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.contact-left h2 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contact-left p {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Right side styling (Form) */
+.contact-right {
+    padding: 50px 60px;
+    flex: 1.2;
+    min-width: 300px;
+    background: #ffffff;
+}
+
+.contact-right h2 {
+    color: #000000;
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.req-text {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* Form input styling */
+.contact-right input, 
+.contact-right textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #f2f2f2; /* Light grey inputs like the image */
+    font-size: 14px;
+}
+
+.contact-right textarea {
+    resize: vertical;
+}
+
+/* Submit button styling */
+.submit-btn {
+    background-color: #00bcd4;
+    color: #ffffff;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    display: block;
+    margin: 10px auto 0;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #0097a7;
+}
