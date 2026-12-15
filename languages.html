@@ -19,7 +19,6 @@
 <link href="css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Site CSS -->
 <link href="style.css" rel="stylesheet"/>
-
 <!-- ALL VERSION CSS -->
 <link href="css/versions.css" rel="stylesheet"/>
 <!-- Respsonsive CSS -->
@@ -32,21 +31,49 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
+<style>
+/* Blog: each post is a card; the response expands smoothly inside it */
+.blog-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
+.blog-card.open{box-shadow:0 10px 34px rgba(0,0,0,.14);}
+.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:#222;}
+.blog-card > h2{font-size:22px;margin:0 0 8px;color:#222;}
+.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:#444;}
+.blog-toggle{background:#9dc15b;color:#fff;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
+.blog-toggle:hover,.blog-toggle:focus{background:#7fa63f;outline:none;}
+.blog-card.open .blog-toggle{background:#333;}
+.blog-response{display:none;overflow:hidden;}
+.blog-response-inner{background:#f5f8f0;border-radius:10px;padding:18px 22px;margin-top:16px;}
+.blog-response-inner h2{font-size:20px;line-height:1.4;}
+.blog-response-inner h3{font-size:18px;margin-top:14px;}
+.blog-response-inner hr{border-color:#dfe6d3;}
+@media (max-width:600px){.blog-card{padding:20px 18px;}.blog-card > h1{font-size:20px;}.blog-response-inner{padding:14px;}}
+</style>
+<script>
+  // Expands/collapses a post's response with a smooth height animation and keeps the button's own label
+  function toggleInfo(divId, btn) {
+    const el = document.getElementById(divId);
+    const card = btn.closest('.blog-card');
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim().replace(/^(Show|Hide)\s+/, '');
+    const opening = el.dataset.open !== '1';
+    el.style.transition = 'height .45s ease';
+    if (opening) {
+      el.style.display = 'block'; el.style.height = '0px';
+      const target = el.scrollHeight; void el.offsetHeight;
+      el.style.height = target + 'px';
+      el.addEventListener('transitionend', function done() { el.style.height = 'auto'; el.removeEventListener('transitionend', done); });
+      el.dataset.open = '1'; btn.textContent = 'Hide ' + btn.dataset.label; btn.setAttribute('aria-expanded', 'true');
+      if (card) card.classList.add('open');
+    } else {
+      el.style.height = el.scrollHeight + 'px'; void el.offsetHeight;
+      el.style.height = '0px';
+      el.addEventListener('transitionend', function done() { el.style.display = 'none'; el.removeEventListener('transitionend', done); });
+      el.dataset.open = '0'; btn.textContent = 'Show ' + btn.dataset.label; btn.setAttribute('aria-expanded', 'false');
+      if (card) { card.classList.remove('open'); if (card.getBoundingClientRect().top < 0) card.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    }
+  }
+</script>
 </head>
 <body class="host_version">
-<script>
-	  function toggleInfo(divId, btn) {
-		const info = document.getElementById(divId);
-
-		if (info.style.display === "none" || info.style.display === "") {
-		  info.style.display = "block";
-		  btn.textContent = "Hide Blog Post";
-		} else {
-		  info.style.display = "none";
-		  btn.textContent = "Show Blog Post";
-		}
-	  }
-	</script>
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -114,10 +141,10 @@
 	   Sometimes they're my thoughts and sometimes I share my thoughts with ChatGPT and 
 	   other LLM AI tools and share this information. 😊 </strong></p>
 <br/>
-<h1>Do companies ever write sophisticated software in ways that turn out to be 
+<div class="blog-card"><h1>Do companies ever write sophisticated software in ways that turn out to be 
 	very inefficient and difficult to maintain (Nov 13, 2025)</h1>
-<br/><button onclick="toggleInfo('info10', this)">Show ChatGPT Response</button>
-<div id="info10" style="display:none;"><br/>
+<button aria-controls="info10" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info10', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info10"><div class="blog-response-inner">
 <h2>Yes — this happens all the time, even at large and highly respected companies.
 		  It’s one of the biggest (and most expensive) realities of the software industry.
 		  Here’s why.</h2>
@@ -263,13 +290,13 @@
 <hr/>
 <h3>⭐ Final Takeaway</h3>
 <p>These failures show that technical debt, fragile architectures, outdated systems, poor documentation, and rushed patches are often the root causes of catastrophic and expensive software disasters.</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>Is it fair to say that different programmers/software developers have their own 
+<div class="blog-card"><h1>Is it fair to say that different programmers/software developers have their own 
 	unique programming style (Nov 13, 2025)</h1>
-<br/><button onclick="toggleInfo('info9', this)">Show ChatGPT Response</button>
-<div id="info9" style="display:none;"><br/>
+<button aria-controls="info9" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info9', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info9"><div class="blog-response-inner">
 <p>Yes — absolutely.
 		  It is very fair (is it fair to say that different programmers/software developers have their own unique programming style
 		  and accurate) to say that programmers all have their own unique programming style.
@@ -338,13 +365,13 @@
 <h3>⭐ Final Answer</h3>
 <p>Yes — programmers absolutely have unique styles, just like writers have unique voices.
 		  There are best practices, but within those boundaries, each developer expresses their own identity through their code.</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>What's the difference between a compiled language and interpreted 
+<div class="blog-card"><h1>What's the difference between a compiled language and interpreted 
 	language (Nov 11, 2025)</h1>
-<br/><button onclick="toggleInfo('info8', this)">Show ChatGPT Response</button>
-<div id="info8" style="display:none;"><br/>
+<button aria-controls="info8" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info8', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info8"><div class="blog-response-inner">
 <p>They differ in how code becomes machine instructions: either before running (compiled) or as it runs (interpreted).</p>
 <h2>🧩 Compiled Languages (Ahead-of-time)</h2>
 <ul>
@@ -387,12 +414,12 @@
 <li><strong>Java:</strong> Source is compiled to bytecode; the JVM interprets or JIT-compiles it.</li>
 <li><strong>Python:</strong> Compiles to <code>.pyc</code> bytecode, then a VM interprets it.</li>
 </ul>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>Timeline of Influential Programming Languages (Nov 11, 2025)</h1>
-<br/><button onclick="toggleInfo('info7', this)">Show ChatGPT Response</button>
-<div id="info7" style="display:none;"><br/>
+<div class="blog-card"><h1>Timeline of Influential Programming Languages (Nov 11, 2025)</h1>
+<button aria-controls="info7" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info7', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info7"><div class="blog-response-inner">
 <p>This timeline shows the most influential programming languages by decade from 1950 to today, 
 	along with estimates of the cumulative number of languages invented.  Estimates are that there 
 	are currently 900-1,000 different programming languages that have been invented, although 
@@ -481,24 +508,24 @@
 </tr>
 </tbody>
 </table>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>Popularity of Languages (Nov 10, 2025)</h1>
-<br/><button onclick="toggleInfo('info6', this)">Show Blog Post</button>
-<div id="info6" style="display:none;"><br/>
+<div class="blog-card"><h1>Popularity of Languages (Nov 10, 2025)</h1>
+<button aria-controls="info6" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info6', this)" type="button">Show Blog Post</button>
+<div class="blog-response" id="info6"><div class="blog-response-inner">
 <p>Data I've enjoyed following over the years is the popularity of programming 
 	languages.  These are several good sources for this data. </p>
 <p><a href="https://www.tiobe.com/tiobe-index/" target="new">Tiobe</a></p>
 <p><a href="https://pypl.github.io/PYPL.html" target="new">Pypl</a></p>
 <p><a href="https://spectrum.ieee.org/top-programming-languages-2025" target="new">IEEE</a></p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>What are the different "generations" of programming languages?  (Nov 10, 2025)</h1>
-<br/><button onclick="toggleInfo('info5', this)">Show ChatGPT Response</button>
-<div id="info5" style="display:none;"><br/>
-<br/>
+<div class="blog-card"><h1>What are the different "generations" of programming languages?  (Nov 10, 2025)</h1>
+<button aria-controls="info5" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info5', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info5"><div class="blog-response-inner">
+
 <p>In the event you didn't know, the evolution of programming languages is described 
 	 by "generations" that occurred over the various decades programming languages have 
 	 been invented.  These are the generations that have been invented so far. </p>
@@ -511,12 +538,12 @@
 	 | 4GL        | Very High-Level      | Task-specific, declarative  | SQL, MATLAB       |
 	 | 5GL        | Problem-Solving / AI | Logic/constraints-based     | Prolog, LISP      |
 	</pre>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>Who Invented PHP and Python?  (Nov 5, 2025)</h1>
-<br/><button onclick="toggleInfo('info4', this)">Show Blog Post</button>
-<div id="info4" style="display:none;"><br/>
+<div class="blog-card"><h1>Who Invented PHP and Python?  (Nov 5, 2025)</h1>
+<button aria-controls="info4" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info4', this)" type="button">Show Blog Post</button>
+<div class="blog-response" id="info4"><div class="blog-response-inner">
 <h2>🧑‍💻 Inventor of PHP – Rasmus Lerdorf</h2>
 <p><strong>Rasmus Lerdorf</strong>, a Danish-Canadian programmer, created <strong>PHP</strong> in 
 	1994. Originally developed as a set of simple “Personal Home Page” tools written in C to 
@@ -536,12 +563,12 @@
 	data science, AI, and beyond. He is often affectionately known as Python’s 
 	<strong>“Benevolent Dictator for Life” (BDFL)</strong> for his long 
 	stewardship of the language.</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>ChatGPT Prompt (Nov 1, 2025): How Many Lines of Code Is a Typical Mid-Sized Web App?</h1>
-<br/><button onclick="toggleInfo('info3', this)">Show ChatGPT Response</button>
-<div id="info3" style="display:none;"><br/>
+<div class="blog-card"><h1>ChatGPT Prompt (Nov 1, 2025): How Many Lines of Code Is a Typical Mid-Sized Web App?</h1>
+<button aria-controls="info3" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info3', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info3"><div class="blog-response-inner">
 <p>Response: "There’s no single number, but we can estimate ranges based on what 
 	“mid-sized” means and what tech stack you’re using.</p>
 <h3>Typical Size of a Mid-Sized Web App</h3>
@@ -602,24 +629,24 @@
 </ul>
 <p><strong>✅ In summary:</strong><br/>
 	  A mid-sized modern web app usually has <strong>20,000–80,000 lines of handwritten code</strong>, depending on complexity, features, and tech stack.</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>ChatGPT Prompt (Oct 28, 2025): What is the most widely used web server side language?</h1>
-<br/><button onclick="toggleInfo('info2', this)">Show ChatGPT Response</button>
-<div id="info2" style="display:none;"><br/>
+<div class="blog-card"><h1>ChatGPT Prompt (Oct 28, 2025): What is the most widely used web server side language?</h1>
+<button aria-controls="info2" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info2', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info2"><div class="blog-response-inner">
 <p>Response: "The most widely used server-side web programming language is <strong>PHP</strong>. 
 	According to usage data from W3Techs, PHP is used on about <strong>73% of all websites</strong> whose 
 	server-side language they can identify.  PHP’s dominance owes a lot to its use in popular content 
 	management 	systems (CMS) like WordPress, which themselves power a large chunk of the web. Even though 
 	newer back-end languages and frameworks (e.g., Node.js, Python) are growing in popularity, 
 	they still represent a much smaller share of the 'web sites served' metric."</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>Is HTML programming?  (Oct 20, 2025)</h1>
-<br/><button onclick="toggleInfo('info1', this)">Show Blog Post</button>
-<div id="info1" style="display:none;"><br/>
+<div class="blog-card"><h1>Is HTML programming?  (Oct 20, 2025)</h1>
+<button aria-controls="info1" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info1', this)" type="button">Show Blog Post</button>
+<div class="blog-response" id="info1"><div class="blog-response-inner">
 <p><strong>No, HTML is not considered a programming language</strong>.  HTML = HyperText 
 	<strong>Markup Language. </strong>
 	It is a markup language, not a programming language. Its purpose is to structure content 
@@ -631,9 +658,9 @@
 	use. </p>
 <p>Examples of other computer languages that are not true "programming" languages, like 
 	HTML are: CSS, XML, and SVG. </p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
 </div><!-- end container -->
 </div><!-- end section -->
 <div class="parallax section dbcolor">
@@ -649,7 +676,7 @@
 <div class="widget-title">
 <h3>Personal Interests</h3>
 </div>
-<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
+<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" rel="noopener" style="color:#9dc15b;text-decoration:underline;" target="_blank">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
 </div><!-- end clearfix -->
 </div><!-- end col -->
 <div class="col-lg-4 col-md-4 col-xs-12">

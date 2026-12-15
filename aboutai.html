@@ -19,7 +19,6 @@
 <link href="css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Site CSS -->
 <link href="style.css" rel="stylesheet"/>
-
 <!-- ALL VERSION CSS -->
 <link href="css/versions.css" rel="stylesheet"/>
 <!-- Respsonsive CSS -->
@@ -32,21 +31,49 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
+<style>
+/* Blog: each post is a card; the response expands smoothly inside it */
+.blog-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
+.blog-card.open{box-shadow:0 10px 34px rgba(0,0,0,.14);}
+.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:#222;}
+.blog-card > h2{font-size:22px;margin:0 0 8px;color:#222;}
+.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:#444;}
+.blog-toggle{background:#9dc15b;color:#fff;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
+.blog-toggle:hover,.blog-toggle:focus{background:#7fa63f;outline:none;}
+.blog-card.open .blog-toggle{background:#333;}
+.blog-response{display:none;overflow:hidden;}
+.blog-response-inner{background:#f5f8f0;border-radius:10px;padding:18px 22px;margin-top:16px;}
+.blog-response-inner h2{font-size:20px;line-height:1.4;}
+.blog-response-inner h3{font-size:18px;margin-top:14px;}
+.blog-response-inner hr{border-color:#dfe6d3;}
+@media (max-width:600px){.blog-card{padding:20px 18px;}.blog-card > h1{font-size:20px;}.blog-response-inner{padding:14px;}}
+</style>
+<script>
+  // Expands/collapses a post's response with a smooth height animation and keeps the button's own label
+  function toggleInfo(divId, btn) {
+    const el = document.getElementById(divId);
+    const card = btn.closest('.blog-card');
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim().replace(/^(Show|Hide)\s+/, '');
+    const opening = el.dataset.open !== '1';
+    el.style.transition = 'height .45s ease';
+    if (opening) {
+      el.style.display = 'block'; el.style.height = '0px';
+      const target = el.scrollHeight; void el.offsetHeight;
+      el.style.height = target + 'px';
+      el.addEventListener('transitionend', function done() { el.style.height = 'auto'; el.removeEventListener('transitionend', done); });
+      el.dataset.open = '1'; btn.textContent = 'Hide ' + btn.dataset.label; btn.setAttribute('aria-expanded', 'true');
+      if (card) card.classList.add('open');
+    } else {
+      el.style.height = el.scrollHeight + 'px'; void el.offsetHeight;
+      el.style.height = '0px';
+      el.addEventListener('transitionend', function done() { el.style.display = 'none'; el.removeEventListener('transitionend', done); });
+      el.dataset.open = '0'; btn.textContent = 'Show ' + btn.dataset.label; btn.setAttribute('aria-expanded', 'false');
+      if (card) { card.classList.remove('open'); if (card.getBoundingClientRect().top < 0) card.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    }
+  }
+</script>
 </head>
 <body class="host_version">
-<script>
-	  function toggleInfo(divId, btn) {
-		const info = document.getElementById(divId);
-
-		if (info.style.display === "none" || info.style.display === "") {
-		  info.style.display = "block";
-		  btn.textContent = "Hide Blog Post";
-		} else {
-		  info.style.display = "none";
-		  btn.textContent = "Show Blog Post";
-		}
-	  }
-	</script>
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -110,14 +137,14 @@
 <div class="section lb" id="overviews">
 <div class="container">
 <!-- This begins the white body area -->
-<h2>ChatGPT Prompt (Nov 1, 2025):</h2>
+<div class="blog-card"><h2>ChatGPT Prompt (Nov 1, 2025):</h2>
 <h3>To what extend can generative AI help a senior software 
 	  developer/engineer? Can it code an entire professional, production quality large software 
 	  project? Can it make the code secure? Can it integrate the code into other systems 
 	  without the software engineers knowledge and skill? Can it perform all the other SDLC phases?  Can it produce code that doesn't require skilled human reviewers?	  </h3>
-<br/><button onclick="toggleInfo('info1', this)">Show ChatGPT Response</button>
-<div id="info1" style="display:none;"><br/>
-<br/>
+<button aria-controls="info1" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info1', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info1"><div class="blog-response-inner">
+
 <h2>ChatGPT Response:</h2>
 <br/>
 <h2>To What Extent Can Generative AI Help a Senior Software Developer?</h2>
@@ -202,14 +229,14 @@
 			It can <strong>amplify</strong> what a senior developer does — accelerating development and insight —
 			but it <strong>cannot replace human judgment, context, or accountability.</strong>
 </p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h2>ChatGPT Prompt (Nov 6, 2025):</h2>
+<div class="blog-card"><h2>ChatGPT Prompt (Nov 6, 2025):</h2>
 <h3>Does a web developer still need to know how to code html, css and javascript?</h3>
-<br/><button onclick="toggleInfo('info2', this)">Show ChatGPT Response</button>
-<div id="info2" style="display:none;"><br/>
-<br/>
+<button aria-controls="info2" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info2', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info2"><div class="blog-response-inner">
+
 <h2>Response:</h2>
 <br/>
 <p><strong>Short answer:</strong> Yes — a web developer still needs to know HTML, CSS, and JavaScript, even in the age of AI and frameworks. But the <strong>depth</strong> and <strong>focus</strong> of that knowledge are evolving.</p>
@@ -278,22 +305,22 @@
 		So yes — a web developer absolutely still needs to know HTML, CSS, and JavaScript.
 		Those are your <strong>craftsmanship tools</strong>, and AI is your <strong>power tool</strong>.
 	  </h2>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
-<h1>ChatGPT Prompts (Nov 12, 2025)</h1>
+<div class="blog-card"><h1>ChatGPT Prompts (Nov 12, 2025)</h1>
 <p>I've read articles that A.I. will take most peoples jobs. How likely is this to occur in the next 10 years. Summarize an answer in two paragraphs.</p>
 <p>Will there still be a need for software engineers? One paragraph answer.</p>
-<br/><button onclick="toggleInfo('info3', this)">Show ChatGPT Response</button>
-<div id="info3" style="display:none;"><br/>
+<button aria-controls="info3" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info3', this)" type="button">Show ChatGPT Response</button>
+<div class="blog-response" id="info3"><div class="blog-response-inner">
 <p>There is a realistic chance that many jobs will see significant disruption in the next 10 years due to AI. Reports suggest that around 30 % of U.S. jobs could be highly exposed to automation by 2030, with as many as two-thirds of jobs “exposed” to some degree of AI task replacement. Another major estimate from Goldman Sachs Research puts outright job displacement in the U.S. at about 6–7 % under widespread AI adoption — though they note this might be temporary and partly offset by new jobs. </p>
 <p>On the other hand, it’s unlikely that “most jobs” will simply vanish within that timeframe. While certain entry-level, routine, white-collar and clerical roles appear to be especially vulnerable, many jobs are being transformed rather than eliminated — with workers needing to adapt skills and tasks to the new AI-augmented environment. </p>
 <p>In sum: significant change and displacement is probable, but a wholesale job wipe-out across most sectors in just a decade seems much less likely.</p>
 <h2>Yes — there will absolutely still be a need for software engineers in the coming decade, though the nature of the work will evolve. </h2>
 <p>AI tools will automate many coding tasks, testing, and documentation, but engineers will remain essential for designing complex systems, integrating AI safely, ensuring reliability and security, and translating human needs into technical solutions. As AI becomes a co-developer rather than a replacement, demand will likely shift toward engineers who understand both coding and AI orchestration, as well as system architecture, ethics, and problem-solving in novel domains — making adaptable, creative engineers even more valuable than before.</p>
+</div></div>
+
 </div>
-<br/>
-<hr style="height: 5px; background-color: blue; border: none;"/>
 </div><!-- end container -->
 </div><!-- end section -->
 <div class="parallax section dbcolor">
@@ -309,7 +336,7 @@
 <div class="widget-title">
 <h3>Personal Interests</h3>
 </div>
-<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
+<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" rel="noopener" style="color:#9dc15b;text-decoration:underline;" target="_blank">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
 </div><!-- end clearfix -->
 </div><!-- end col -->
 <div class="col-lg-4 col-md-4 col-xs-12">
