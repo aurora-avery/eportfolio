@@ -28,8 +28,23 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-
 <body class="host_version">
+<style>
+/* Web Projects: each section is a card so text and images stand out */
+.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
+.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
+.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
+.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
+.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
+.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
+.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
+.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
+.proj-card iframe{max-width:100%;border-radius:10px;}
+.proj-card > br:first-child{display:none;}
+.all-title-box{background-size:cover !important;background-position:center !important;}
+@media (max-width:600px){.proj-card{padding:20px 16px;}}
+</style>
+
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -87,7 +102,7 @@
 </nav>
 </header>
 <!-- End header -->
-<div class="all-title-box">
+<div class="all-title-box" style="background-image:url('images/hdr-clientserver.jpg');">
 <div class="container text-center">
 <h1>Client Server Computing and IT Job Market</h1>
 <p>by Aurora Avery</p>
@@ -95,7 +110,7 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<h2>What is the client server model?</h2>
+<div class="proj-card"><h2>What is the client server model?</h2>
 <blockquote>The client-server model is a network architecture where tasks and resources are divided between two main
         types of systems: clients and servers. The client is typically a user's device or application that requests
         services, such as retrieving data, running a process, or accessing files. The server is a more powerful system
@@ -103,14 +118,14 @@
         request-response pattern: the client sends a request, and the server returns the appropriate data or action.
         This model is widely used in web applications, email, online banking, and many other networked systems because
         it centralizes resources, improves security, and supports multiple clients simultaneously. -ChatGPT</blockquote>
-<h2>Advantages of the client server model</h2>
+</div><div class="proj-card"><h2>Advantages of the client server model</h2>
 <ol>
 <li>Scalability – There are lots of systems that can connect to servers, which can be upgraded to allow more users as needed.</li>
 <li>Centralized resources and management – There is a saved backup of files allowing users to restore version of applications that could have been lost from their personal device. As well as making updates as they choose.</li>
 <li>Improved security – There is a central point to restrict access or create authentication.</li>
 <li>Better maintenance and updates – Individual devices don't require updating as the server is maintained to support all users.</li>
 </ol>
-<h2>Examples of Client Server Software</h2>
+</div><div class="proj-card"><h2>Examples of Client Server Software</h2>
 <!-- This is a 6 row by 3 column table -->
 <table>
 <thead>
@@ -148,7 +163,7 @@
 </tr>
 </tbody>
 </table>
-<h2>Examples of TCP/IP Protocols</h2>
+</div><div class="proj-card"><h2>Examples of TCP/IP Protocols</h2>
 <ul>
 <li>HTTP - hypertext transfer protocol</li>
 <li>HTTPS - secure/encrypted web pages</li>
@@ -156,7 +171,7 @@
 <li>DHCP - Dynamic Host Configuration Protocol</li>
 <li>SMTP - simple mail transfer protocol (outgoing)</li>
 </ul>
-<h2>Examples of network utilities</h2>
+</div><div class="proj-card"><h2>Examples of network utilities</h2>
 <ul>
 <li><a href="https://www.whois.com/whois/">whois</a> - database of who owns domain names</li>
 <li>ping - test if a host/resource is available</li>
@@ -186,19 +201,19 @@
 </tr>
 </table>
 <br/>
-<h2>Software/Web Related Certifications</h2>
+</div><div class="proj-card"><h2>Software/Web Related Certifications</h2>
 <ul>
 <li><a href="https://www.coursera.org/specializations/python">Python for Everybody Specialization</a> - Has you build a Python webpage from University of Michigan professors.</li>
 <li><a href="https://www.coursera.org/specializations/meta-full-stack-developer">Meta Full-Stack Developer Specialization Coursera</a> - Through this program, you'll gain hands-on experience with core full-stack web development technologies including Python, Javascript, HTML, CSS, React, and Django from Meta instructors.</li>
 <li><a href="https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science?index=product&amp;queryId=bc8b9df122263e483afca1794b40e66f&amp;position=3">HarvardX: CS50's Introduction to Computer Science</a> - Topics include abstraction, algorithms, data structures, encapsulation, resource management, security, software engineering, and web development. Languages include C, Python, SQL, and JavaScript plus CSS and HTML from Harvard Professors.</li>
 </ul>
-<h2>Current Software/Web Openings and Technical Skills</h2>
+</div><div class="proj-card"><h2>Current Software/Web Openings and Technical Skills</h2>
 <ul>
 <li><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=bl-PErceoFWyargID0RWLg&amp;page=1">Software Developer for DataAnnotation</a> - Python or Javascript proficiency. Also all of the following programming languages are also relevant: TypeScript, C, C#, C++, HTML/CSS, React, Go, Java, Kotlin, SQL, and Swift. (with or currently enrolled in bachelor's degree)</li>
 <li><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=PdD9Bv1dMX9aMg41MJbmLQ&amp;page=1">Defense Software Engineer II for Belcan</a> - Ability to develop in C, C++, Python with a Bachelor's in Computer Science required.</li>
 <li> <a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=IMp3_ZPVxTmD2Aba-LJCaA&amp;page=1">Junior Full Stack Software Engineer for AccordWave, LLC</a> - Degree in Computer Science alongside Git and PHP proficiency.</li>
 </ul>
-</div><!-- end container -->
+</div></div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->
 <footer class="footer">
@@ -209,7 +224,7 @@
 <div class="widget-title">
 <h3>Personal Interests</h3>
 </div>
-<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
+<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" rel="noopener" style="color:#9dc15b;text-decoration:underline;" target="_blank">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
 </div><!-- end clearfix -->
 </div><!-- end col -->
 <div class="col-lg-4 col-md-4 col-xs-12">

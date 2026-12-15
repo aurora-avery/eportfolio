@@ -31,6 +31,21 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
+<style>
+/* Web Projects: each section is a card so text and images stand out */
+.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
+.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
+.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
+.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
+.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
+.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
+.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
+.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
+.proj-card iframe{max-width:100%;border-radius:10px;}
+.proj-card > br:first-child{display:none;}
+.all-title-box{background-size:cover !important;background-position:center !important;}
+@media (max-width:600px){.proj-card{padding:20px 16px;}}
+</style>
 </head>
 <body class="host_version">
 <!-- LOADER -->
@@ -88,15 +103,15 @@
 </nav>
 </header>
 <!-- End header -->
-<div class="all-title-box">
+<div class="all-title-box" style="background-image:url('images/hdr-miscscripts.jpg');">
 <div class="container text-center">
 <h1>Misc Scripts</h1>
 </div>
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<h2>These scripts are all made with one file each using HTML/JS </h2><br/>
-<h3>JavaScript Games</h3>
+<div class="proj-card"><h2>These scripts are all made with one file each using HTML/JS </h2><br/>
+</div><div class="proj-card"><h3>JavaScript Games</h3>
 <p><a href="scripts/rps.html">Rock Paper Scissors game</a> - with advanced A.I. (more than 
 		just a random computer move).  This A.I. algorithm uses the second-order Markov model 
 		— meaning the computer doesn't just look at the players last move, but their last 
@@ -106,25 +121,25 @@
 <p><a href="scripts/hangman.html">Hangman game</a> - JavaScript.</p>
 <p><a href="scripts/slot.html">Slot Machine game</a> - JavaScript.</p>
 <br/>
-<h3>JavaScript Quizzes</h3>
+</div><div class="proj-card"><h3>JavaScript Quizzes</h3>
 <p><a href="scripts/cyberquiz.html">Cybersecurity Quiz</a> - JavaScript and CSS.</p>
 <p><a href="scripts/typing.html">Typing Speed Script</a> - Test your speed.</p>
 <p><a href="scripts/webinterview.html">Entry Level Web Developer Interview</a> - JavaScript and CSS.</p>
 <p><a href="scripts/tuition_estimator.html">Tuition Calculator</a> - pure JavaScript (client-side)</p>
 <br/>
-<h3>JavaScript Effects</h3>
+</div><div class="proj-card"><h3>JavaScript Effects</h3>
 <p><a href="scripts/solar.html">Solar System</a> - uses three.js library - highly interactive</p>
 <p><a href="scripts/clocks.html">World Clocks</a> - JavaScript</p>
 <p><a href="scripts/transition.html">Page color animation with chill music</a></p>
 <br/>
-<h3>JavaScript Interactivity</h3>
+</div><div class="proj-card"><h3>JavaScript Interactivity</h3>
 <p><a href="scripts/piano.html">Playable Piano</a> - JavaScript</p>
 <p><a href="scripts/drums.html">Playable drum set</a> - JavaScript</p>
 <br/>
-<h3>JavaScript Numbers and Data</h3>
+</div><div class="proj-card"><h3>JavaScript Numbers and Data</h3>
 <p><a href="scripts/crypto.html">Crypto prices</a> - JavaScript</p>
 <p><a href="scripts/fibonacci.html">Fibonacci numbers display</a> - to 10,000,000 in JavaScript.</p>
-</div><!-- end container -->
+</div></div><!-- end container -->
 </div><!-- end section -->
 <div class="parallax section dbcolor">
 <div class="container">
@@ -139,7 +154,7 @@
 <div class="widget-title">
 <h3>Personal Interests</h3>
 </div>
-<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
+<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" rel="noopener" style="color:#9dc15b;text-decoration:underline;" target="_blank">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
 </div><!-- end clearfix -->
 </div><!-- end col -->
 <div class="col-lg-4 col-md-4 col-xs-12">
