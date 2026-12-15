@@ -31,6 +31,36 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
+<style>
+/* Résumé shown as a sheet of paper, matching the PDF résumé */
+.resume-desk{background:#2f3337;padding:60px 0 80px;}
+.resume-paper{background:#fff;max-width:980px;margin:0 auto;padding:56px 0 48px 52px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);border-radius:2px;color:#111;font-family:Georgia,"Liberation Serif","Times New Roman",serif;font-size:16px;line-height:1.45;}
+.resume-paper p,.resume-paper li{color:#111;font-family:inherit;font-size:16px;line-height:1.45;}
+.rp-head{padding-right:52px;}
+.rp-name{font-family:"Quicksand","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.09em;color:#111;margin:0 0 18px;}
+.rp-role{letter-spacing:.22em;font-size:14px !important;margin:0 0 0;padding-bottom:16px;border-bottom:1.5px solid #1f4e79;max-width:560px;}
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;margin-top:22px;}
+.rp-h{font-family:inherit;font-size:15px;letter-spacing:.16em;font-weight:400;color:#111;margin:0 0 8px;}
+.rp-main section{padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px solid #1f4e79;}
+.rp-main section:last-child{border-bottom:0;}
+.rp-job{font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.12em;color:#111;margin:14px 0 2px;}
+.rp-date{margin:0 0 4px !important;}
+.resume-paper ul{margin:0 0 6px 0;padding-left:22px;}
+.resume-paper li{margin-bottom:3px;list-style:disc;}
+.rp-side{background:#e4f0fa;padding:18px 26px 26px;margin-top:-4px;}
+.rp-side section{padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px solid #1f4e79;}
+.rp-side section:last-child{border-bottom:0;}
+.rp-side p{margin:0 0 6px;}
+.rp-school{font-weight:700;letter-spacing:.08em;}
+.resume-paper a{color:#1155aa;text-decoration:underline;font-weight:400;}
+@media (max-width:860px){
+  .resume-paper{padding:32px 22px;}
+  .rp-head{padding-right:0;}
+  .rp-name{font-size:34px;}
+  .rp-grid{grid-template-columns:1fr;}
+}
+@media print{.resume-desk{background:#fff;padding:0}.resume-paper{box-shadow:none;}}
+</style>
 </head>
 <body class="host_version">
 <!-- LOADER -->
@@ -93,52 +123,80 @@
 <h1>My Resume</h1>
 </div>
 </div>
-<div class="section lb" id="overviews">
+<div class="section resume-desk">
 <div class="container">
-<h1>Objective: </h1>
-<p>To obtain a junior level Software Engineer position where I can learn, be challenged, and have the space for growth within the company. I am looking for a company that will utilize and test my problem-solving skills to enhance end user experiences. However, I am also open to an AI training and engineering role that allows more self-ownership without large scale teams, in which I build for business objectives over users but have more individual impact.</p>
-<br/>
-<h1>Education: </h1>
-<p>Henry Ford College, Expected Graduation: May 2028 - Associate of Science, Computer Science</p>
-<br/>
-<h1>Experience: </h1>
-<br/>
-<h2>DTE Energy | Detroit, MI </h2>
-<p>Technical Co-op - Energy Gas Business Relationship Management</p>
-<p>June 2026 - Present</p>
-<ul>
-<li>Maintain operational visibility of the EG-BRM ServiceNow ticket dashboard, escalating
-                work-stoppage issues for immediate attention and proactively following up on aging tickets 
-                to maintain documented progress and prevent extended periods of inactivity. </li>
-<li>Own day-to-day Networking POC coordination, ensuring relevant stakeholders
-                receive timely information regarding network updates, maintenance, issues, and required actions. </li>
-<li>Maintain oversight of VRA expirations and new VRA needs, coordinating with 
-                project leaders to initiate or renew VRAs and prevent gaps in project requirements. </li>
-</ul>
-<h2>Intuit TurboTax | Remote </h2>
-<p>Customer Success Manager </p>
-<p>April 2022 - July 2025 </p>
-<ul>
-<li>Facilitated Variation Based Management (VBM) in which I would priority coach using root cause analysis for the highest negative impact agents on a team for KPIs. Liaised with product operations and compliance teams to relay top customer pain points and recurring bugs, leading to three workflow improvements that reduced ticket volume by 15% during the 2025 filing season.</li>
-<li>Analyzed agent-level training data to identify compliance gaps and misunderstandings around IRS policy communication, then provided updated guidance in correcting targeted micro-trainings - boosting policy accuracy in customer interactions. </li>
-<li>Monitored agent performance for schedule adherence - using PBI dashboards and coaching interventions, resulting in an 88%+ team compliance rate and top-quartile productivity scores during peak tax season.</li>
-</ul>
-<br/>
-<p>Customer Service Representative <br/>
-<br/>Jan 2021 - April 2022 
-        </p>
-<ul>
-<li>Met and consistently exceeded Key Performance Indicators (KPI) expectations including average handle time, resolution rate, and schedule adherence above 90%.</li>
-<li>Delivered exceptional customer service earning CSAT/NPS scores above 95% as a top impact performer across the team, by resolving complex tax-related inquiries with empathy and accuracy. </li>
-</ul>
-<br/>
-<h1>Certifications: </h1>
-<ul>
-<li>IBM certificate for Prompt Engineering</li>
-<li>Electric Minds Mentorship - certificate from DTE Energy &amp; Infosys</li>
-<li>CodePath WEB 101: Intro to Web Development - certificate (<a href="https://aurora-avery.github.io/AAvery_WEB101/" target="_blank" rel="noopener">see the site I built in the program</a>)</li>
-</ul>
-<p></p>
+<article class="resume-paper" aria-label="Résumé of Aurora Avery">
+  <header class="rp-head">
+    <h1 class="rp-name">AURORA AVERY</h1>
+    <p class="rp-role">SOFTWARE ENGINEER</p>
+  </header>
+  <div class="rp-grid">
+    <main class="rp-main">
+      <section>
+        <h2 class="rp-h">OBJECTIVE</h2>
+        <p>Software engineer who ships what I build and owns it afterward. I have released open-source World of Warcraft addons in Lua, built an internal search tool at DTE Energy in Power Apps with no prior experience, and use AI coding tools daily while checking what they produce. I want the ownership of a first engineering hire: learning what users need, releasing it, and keeping it running, on a mission I care about.</p>
+      </section>
+      <section>
+        <h2 class="rp-h">EXPERIENCE</h2>
+        <h3 class="rp-job">TECHNICAL CO-OP, IT - DTE ENERGY</h3>
+        <p class="rp-date">June 2026 - Present</p>
+        <ul>
+          <li>Built an internal BRM search tool in Microsoft Power Apps with no prior experience: it searches POs, applications and vendors, shows VRAs and SSL certificates, and exports to Excel.</li>
+          <li>Own tracking of VRA expirations and renewals, working directly with project leaders.</li>
+          <li>Took part in a DTE hackathon team project, Edison, an AI assistant for Home Protection Plus appliance replacement.</li>
+        </ul>
+        <h3 class="rp-job">OPEN SOURCE - WOW ADDONS (LUA)</h3>
+        <p class="rp-date">Ongoing</p>
+        <ul>
+          <li>Build and maintain three open-source addons (DecorDyeIndicator, VendorCurrencyHelper, DecorMapPins), published on GitHub and CurseForge with 93 combined downloads.</li>
+        </ul>
+        <h3 class="rp-job">CUSTOMER SUCCESS MANAGER - TURBOTAX</h3>
+        <p class="rp-date">April 2022 - July 2025</p>
+        <ul>
+          <li>Used root cause analysis to coach the highest-impact agents on a team. Relayed top customer pain points and recurring bugs to product operations and compliance, leading to three workflow improvements that reduced ticket volume by 15% in the 2025 filing season.</li>
+          <li>Analyzed training data to find compliance gaps around IRS policy communication and delivered targeted micro-trainings. Tracked adherence in PBI dashboards, reaching an 88%+ team compliance rate.</li>
+        </ul>
+        <h3 class="rp-job">CUSTOMER SERVICE REP. - TURBOTAX</h3>
+        <p class="rp-date">Jan 2021 - April 2022</p>
+        <ul>
+          <li>Exceeded KPI targets and earned CSAT/NPS scores above 95% as a top impact performer, resolving complex tax inquiries with empathy and accuracy.</li>
+        </ul>
+      </section>
+    </main>
+    <aside class="rp-side">
+      <section>
+        <h2 class="rp-h">CONTACT</h2>
+        <p><a href="mailto:auroraa.develops@gmail.com">auroraa.develops@gmail.com</a><br/>Dearborn, MI</p>
+        <p>My Portfolio:<br/><a href="https://aurora-avery.github.io/eportfolio/">aurora-avery.github.io/eportfolio</a></p>
+        <p>My GitHub:<br/><a href="https://github.com/aurora-avery" target="_blank" rel="noopener">github.com/aurora-avery</a></p>
+      </section>
+      <section>
+        <h2 class="rp-h">ADDITIONAL TRAINING</h2>
+        <p>IBM certificate for Prompt Engineering</p>
+        <p>CodePath WEB 101 (web development) &ndash; <a href="https://aurora-avery.github.io/AAvery_WEB101/" target="_blank" rel="noopener">see the site I built</a></p>
+      </section>
+      <section>
+        <h2 class="rp-h">ORGANIZATIONS</h2>
+        <p>Electric Minds Mentorship - certificate from DTE Energy &amp; Infosys</p>
+        <p>Phi Theta Kappa Honor Society, Alpha Xi Mu chapter</p>
+      </section>
+      <section>
+        <h2 class="rp-h">EDUCATION</h2>
+        <p class="rp-school">HENRY FORD COLLEGE,</p>
+        <p>EXPECTED GRADUATION: MAY 2028</p>
+        <p>AS of Science, Computer Science</p>
+        <p>3.9 GPA. Transferring to UM-Dearborn (CIS).</p>
+      </section>
+      <section>
+        <h2 class="rp-h">SKILLS/LANGUAGES</h2>
+        <ul>
+          <li>Python</li><li>C#</li><li>PHP</li><li>HTML5 &amp; CSS</li><li>Lua</li><li>Microsoft Power Apps</li><li>GitHub</li><li>Prompt Engineering</li>
+          <li>AI-Assisted Development: Claude, ChatGPT, Gemini</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</article>
 </div><!-- end container -->
 </div><!-- end section -->
 <div class="parallax section dbcolor">
