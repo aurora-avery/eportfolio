@@ -141,7 +141,7 @@
                         <h2>A little about me</h2>
                         <p>I got started on code by writing with Golang and then a couple years later found myself missing the passion of writing code to return.</p>
 
-                        <p> Now currently enrolled in a Computer Science degree program at Henry Ford college, I look forward to obtaining my coding knowledge through self-taught and tradional ways combined! </p>
+                        <p> Now currently enrolled in a Computer Science degree program at Henry Ford College, I look forward to obtaining my coding knowledge through self-taught and traditional ways combined! </p>
                     </div><!-- end messagebox -->
                 </div><!-- end col -->
 				
