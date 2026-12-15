@@ -94,7 +94,7 @@
 	/* ==============================================
      Bootstrap Touch Slider -->
      =============================================== */
-		$('#carouselExampleControls').bsTouchSlider();
+		if ($.fn.bsTouchSlider && $('#carouselExampleControls').length) { $('#carouselExampleControls').bsTouchSlider(); }
     /* ==============================================
      Tooltip -->
      =============================================== */
