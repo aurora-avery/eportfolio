@@ -37,7 +37,7 @@
         <div class="container">
             <div class="footer-distributed">
                 <div class="footer-left">                   
-                    <p class="footer-company-name">All Rights Reserved. &copy;   Design By : <a href="https://html.design/">html design</a></p>
+                    <p class="footer-company-name">© 2026 Aurora Avery. All Rights Reserved.</p>
                 </div>
 
                 <div class="footer-right">

@@ -2,7 +2,7 @@
 		<nav class="navbar navbar-expand-lg navbar-light bg-light">
 			<div class="container-fluid">
 				<a class="navbar-brand" href="index.php">
-					<img src="images/logo-hosting.png" alt="" />
+					<img src="images/logo-aurora-avery.png" alt="Aurora Avery ePortfolio" width="206" height="54" />
 				</a>
 				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
 					<span class="icon-bar"></span>
