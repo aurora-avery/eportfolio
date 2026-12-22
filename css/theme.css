@@ -83,3 +83,11 @@ body.host_version{background:var(--page);color:var(--text);}
 /* code samples in the blog posts */
 .blog-response-inner pre,.blog-response-inner pre code{background:var(--th);border:0;border-radius:6px;color:var(--text);}
 .blog-response-inner code{background:var(--th);color:var(--text);}
+
+/* Home page: the shaded About Me block */
+.about-block{margin:0;}
+.about-block .section-title{margin-bottom:28px;}
+.about-block .section-title h3{font-size:42px;font-weight:400;line-height:1.2;margin:0 0 16px;}
+.about-block .message-box p{margin:0 0 16px;}
+.about-block .post-media{margin:0;}
+@media (max-width:767px){.about-block .section-title h3{font-size:32px;}}
