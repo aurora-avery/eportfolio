@@ -1,44 +1,21 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 <head>
 <link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Day Lookup Form</title>
-<style>
-        .form-container {
-            width: 320px;
-            padding: 15px;
-            border: 1px solid #aaa;
-            border-radius: 6px;
-            background-color: #f9f9f9;
-        }
-
-        .form-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .form-row label {
-            width: 140px;
-            font-weight: bold;
-        }
-
-        .form-row input {
-            width: 140px;
-        }
-
-        input[type="submit"] {
-            width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            font-size: 16px;
-        }
-    </style>
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="css/blocks.css" rel="stylesheet"/>
+<link href="css/demo.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="demo-page">
+<header class="mini-bar"><a href="index.html">← Home</a></header>
+<main class="demo">
+<div class="block">
 <h2>Find a Day of the Week Date Loop</h2>
 <div class="form-container">
 <form action="days2.html" method="get">
@@ -61,5 +38,7 @@
 <input type="submit" value="Find"/>
 </form>
 </div>
+</div>
+</main>
 </body>
 </html>

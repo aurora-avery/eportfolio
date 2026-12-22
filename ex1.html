@@ -5,14 +5,22 @@
 <link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
-<meta content="width=device-width," initial-scale='1.0"' name="viewport"/>
-<link href="css/custom2.css" rel="stylesheet" type="text/css"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Basic PHP</title>
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="css/blocks.css" rel="stylesheet"/>
+<link href="css/demo.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="demo-page">
+<header class="mini-bar"><a href="php1.html">← Basic PHP</a></header>
+<main class="demo">
+<div class="block">
 <p>Hello World</p>
 <p>Hello World</p>
 <p>"Most good programmers do programming not because they expect to get paid
     or get adulation by the public, but because it is fun to program." - Linus Torvalds  </p><div id="today"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('today');const d=new Date();const p=n=>String(n).padStart(2,'0');el.outerHTML=`<p>Today is ${d.toLocaleDateString('en-US',{weekday:'long'})} ${p(d.getMonth()+1)}/${p(d.getDate())}/${d.getFullYear()}</p>`;})();</script><p>Go to <a href="https://www.w3schools.com/css/">W3Schools</a></p>
+</div>
+</main>
 </body>
 </html>

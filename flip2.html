@@ -25,10 +25,15 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -91,14 +96,13 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<!-- This begins the white body area -->
+<section class="block">
+<h2>Your flips</h2>
 <div id="flips"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('flips');const coin=(q.get('coin')||'').slice(0,5).replace(/[^a-z]/g,'');const flips=Math.min(parseInt((q.get('flips')||'0').slice(0,4))||0,9999);let h=0,t=0,o='';
-for(let x=1;x<=flips;x++){if(Math.random()<.5){o+=`<p>Flip #${x}: Heads <img src="images/${coin}_heads.png"></p>`;h++}else{o+=`<p>Flip #${x}: Tails <img src="images/${coin}_tails.png"></p>`;t++}}
-if(flips>0)o+=`<p>Total heads flipped: ${h} (${Math.round(h/flips*100)}%)</p><p>Total tails flipped: ${t} (${Math.round(t/flips*100)}%)</p>`;else o='<p>Enter how many times to flip the coin.</p>';el.innerHTML=o;})();</script>
-</div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+for(let x=1;x<=flips;x++){if(Math.random()<.5){o+=`<li class="tile"><img alt="" src="images/${coin}_heads.png" style="width:64px;height:64px;border-radius:50%;object-fit:cover"> Flip #${x}: Heads</li>`;h++}else{o+=`<li class="tile"><img alt="" src="images/${coin}_tails.png" style="width:64px;height:64px;border-radius:50%;object-fit:cover"> Flip #${x}: Tails</li>`;t++}}
+if(flips>0)o=`<ul class="tiles three" style="margin-bottom:22px">${o}</ul><p>Total heads flipped: ${h} (${Math.round(h/flips*100)}%)</p><p>Total tails flipped: ${t} (${Math.round(t/flips*100)}%)</p>`;else o='<p>Enter how many times to flip the coin.</p>';el.innerHTML=o;})();</script>
+<p style="margin-top:18px"><a href="flip.html">Flip again</a></p>
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

@@ -5,29 +5,17 @@
 <link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Date and Time Calculations</title>
-<style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f3f3;
-            padding: 40px;
-        }
-        h1 {
-            color: #333;
-        }
-        ol {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        li {
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-    </style>
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="css/blocks.css" rel="stylesheet"/>
+<link href="css/demo.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="demo-page">
+<header class="mini-bar"><a href="index.html">← Home</a></header>
+<main class="demo">
+<div class="block">
 <h1>Time Calculations</h1>
 <ol>
 <li hidden="" id="li-daysto"></li><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const m=document.getElementById('li-daysto');const add=h=>m.insertAdjacentHTML('beforebegin',h);const now=new Date();const day=86400000;const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
@@ -37,5 +25,7 @@ const tg=y=>{const d=new Date(y,10,1);const off=(4-d.getDay()+7)%7;return new Da
 add(`<li>Days until Thanksgiving (${y}): <strong>${Math.floor((t-now)/day)}</strong></li>`);
 add(`<li>Days until New Year: <strong>${Math.floor((new Date(now.getFullYear()+1,0,1)-now)/day)}</strong></li>`);})();</script>
 </ol>
+</div>
+</main>
 </body>
 </html>

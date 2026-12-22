@@ -1,3 +1,16 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
+<link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Day Results</title>
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="css/blocks.css" rel="stylesheet"/>
+<link href="css/demo.css" rel="stylesheet"/>
 <script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const n=(k,d,lo,hi)=>{const v=parseInt((q.get(k)||'').replace(/[^0-9]/g,'').slice(0,(k=='start'||k=='end')?4:2));return v>=lo&&v<=hi?v:d};
 let mo=n('month',1,1,12),dy=n('day',1,1,31),s=n('start',1850,1850,2010),e=n('end',1850,1850,2010);if(s>e)[s,e]=[e,s];
 const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -6,50 +19,11 @@ const m=document.getElementById('days-rows');let h='';for(let y=s;y<=e;y++){cons
 <td>${y}</td>
 <td>${ok?names[d.getDay()]:'Invalid Date'}</td>
 </tr>`}m.insertAdjacentHTML('beforebegin',h);});})();</script>
-<!DOCTYPE html>
-
-<html>
-<head>
-<link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
-<link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<meta charset="utf-8"/>
-<title>Day Results</title>
-<style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-
-        .container {
-            width: 420px;
-            padding: 15px;
-            border: 1px solid #aaa;
-            border-radius: 6px;
-            background-color: #f9f9f9;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            margin-top: 0;
-        }
-
-        table {
-            width: 420px;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        th, td {
-            padding: 10px;
-            border: 1px solid #666;
-            text-align: center;
-        }
-
-        th {
-            background-color: #ddd;
-        }
-    </style>
 </head>
-<body>
+<body class="demo-page">
+<header class="mini-bar"><a href="index.html">← Home</a></header>
+<main class="demo">
+<div class="block">
 <div class="container">
 <h2>Day of the Week Results</h2>
 <p><strong>Date:</strong> <span class="md"></span></p>
@@ -62,5 +36,7 @@ const m=document.getElementById('days-rows');let h='';for(let y=s;y<=e;y++){cons
 </tr>
 <tr hidden="" id="days-rows"></tr>
 </table>
+</div>
+</main>
 </body>
 </html>

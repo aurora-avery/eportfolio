@@ -25,6 +25,11 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
@@ -32,37 +37,39 @@
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 <style>
-/* Résumé shown as a sheet of paper, matching the PDF résumé */
-.resume-desk{background:#2f3337;padding:60px 0 80px;}
-.resume-paper{background:#fff;max-width:980px;margin:0 auto;padding:56px 0 48px 52px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);border-radius:2px;color:#111;font-family:Georgia,"Liberation Serif","Times New Roman",serif;font-size:16px;line-height:1.45;}
-.resume-paper p,.resume-paper li{color:#111;font-family:inherit;font-size:16px;line-height:1.45;}
+/* Résumé shown as a sheet of paper; prints white in either mode */
+:root{--rp:#143134;--rp-side:#1f4649;--rp-text:#e6f0ed;--rp-rule:#9dc15b;--rp-link:#7fd9cb;}
+html[data-theme=light]{--rp:#fff;--rp-side:#e4f0fa;--rp-text:#111;--rp-rule:#1f4e79;--rp-link:#1155aa;}
+.resume-desk{background:var(--page);padding:60px 0 80px;}
+.resume-paper{background:var(--rp);max-width:980px;margin:0 auto;padding:56px 0 48px 52px;box-shadow:var(--shadow);border-radius:2px;color:var(--rp-text);font-family:Georgia,"Liberation Serif","Times New Roman",serif;font-size:16px;line-height:1.45;}
+.resume-paper p,.resume-paper li{color:var(--rp-text);font-family:inherit;font-size:16px;line-height:1.45;}
 .rp-head{padding-right:52px;}
-.rp-name{font-family:"Quicksand","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.09em;color:#111;margin:0 0 18px;}
-.rp-role{letter-spacing:.22em;font-size:14px !important;margin:0 0 0;padding-bottom:16px;border-bottom:1.5px solid #1f4e79;max-width:560px;}
+.rp-name{font-family:"Quicksand","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.09em;color:var(--rp-text);margin:0 0 18px;}
+.rp-role{letter-spacing:.22em;font-size:14px !important;margin:0 0 0;padding-bottom:16px;border-bottom:1.5px solid var(--rp-rule);max-width:560px;}
 .rp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;margin-top:22px;}
-.rp-h{font-family:inherit;font-size:15px;letter-spacing:.16em;font-weight:400;color:#111;margin:0 0 8px;}
-.rp-main section{padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px solid #1f4e79;}
+.rp-h{font-family:inherit;font-size:15px;letter-spacing:.16em;font-weight:400;color:var(--rp-text);margin:0 0 8px;}
+.rp-main section{padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px solid var(--rp-rule);}
 .rp-main section:last-child{border-bottom:0;}
-.rp-job{font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.12em;color:#111;margin:14px 0 2px;}
+.rp-job{font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.12em;color:var(--rp-text);margin:14px 0 2px;}
 .rp-date{margin:0 0 4px !important;}
 .resume-paper ul{margin:0 0 6px 0;padding-left:22px;}
 .resume-paper li{margin-bottom:3px;list-style:disc;}
-.rp-side{background:#e4f0fa;padding:18px 26px 26px;margin-top:-4px;}
-.rp-side section{padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px solid #1f4e79;}
+.rp-side{background:var(--rp-side);padding:18px 26px 26px;margin-top:-4px;}
+.rp-side section{padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px solid var(--rp-rule);}
 .rp-side section:last-child{border-bottom:0;}
 .rp-side p{margin:0 0 6px;}
 .rp-school{font-weight:700;letter-spacing:.08em;}
-.resume-paper a{color:#1155aa;text-decoration:underline;font-weight:400;}
+.resume-paper a{color:var(--rp-link);text-decoration:underline;font-weight:400;}
 @media (max-width:860px){
   .resume-paper{padding:32px 22px;}
   .rp-head{padding-right:0;}
   .rp-name{font-size:34px;}
   .rp-grid{grid-template-columns:1fr;}
 }
-@media print{.resume-desk{background:#fff;padding:0}.resume-paper{box-shadow:none;}}
+@media print{:root,html[data-theme]{--rp:#fff;--rp-side:#e4f0fa;--rp-text:#111;--rp-rule:#1f4e79;--rp-link:#1155aa;}.resume-desk{background:#fff;padding:0}.resume-paper{box-shadow:none;}}
 </style>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -197,10 +204,6 @@
     </aside>
   </div>
 </article>
-</div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

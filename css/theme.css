@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Site theme: dark (default) and light colors, plus the sun/moon switch.
+   js/theme.js sets <html data-theme="dark|light"> and remembers the choice.
+   ========================================================================== */
+:root{
+  color-scheme:dark;
+  --page:#0c2022;
+  --page-0:rgba(12,32,34,0);
+  --block:#143134;
+  --block-top:#1a3d40;
+  --tile:#21494b;
+  --tile-hover:#2b5b5d;
+  --line:#2d5a5b;
+  --th:#0f2729;
+  --input:#0f2729;
+  --input-line:#5b8a88;
+  --head:#ffffff;
+  --text:#e6f0ed;
+  --muted:#b3cbc6;
+  --green:#9dc15b;
+  --aqua:#62cdbd;
+  --chrome:#0a1a1b;      /* navbar */
+  --footer:#091819;
+  --shadow:0 18px 40px rgba(0,0,0,.38);
+  --ombre:linear-gradient(135deg,#17513f 0%,#123f4d 55%,#0b2230 100%);
+  --ombre-panel:linear-gradient(160deg,#1f6a68,#154650);
+}
+html[data-theme=light]{
+  color-scheme:light;
+  --page:#e7f0ed;
+  --page-0:rgba(231,240,237,0);
+  --block:#ffffff;
+  --block-top:#ffffff;
+  --tile:#e4efeb;
+  --tile-hover:#d2e4de;
+  --line:#c3d6d0;
+  --th:#d0e2dc;
+  --input:#ffffff;
+  --input-line:#6b8d88;
+  --head:#10292b;
+  --text:#1c3436;
+  --muted:#48625f;
+  --green:#3f6414;
+  --aqua:#0a655e;
+  --chrome:#10292b;
+  --footer:#10292b;
+  --shadow:0 12px 30px rgba(16,41,43,.14);
+  --ombre:linear-gradient(135deg,#cbf3c6 0%,#89c8e6 100%);
+  --ombre-panel:linear-gradient(160deg,#0e7c78,#0d5a72);
+}
+
+/* ---------- Sun / moon switch ---------- */
+.theme-btn{align-items:center;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;flex:none;height:44px;justify-content:center;margin:0;padding:0;width:44px;}
+.theme-btn:hover{background:rgba(255,255,255,.12);border-color:#9dc15b;color:#9dc15b;}
+.theme-btn:focus-visible{outline:2px solid #9dc15b;outline-offset:3px;}
+.theme-btn svg{display:none;height:22px;width:22px;}
+html[data-theme=dark] .theme-btn .sun,html[data-theme=light] .theme-btn .moon{display:block;}
+.theme-btn.float{background:#10292b;bottom:16px;position:fixed;right:16px;z-index:99999;}
+@media (prefers-reduced-motion:no-preference){
+  .theme-btn.turned svg{animation:theme-turn .35s ease-out;}
+  @keyframes theme-turn{from{opacity:.2;transform:rotate(-70deg) scale(.7);}}
+}
+
+/* ---------- Main template: navbar ---------- */
+.top-navbar .bg-light{background:var(--chrome) !important;}
+.top-navbar .navbar-light .navbar-nav li .dropdown-menu{background:var(--block);}
+.top-navbar .dropdown-menu .dropdown-item{color:var(--text);}
+.top-navbar .theme-btn{margin-left:14px;}
+@media (max-width:991px){
+  .top-navbar .theme-btn{margin-left:auto;margin-right:12px;order:1;}
+  .top-navbar .navbar-toggler{order:2;}
+  .top-navbar .navbar-collapse{order:3;}
+}
+#preloader{background:var(--page);}
+
+/* ---------- Main template: text and tables inside sections ---------- */
+body.host_version{background:var(--page);color:var(--text);}
+:where(.host_version .section.lb) h1,:where(.host_version .section.lb) h2,:where(.host_version .section.lb) h3,:where(.host_version .section.lb) h4{color:var(--head);}
+:where(.host_version .section.lb) p,:where(.host_version .section.lb) li{color:var(--text);}
+:where(.host_version .section.lb) a{color:var(--aqua);}
+:where(.host_version .section.lb) table{background:var(--tile);color:var(--text);box-shadow:none;font-family:inherit;}
+:where(.host_version .section.lb) th{background:var(--th);border-bottom:0;color:var(--green);}
+:where(.host_version .section.lb) td{border-bottom:1px solid var(--line);color:var(--text);}
+:where(.host_version .section.lb) tbody tr,:where(.host_version .section.lb) tbody tr:nth-child(even){background:transparent;}
+:where(.host_version .section.lb) tbody tr:hover{background:var(--tile-hover);}
+:where(.host_version .section.lb) hr{border-color:var(--line);}
+
+/* ---------- Contact page ---------- */
+.contact-wrapper{background:var(--ombre);}
+.contact-card{background:var(--block);box-shadow:var(--shadow);}
+.contact-left{background:var(--ombre-panel);}
+.contact-right{background:var(--block);}
+.contact-right h2{color:var(--head);}
+.req-text{color:var(--muted);}
+.contact-right input,.contact-right textarea{background:var(--input);border:1px solid var(--input-line);color:var(--text);font-size:16px;}
+.contact-right input::placeholder,.contact-right textarea::placeholder{color:var(--muted);opacity:1;}
+.contact-right input:focus,.contact-right textarea:focus{border-color:var(--green);outline:2px solid var(--green);}
+.submit-btn{background:#9dc15b;color:#0c2022;}
+.submit-btn:hover{background:#b3d673;}
+@media (max-width:600px){.contact-right{padding:32px 22px;}.contact-left{padding:40px 24px;}}
+
+/* code samples in the blog posts */
+.blog-response-inner pre,.blog-response-inner pre code{background:var(--th);border:0;border-radius:6px;color:var(--text);}
+.blog-response-inner code{background:var(--th);color:var(--text);}

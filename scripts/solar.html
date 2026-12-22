@@ -4,6 +4,10 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<!-- Dark/light mode -->
+<link href="../css/theme.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>3D Solar System - Three.js (No Build)</title>
 <style>
@@ -80,7 +84,7 @@
     }
   </style>
 </head>
-<body>
+<body class="s-solar">
 <canvas id="scene"></canvas>
 <div id="hud">
 <h1>Solar System • 3D - use mouse wheel and button to move system around)</h1>
@@ -117,6 +121,15 @@
     // --- Scene & Camera ---
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x000000, 0.0012);
+
+    // sky color follows dark and light mode
+    function setSky() {
+      const sky = document.documentElement.dataset.theme === "light" ? 0x2c4a78 : 0x000000;
+      renderer.setClearColor(sky);
+      scene.fog.color.set(sky);
+    }
+    setSky();
+    document.addEventListener("themechange", setSky);
 
     const camera = new THREE.PerspectiveCamera(
       60,

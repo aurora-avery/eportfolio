@@ -7,14 +7,22 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Grade Calculator" name="description"/>
-<link href="css/custom2.css" rel="stylesheet" type="text/css"/>
 <title>Grade Calculator</title>
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<link href="css/blocks.css" rel="stylesheet"/>
+<link href="css/demo.css" rel="stylesheet"/>
 </head>
 <!-- This is used for Exam#2/Grade Calculator also some noting in tuition2.php-->
-<body>
+<body class="demo-page">
+<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<main class="demo">
+<div class="block">
 <h1>Grade Calculator - Fall 2025 Semester</h1>
 <div id="grade"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('grade');const f=k=>parseFloat((q.get(k)||'0').slice(0,6))||0;
 let g=['hw1','hw2','hw3','hw4','q1','q2','q3','q4','q5','exam1'].reduce((a,k)=>a+f(k),0)/485*100;g=Math.ceil(g);
 const l=g>100?'an A+!':g>=90?'an A!':g>=80?'an B!':g>=70?'an C.':g>=60?'an D.':'an E.';el.innerHTML=`<p>Current course grade is a ${g}%, which is ${l}</p>`;})();</script>
+</div>
+</main>
 </body>
 </html>

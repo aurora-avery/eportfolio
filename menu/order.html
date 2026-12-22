@@ -1,67 +1,87 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
 <meta content="CIS Restaurant: Lunch Menu" name="description"/>
-<title>CIS Restaurant Menu</title>
+<title>CIS Restaurant: Review Your Order</title>
+<!-- Dark/light mode -->
+<link href="../css/theme.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
 <link href="style.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
-<div id="container">
-<div class="image-wrapper">
-<p><img alt="Photo of inside of CIS 122 restaurant" class="noshow, scale-image" src="header.jpg"/></p>
-</div>
+<header class="r-nav">
+<a class="name" href="index.html">CIS Restaurant</a>
+<a aria-current="page" href="index.html">Menu</a>
+<a href="reports/index.html">Reports</a>
+<a href="../index.html">Portfolio</a>
+</header>
+<main class="wrap page">
+<h1>Review your order</h1>
+<p class="lede">Check the dishes below, then enter payment information, or <a href="javascript:history.go(-1)">go back</a> and change the order.</p>
 <form action="order2.html" id="myform" method="post" onsubmit="location.href='order2.html';return false;">
-<h2 class="blue center">Please review and submit your order</h2>
-<table class="tablectr">
-<tr><th>Menu Item</th><th>Quantity</th><th>Price</th><th>Sub Totol</th></tr>
-<tr hidden="" id="order-rows"></tr><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const m=document.getElementById('order-rows');const add=h=>m.insertAdjacentHTML('beforebegin',h);const items=[["wings", 7.99, "Boneless Wings and Skins Sampler"], ["nachos", 7.99, "Three Cheese Nachos"], ["dip", 6.99, "Spinach Artichoke Dip"], ["quesadilla", 7.99, "Santa Fe Chicken Quesadilla"], ["chips", 5.99, "Chips and Salsa"], ["calamari", 7.99, "Fried Calamari"], ["pastrami", 8.99, "Pastami Sandwich"], ["panini", 8.99, "Roasted Turkey & Avocado BLT Panini"], ["reuben", 8.99, "Reuben Sandwich"], ["vegetarian", 7.99, "Vegetarian Sandwich"]];let sub=0;
-for(const [k,p,n] of items){const qty=parseInt((q.get(k)||'0').slice(0,2))||0;if(qty>0){const it=qty*p;sub+=it;add(`<tr><td>${n}</td><td class="center">${qty}</td><td class="center">$${p.toFixed(2)}</td><td class="center">$${Math.round(it*100)/100}</td></tr>`)}}
-sub=Math.round(sub*100)/100;add(`<tr><td></td><td colspan="2">Sub-Total</td><td class="center">$${sub}</td></tr>`);
-const tax=(sub*.06).toFixed(2);add(`<tr><td></td><td colspan="2">Taxes</td><td class="center">$${tax}</td></tr>`);
-const code=(q.get('couponcode')||'').slice(0,15);let disc=0;
-if(code=='1234'||code=='5678'){disc=sub*.1;add(`<tr><td></td><td colspan="2">10% Discount</td><td class="center">$${money(disc)}</td></tr>`)}
-else if(code=='2345'||code=='6789'){disc=sub*.2;add(`<tr><td></td><td colspan="2">20% Discount</td><td class="center">$${money(disc)}</td></tr>`)}
-add(`<tr><td></td><th colspan="2">Total</th><td class="center">$${money(sub+Number(tax)-disc)}</td></tr>`);})();</script></table>
-<p class="center">Enter payment information below or <a href="javascript: history.go(-1)">go back</a> and change the order.</p>
-<h2 class="blue center">Payment Information</h2>
-<table class="tablectr">
-<tr><td>First Name</td><td>Last Name</td></tr>
-<tr>
-<td><input maxlength="30" name="firstname" size="20" type="text"/></td>
-<td><input maxlength="30" name="lastname" size="25" type="text"/></td>
-</tr>
-<tr><td>Phone Number</td><td>E-Mail Address</td></tr>
-<tr>
-<td>
-<input maxlength="3" name="phone1" size="3" type="text"/>-
-			<input maxlength="3" name="phone2" size="3" type="text"/>-
-			<input maxlength="4" name="phone3" size="4" type="text"/>
-</td>
-<td><input maxlength="35" name="email" size="25" type="email"/></td>
-</tr>
-<tr><td>Credit Card No CCV No</td><td>Zip Code</td></tr>
-<tr>
-<td>
-<select id="CardType" name="CardType">
+<div class="cols">
+<section class="card">
+<h2>Your order</h2>
+<table class="bill">
+<thead>
+<tr><th>Menu item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Subtotal</th></tr>
+</thead>
+<tbody id="order-rows"></tbody>
+</table>
+</section>
+<section class="card">
+<h2>Payment information</h2>
+<p class="note">This is a class project, so please don't enter a real card number. Nothing you type is sent or saved.</p>
+<div class="form">
+<div><label for="firstname">First name</label><input id="firstname" maxlength="30" name="firstname" type="text"/></div>
+<div><label for="lastname">Last name</label><input id="lastname" maxlength="30" name="lastname" type="text"/></div>
+<fieldset><legend>Phone number</legend>
+<div class="phone"><input aria-label="Area code" maxlength="3" name="phone1" type="tel"/><input aria-label="First three digits" maxlength="3" name="phone2" type="tel"/><input aria-label="Last four digits" maxlength="4" name="phone3" type="tel"/></div></fieldset>
+<div><label for="email">E-mail address</label><input id="email" maxlength="35" name="email" type="email"/></div>
+<div><label for="CardType">Card type</label><select id="CardType" name="CardType">
 <option value="AmEx">American Express</option>
 <option value="Discover">Discover</option>
 <option value="MasterCard">MasterCard</option>
 <option value="Visa">Visa</option>
-</select>
-<input id="CardNumber" maxlength="24" name="CardNumber" required="" size="24" type="text"/>
-</td>
-<td><input maxlength="5" name="zipcode" size="5" type="text"/></td>
-</tr>
-<tr><td colspan="4">* We only accept Mastercard, Visa, Discover, and American Express</td></tr>
-<tr><td class="center" colspan="2"><input type="submit" value="Submit"/></td></tr>
-</table>
-</form>
-<br/>
+</select></div>
+<div><label for="zipcode">Zip code</label><input id="zipcode" maxlength="5" name="zipcode" type="text"/></div>
+<div class="full"><label for="CardNumber">Card number</label><input autocomplete="off" id="CardNumber" maxlength="24" name="CardNumber" required="" type="text"/></div>
+<div class="full"><button class="btn" type="submit">Submit</button></div>
 </div>
+</section>
+</div>
+</form>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), body = document.getElementById('order-rows');
+  var items = [["wings", 7.99, "Boneless Wings and Skins Sampler"], ["nachos", 7.99, "Three Cheese Nachos"], ["dip", 6.99, "Spinach Artichoke Dip"], ["quesadilla", 7.99, "Santa Fe Chicken Quesadilla"], ["chips", 5.99, "Chips and Salsa"], ["calamari", 7.99, "Fried Calamari"], ["pastrami", 8.99, "Pastrami Sandwich"], ["turkey", 9.99, "Chipotle Honey Mustard Turkey Wrap"], ["panini", 8.99, "Roasted Turkey & Avocado BLT Panini"], ["reuben", 8.99, "Reuben Sandwich"], ["vegetarian", 7.99, "Vegetarian Sandwich"], ["burger", 9.99, "BBQ Bacon Cheddar Burger"], ["alfredo", 11.99, "Chicken and Mushroom Alfredo"], ["jambalaya", 12.99, "Cajun Jambalaya Pasta"], ["shrimp", 11.99, "Parmesan Shrimp Pasta"], ["chickenpasta", 10.99, "Parmesan Chicken Pasta"], ["angelhair", 10.99, "Angel Hair Pasta"], ["brownie", 7.99, "Chocolate-Fudge Brownie"], ["apple", 5.99, "Baked Apple Dumpling"]];
+  var money = function (cents) { return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function row(cells, cls) {
+    var tr = body.insertRow(); if (cls) tr.className = cls;
+    cells.forEach(function (c, i) { var td = tr.insertCell(); td.textContent = c; if (i) td.className = 'n'; });
+    return tr;
+  }
+  function sum(label, cents, cls) { var tr = row([label, money(cents)], cls); tr.cells[0].colSpan = 3; }
+  var sub = 0;
+  items.forEach(function (it) {
+    var n = Math.min(9, Math.max(0, parseInt((q.get(it[0]) || '0').slice(0, 2), 10) || 0)), price = Math.round(it[1] * 100);
+    if (n > 0) { sub += n * price; row([it[2], n, money(price), money(n * price)]); }
+  });
+  if (!sub) { row(['No dishes chosen yet. Go back to the menu to add some.']).cells[0].colSpan = 4; }
+  var tax = Math.round(sub * .06), code = (q.get('couponcode') || '').slice(0, 15);
+  var rate = { '1234': 10, '5678': 10, '2345': 20, '6789': 20 }[code] || 0, off = Math.round(sub * rate / 100);
+  sum('Subtotal', sub);
+  sum('Taxes', tax);
+  if (rate) row([rate + '% discount', '−' + money(off)]).cells[0].colSpan = 3;
+  sum('Total', sub + tax - off, 'total');
+})();
+</script>
 </body>
 </html>

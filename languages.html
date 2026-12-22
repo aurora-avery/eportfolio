@@ -25,6 +25,11 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
@@ -33,20 +38,22 @@
     <![endif]-->
 <style>
 /* Blog: each post is a card; the response expands smoothly inside it */
-.blog-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
-.blog-card.open{box-shadow:0 10px 34px rgba(0,0,0,.14);}
-.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:#222;}
-.blog-card > h2{font-size:22px;margin:0 0 8px;color:#222;}
-.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:#444;}
-.blog-toggle{background:#9dc15b;color:#fff;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
-.blog-toggle:hover,.blog-toggle:focus{background:#7fa63f;outline:none;}
-.blog-card.open .blog-toggle{background:#333;}
+.blog-card{background:linear-gradient(180deg,var(--block-top),var(--block) 90px);border-radius:12px;border-left:6px solid #9dc15b;box-shadow:var(--shadow);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
+.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:var(--head);}
+.blog-card > h2{font-size:22px;margin:0 0 8px;color:var(--head);}
+.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:var(--text);}
+.blog-toggle{background:#9dc15b;color:#0c2022;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
+.blog-toggle:hover,.blog-toggle:focus{background:#b3d673;}
+.blog-toggle:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+.blog-card.open .blog-toggle{background:var(--tile);color:var(--head);}
 .blog-response{display:none;overflow:hidden;}
-.blog-response-inner{background:#f5f8f0;border-radius:10px;padding:18px 22px;margin-top:16px;}
+.blog-response-inner{background:var(--tile);border-radius:8px;padding:18px 22px;margin-top:16px;}
 .blog-response-inner h2{font-size:20px;line-height:1.4;}
 .blog-response-inner h3{font-size:18px;margin-top:14px;}
-.blog-response-inner hr{border-color:#dfe6d3;}
+.blog-response-inner hr{border-color:var(--line);}
 @media (max-width:600px){.blog-card{padding:20px 18px;}.blog-card > h1{font-size:20px;}.blog-response-inner{padding:14px;}}
+.blog-response-inner table{background:var(--block) !important;margin:12px 0;}
+@media (max-width:600px){.blog-response-inner table{display:block;overflow-x:auto;}}
 </style>
 <script>
   // Expands/collapses a post's response with a smooth height animation and keeps the button's own label
@@ -73,7 +80,7 @@
   }
 </script>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -416,7 +423,7 @@
 </div>
 <div class="blog-card"><h1>Timeline of Influential Programming Languages (updated Dec 15, 2026)</h1>
 <button aria-controls="info7" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info7', this)" type="button">Show Claude Response</button>
-<div class="blog-response" id="info7"><div class="blog-response-inner"><p style="font-size:14px;color:#5b6b47;margin-bottom:14px;"><em>Originally answered by ChatGPT (Nov 11, 2025). Updated by Claude (Anthropic) on December 15, 2026 with current data.</em></p>
+<div class="blog-response" id="info7"><div class="blog-response-inner"><p style="font-size:14px;color:var(--muted);margin-bottom:14px;"><em>Originally answered by ChatGPT (Nov 11, 2025). Updated by Claude (Anthropic) on December 15, 2026 with current data.</em></p>
 <p>This timeline shows the most influential programming languages by decade, from the 1950s to today. How many programming languages exist depends on what you count: Wikipedia's list of notable languages has 700+, while the Online Historical Encyclopaedia of Programming Languages (HOPL) catalogs 8,945 across history. Only about 20–30 are in heavy everyday use at any one time.</p>
 <hr/>
 <h3>1950s – The Birth of High-Level Languages</h3>
@@ -460,7 +467,7 @@
 <hr/>
 <h3>Summary Table</h3>
 <table style="width:100%;border-collapse:collapse;">
-<tr style="background:#e6eedb;"><th style="padding:6px;text-align:left;">Decade</th><th style="padding:6px;text-align:left;">Key Languages</th><th style="padding:6px;text-align:left;">What changed</th></tr>
+<tr style=""><th style="padding:6px;text-align:left;">Decade</th><th style="padding:6px;text-align:left;">Key Languages</th><th style="padding:6px;text-align:left;">What changed</th></tr>
 <tr><td style="padding:6px;">1950s</td><td style="padding:6px;">Fortran, Lisp, COBOL</td><td style="padding:6px;">High-level code and compilers</td></tr>
 <tr><td style="padding:6px;">1960s</td><td style="padding:6px;">ALGOL, BASIC, Simula</td><td style="padding:6px;">Structure, teaching, first OOP ideas</td></tr>
 <tr><td style="padding:6px;">1970s</td><td style="padding:6px;">C, Pascal, Prolog, Smalltalk, SQL</td><td style="padding:6px;">Systems programming, databases</td></tr>
@@ -590,10 +597,10 @@
 </div>
 <div class="blog-card"><h1>Prompt (updated Dec 15, 2026): What is the most widely used web server side language?</h1>
 <button aria-controls="info2" aria-expanded="false" class="blog-toggle" onclick="toggleInfo('info2', this)" type="button">Show Claude Response</button>
-<div class="blog-response" id="info2"><div class="blog-response-inner"><p style="font-size:14px;color:#5b6b47;margin-bottom:14px;"><em>Originally answered by ChatGPT (Oct 28, 2025). Updated by Claude (Anthropic) on December 15, 2026 with current data.</em></p>
+<div class="blog-response" id="info2"><div class="blog-response-inner"><p style="font-size:14px;color:var(--muted);margin-bottom:14px;"><em>Originally answered by ChatGPT (Oct 28, 2025). Updated by Claude (Anthropic) on December 15, 2026 with current data.</em></p>
 <p>The most widely used server-side web language is still <strong>PHP</strong>. According to W3Techs (December 15, 2026), PHP runs on <strong>67.3%</strong> of websites whose server-side language can be identified. That's down from about 73% when this was first answered in October 2025, but it's still far ahead of everything else, largely because WordPress and other popular content management systems are built on it.</p>
 <table style="width:100%;max-width:520px;border-collapse:collapse;margin:10px 0;">
-<tr style="background:#e6eedb;"><th style="padding:6px;text-align:left;">Server-side language</th><th style="padding:6px;text-align:right;">Share of websites</th></tr>
+<tr style=""><th style="padding:6px;text-align:left;">Server-side language</th><th style="padding:6px;text-align:right;">Share of websites</th></tr>
 <tr><td style="padding:6px;">PHP</td><td style="padding:6px;text-align:right;">67.3%</td></tr>
 <tr><td style="padding:6px;">JavaScript (Node.js)</td><td style="padding:6px;text-align:right;">9.6%</td></tr>
 <tr><td style="padding:6px;">Ruby</td><td style="padding:6px;text-align:right;">7.5%</td></tr>
@@ -623,10 +630,6 @@
 	HTML are: CSS, XML, and SVG. </p>
 </div></div>
 </div>
-</div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

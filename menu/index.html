@@ -1,262 +1,204 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
 <meta content="CIS Restaurant: Lunch Menu" name="description"/>
 <title>CIS Restaurant Menu</title>
+<!-- Dark/light mode -->
+<link href="../css/theme.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
 <link href="style.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
-<div id="container">
-<div class="image-wrapper">
-<p><img alt="Photo of inside of CIS 122 restaurant" class="noshow scale-image" src="header.jpg"/></p>
-</div>
-<h1 class="center">MENU ORDER FORM</h1>
-<p class="blue">Select how many of each menu items you want to order using the drop-down menus below, and then click the “Calculate Total” button at the bottom of the menu to preview your order and the total amount due.</p>
-<form action="order.html" method="get">
-<div class="left">
-<h1>Appetizers</h1>
-<p><span class="menuitems">Boneless Wings and Skins Sampler</span>
-	  Order: 
-	<select name="wings">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>Boneless Buffalo Wings (chose from garlic, bbq, or spicy) and made to order Potato Skins. 7.99</p>
-<div class="image-wrapper">
-<p><img alt="Boneless Wings and Skins Sampler" class="noshow scale-image" src="wings.jpg"/></p>
-</div>
-<p><span class="menuitems">Three Cheese Nachos</span>
-	 	  Order: 
-	<select name="nachos">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>A mountain of crisp tortilla chips smothered in Monterey Jack, mozzarella, and cheddar cheeses then topped 
-	 with red onions, jalapepos, fresh cilantro, salsa, and sour cream. 7.99</p>
-<p><span class="menuitems">Spinach Artichoke Dip</span>
-	 	  Order: 
-	<select name="dip">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>Made with tender artichoke hearts and creamy Parmesan cheese. Served with unlimited crisp tortilla chips. 6.99</p>
-<p><span class="menuitems">Santa Fe Chicken Quesadilla</span>
-		  Order: 
-	<select name="quesadilla">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Seasoned chicken with grilled peppers and onions, feta, and Swiss cheese. Grilled then topped with our chile sauce. 7.99</p>
-<p><span class="menuitems">Chips and Salsa</span>
-	  Order: 
-	<select name="chips">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Warm tortilla chips (free refills) with our homemade zesty salsa. 5.99 </p>
-<p><span class="menuitems">Fried Calamari</span>
-	  Order: 
-	<select name="calamari">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Fresh calamari with spicy tomato and tartar sauce. 7.99</p>
-<h1>Sandwiches</h1>
-<p><span class="menuitems">Pastrami Sandwich</span>
-	  Order: 
-	<select name="pastrami">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-	Sliced pastrami with Swiss cheese, dijon mustard, and cole slaw. 8.99</p>
-<div class="image-wrapper">
-<p><img alt="Photo of inside of CIS 122 restaurant" class="noshow scale-image" src="pastrami.jpg"/></p>
-</div>
-<p><span class="menuitems">Roasted Turkey &amp; Avocado BLT Panini</span>
-	  Order: 
-	<select name="panini">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-	Roasted turkey raised without antibiotics, applewood-smoked bacon, lettuce, vine-ripened tomatoes 
-	and fresh avocado with reduced-fat olive oil mayo on our freshly baked Sourdough Bread. $8.99</p>
-<p><span class="menuitems">Reuben Sandwich</span>
-	  Order: 
-	<select name="reuben">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-	Large portion of corned beef with Swiss cheese, sauerkraut &amp; Russian dressing on grilled on your 
-	choice of hand-sliced bread. 8.99</p>
-<p><span class="menuitems">Vegetarian Sandwich</span>
-	  Order: 
-	<select name="vegetarian">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-	Smoked mozzarella, piquillo peppers, lettuce, tomato, olive oil &amp; vinegar on a grilled paesano roll. 7.99</p>
-<p><span class="menuitems">Chipotle Honey Mustard Turkey Wrap</span>
-	  Order: 
-	<select name="turkey">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Sliced oven roasted turkey, crisp lettuce, tomatoes, smoked bacon and Monterey Jack and cheddar 
-		cheeses are drizzled with chipotle honey mustard sauce then wrapped up tight in a warm tortilla. 9.99</p>
-<div class="image-wrapper">
-<p><img alt="Chipotle Honey Mustard Turkey Wrap" class="noshow scale-image" src="turkey.jpg"/></p>
-</div>
-<p><span class="menuitems">BBQ Bacon Chedder Burger</span>
-	  Order: 
-	<select name="burger">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Beef patty, Canadian bacon, cheddar, bacon, bbq sauce, mayo, lettuce &amp; tomato, kaiser bun. 9.99</p>
-</div>
-<div class="right">
-<h1>Italian</h1>
-<p><span class="menuitems">Cajun Jambalaya Pasta</span>
-	  Order: 
-	<select name="jambalaya">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Shrimp, chicken, and andouille sausage sauteed with onions and peppers in a spicy Cajun cream sauce. 12.99</p>
-<p><span class="menuitems">Parmesan Shrimp Pasta</span>
-	  Order: 
-	<select name="shrimp">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Spicy sauteed shrimp served over penne in Parmesan cream with diced tomatoes.  11.99</p>
-<p><span class="menuitems">Parmesan Chicken Pasta</span>
-	  Order: 
-	<select name="chickenpasta">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Parmesan-crusted chicken breast over penne pasta tossed in Parmesan cream sauce, then finished with tomato-basil sauce and Swiss. 10.99</p>
-<p><span class="menuitems">Angel Hair Pasta</span>
-	  Order: 
-	<select name="angelhair">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		With roma tomatoes, roasted eggplant, garlic, basil, pine nuts, feta, parmesan and olive oil. 10.99</p>
-<p><span class="menuitems">Chicken and Mushroom Alfredo</span>
-	  Order: 
-	<select name="alfredo">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Seasoned chicken tossed with linguini pasta, Cajun spices, sauteed baby portabella mushrooms, green peas, and 
-		rich Parmesan cream sauce. 11.99</p>
-<div class="image-wrapper">
-<p><img alt="Chicken and Mushroom Alfredo" class="noshow scale-image" src="alfredo.jpg"/></p>
-</div>
-<h1>Desserts</h1>
-<p><span class="menuitems">Baked Apple Dumplin</span>
-	  Order: 
-	<select name="apple">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		Covered with Pecan Streusel and Premium Vanilla Bean Ice Cream n' Apple Topping. 5.99</p>
-<p><span class="menuitems">Chocolate-Fudge Brownie</span>
-	  Order: 
-	<select name="brownie">
-<option value="0">0</option> <option value="1">1</option>
-<option value="2">2</option> <option value="3">3</option>
-<option value="4">4</option> <option value="5">5</option>
-<option value="6">6</option> <option value="7">7</option>
-<option value="8">8</option> <option value="9">9</option>
-</select>
-<br/>
-		A warm chocolate-fudge brownie topped with vanilla ice cream, caramel sauce and pecans. 7.99</p>
-<div class="image-wrapper">
-<p><img alt="Chocolate fudge brownie" class="noshow scale-image" src="brownie.jpg"/></p>
+<header class="r-nav">
+<a class="name" href="index.html">CIS Restaurant</a>
+<a aria-current="page" href="index.html">Menu</a>
+<a href="reports/index.html">Reports</a>
+<a href="../index.html">Portfolio</a>
+</header>
+<div class="hero">
+<div class="wrap">
+<h1>Lunch Menu</h1>
+<p>Choose how many of each dish you want, then select “Calculate Total” to preview your order and the total amount due.</p>
 </div>
 </div>
-<div class="clear"></div>
-<p>If you have a coupon code, enter it here: <br/>
-<input maxlength="15" name="couponcode" size="15" type="input"/></p>
-<p><input type="submit" value="Calculate Total"/></p>
+<form action="order.html" id="menu" method="get">
+<main class="wrap">
+<section class="course">
+<h2>Appetizers</h2>
+<div class="dishes">
+<div class="dish photo" data-price="7.99">
+<img alt="Boneless Wings and Skins Sampler" height="128" loading="lazy" src="wings.jpg" width="128"/>
+<h3>Boneless Wings and Skins Sampler</h3>
+<span class="price">$7.99</span>
+<p>Boneless Buffalo Wings (choose from garlic, bbq, or spicy) and made to order Potato Skins.</p>
+<div class="qty"><button aria-label="One less Boneless Wings and Skins Sampler" type="button">−</button><input aria-label="Quantity of Boneless Wings and Skins Sampler" max="9" min="0" name="wings" type="number" value="0"/><button aria-label="One more Boneless Wings and Skins Sampler" type="button">+</button></div>
+</div>
+<div class="dish" data-price="7.99">
+<h3>Three Cheese Nachos</h3>
+<span class="price">$7.99</span>
+<p>A mountain of crisp tortilla chips smothered in Monterey Jack, mozzarella, and cheddar cheeses then topped with red onions, jalapeños, fresh cilantro, salsa, and sour cream.</p>
+<div class="qty"><button aria-label="One less Three Cheese Nachos" type="button">−</button><input aria-label="Quantity of Three Cheese Nachos" max="9" min="0" name="nachos" type="number" value="0"/><button aria-label="One more Three Cheese Nachos" type="button">+</button></div>
+</div>
+<div class="dish" data-price="6.99">
+<h3>Spinach Artichoke Dip</h3>
+<span class="price">$6.99</span>
+<p>Made with tender artichoke hearts and creamy Parmesan cheese. Served with unlimited crisp tortilla chips.</p>
+<div class="qty"><button aria-label="One less Spinach Artichoke Dip" type="button">−</button><input aria-label="Quantity of Spinach Artichoke Dip" max="9" min="0" name="dip" type="number" value="0"/><button aria-label="One more Spinach Artichoke Dip" type="button">+</button></div>
+</div>
+<div class="dish" data-price="7.99">
+<h3>Santa Fe Chicken Quesadilla</h3>
+<span class="price">$7.99</span>
+<p>Seasoned chicken with grilled peppers and onions, feta, and Swiss cheese. Grilled then topped with our chile sauce.</p>
+<div class="qty"><button aria-label="One less Santa Fe Chicken Quesadilla" type="button">−</button><input aria-label="Quantity of Santa Fe Chicken Quesadilla" max="9" min="0" name="quesadilla" type="number" value="0"/><button aria-label="One more Santa Fe Chicken Quesadilla" type="button">+</button></div>
+</div>
+<div class="dish" data-price="5.99">
+<h3>Chips and Salsa</h3>
+<span class="price">$5.99</span>
+<p>Warm tortilla chips (free refills) with our homemade zesty salsa.</p>
+<div class="qty"><button aria-label="One less Chips and Salsa" type="button">−</button><input aria-label="Quantity of Chips and Salsa" max="9" min="0" name="chips" type="number" value="0"/><button aria-label="One more Chips and Salsa" type="button">+</button></div>
+</div>
+<div class="dish" data-price="7.99">
+<h3>Fried Calamari</h3>
+<span class="price">$7.99</span>
+<p>Fresh calamari with spicy tomato and tartar sauce.</p>
+<div class="qty"><button aria-label="One less Fried Calamari" type="button">−</button><input aria-label="Quantity of Fried Calamari" max="9" min="0" name="calamari" type="number" value="0"/><button aria-label="One more Fried Calamari" type="button">+</button></div>
+</div>
+</div>
+</section>
+<section class="course">
+<h2>Sandwiches</h2>
+<div class="dishes">
+<div class="dish photo" data-price="8.99">
+<img alt="Pastrami Sandwich" height="128" loading="lazy" src="pastrami.jpg" width="128"/>
+<h3>Pastrami Sandwich</h3>
+<span class="price">$8.99</span>
+<p>Sliced pastrami with Swiss cheese, dijon mustard, and cole slaw.</p>
+<div class="qty"><button aria-label="One less Pastrami Sandwich" type="button">−</button><input aria-label="Quantity of Pastrami Sandwich" max="9" min="0" name="pastrami" type="number" value="0"/><button aria-label="One more Pastrami Sandwich" type="button">+</button></div>
+</div>
+<div class="dish photo" data-price="9.99">
+<img alt="Chipotle Honey Mustard Turkey Wrap" height="128" loading="lazy" src="turkey.jpg" width="128"/>
+<h3>Chipotle Honey Mustard Turkey Wrap</h3>
+<span class="price">$9.99</span>
+<p>Sliced oven roasted turkey, crisp lettuce, tomatoes, smoked bacon and Monterey Jack and cheddar cheeses are drizzled with chipotle honey mustard sauce then wrapped up tight in a warm tortilla.</p>
+<div class="qty"><button aria-label="One less Chipotle Honey Mustard Turkey Wrap" type="button">−</button><input aria-label="Quantity of Chipotle Honey Mustard Turkey Wrap" max="9" min="0" name="turkey" type="number" value="0"/><button aria-label="One more Chipotle Honey Mustard Turkey Wrap" type="button">+</button></div>
+</div>
+<div class="dish" data-price="8.99">
+<h3>Roasted Turkey &amp; Avocado BLT Panini</h3>
+<span class="price">$8.99</span>
+<p>Roasted turkey raised without antibiotics, applewood-smoked bacon, lettuce, vine-ripened tomatoes and fresh avocado with reduced-fat olive oil mayo on our freshly baked Sourdough Bread.</p>
+<div class="qty"><button aria-label="One less Roasted Turkey &amp; Avocado BLT Panini" type="button">−</button><input aria-label="Quantity of Roasted Turkey &amp; Avocado BLT Panini" max="9" min="0" name="panini" type="number" value="0"/><button aria-label="One more Roasted Turkey &amp; Avocado BLT Panini" type="button">+</button></div>
+</div>
+<div class="dish" data-price="8.99">
+<h3>Reuben Sandwich</h3>
+<span class="price">$8.99</span>
+<p>Large portion of corned beef with Swiss cheese, sauerkraut &amp; Russian dressing, grilled on your choice of hand-sliced bread.</p>
+<div class="qty"><button aria-label="One less Reuben Sandwich" type="button">−</button><input aria-label="Quantity of Reuben Sandwich" max="9" min="0" name="reuben" type="number" value="0"/><button aria-label="One more Reuben Sandwich" type="button">+</button></div>
+</div>
+<div class="dish" data-price="7.99">
+<h3>Vegetarian Sandwich</h3>
+<span class="price">$7.99</span>
+<p>Smoked mozzarella, piquillo peppers, lettuce, tomato, olive oil &amp; vinegar on a grilled paesano roll.</p>
+<div class="qty"><button aria-label="One less Vegetarian Sandwich" type="button">−</button><input aria-label="Quantity of Vegetarian Sandwich" max="9" min="0" name="vegetarian" type="number" value="0"/><button aria-label="One more Vegetarian Sandwich" type="button">+</button></div>
+</div>
+<div class="dish" data-price="9.99">
+<h3>BBQ Bacon Cheddar Burger</h3>
+<span class="price">$9.99</span>
+<p>Beef patty, Canadian bacon, cheddar, bacon, bbq sauce, mayo, lettuce &amp; tomato, kaiser bun.</p>
+<div class="qty"><button aria-label="One less BBQ Bacon Cheddar Burger" type="button">−</button><input aria-label="Quantity of BBQ Bacon Cheddar Burger" max="9" min="0" name="burger" type="number" value="0"/><button aria-label="One more BBQ Bacon Cheddar Burger" type="button">+</button></div>
+</div>
+</div>
+</section>
+<section class="course">
+<h2>Italian</h2>
+<div class="dishes">
+<div class="dish photo" data-price="11.99">
+<img alt="Chicken and Mushroom Alfredo" height="128" loading="lazy" src="alfredo.jpg" width="128"/>
+<h3>Chicken and Mushroom Alfredo</h3>
+<span class="price">$11.99</span>
+<p>Seasoned chicken tossed with linguini pasta, Cajun spices, sauteed baby portabella mushrooms, green peas, and rich Parmesan cream sauce.</p>
+<div class="qty"><button aria-label="One less Chicken and Mushroom Alfredo" type="button">−</button><input aria-label="Quantity of Chicken and Mushroom Alfredo" max="9" min="0" name="alfredo" type="number" value="0"/><button aria-label="One more Chicken and Mushroom Alfredo" type="button">+</button></div>
+</div>
+<div class="dish" data-price="12.99">
+<h3>Cajun Jambalaya Pasta</h3>
+<span class="price">$12.99</span>
+<p>Shrimp, chicken, and andouille sausage sauteed with onions and peppers in a spicy Cajun cream sauce.</p>
+<div class="qty"><button aria-label="One less Cajun Jambalaya Pasta" type="button">−</button><input aria-label="Quantity of Cajun Jambalaya Pasta" max="9" min="0" name="jambalaya" type="number" value="0"/><button aria-label="One more Cajun Jambalaya Pasta" type="button">+</button></div>
+</div>
+<div class="dish" data-price="11.99">
+<h3>Parmesan Shrimp Pasta</h3>
+<span class="price">$11.99</span>
+<p>Spicy sauteed shrimp served over penne in Parmesan cream with diced tomatoes.</p>
+<div class="qty"><button aria-label="One less Parmesan Shrimp Pasta" type="button">−</button><input aria-label="Quantity of Parmesan Shrimp Pasta" max="9" min="0" name="shrimp" type="number" value="0"/><button aria-label="One more Parmesan Shrimp Pasta" type="button">+</button></div>
+</div>
+<div class="dish" data-price="10.99">
+<h3>Parmesan Chicken Pasta</h3>
+<span class="price">$10.99</span>
+<p>Parmesan-crusted chicken breast over penne pasta tossed in Parmesan cream sauce, then finished with tomato-basil sauce and Swiss.</p>
+<div class="qty"><button aria-label="One less Parmesan Chicken Pasta" type="button">−</button><input aria-label="Quantity of Parmesan Chicken Pasta" max="9" min="0" name="chickenpasta" type="number" value="0"/><button aria-label="One more Parmesan Chicken Pasta" type="button">+</button></div>
+</div>
+<div class="dish" data-price="10.99">
+<h3>Angel Hair Pasta</h3>
+<span class="price">$10.99</span>
+<p>With roma tomatoes, roasted eggplant, garlic, basil, pine nuts, feta, parmesan and olive oil.</p>
+<div class="qty"><button aria-label="One less Angel Hair Pasta" type="button">−</button><input aria-label="Quantity of Angel Hair Pasta" max="9" min="0" name="angelhair" type="number" value="0"/><button aria-label="One more Angel Hair Pasta" type="button">+</button></div>
+</div>
+</div>
+</section>
+<section class="course">
+<h2>Desserts</h2>
+<div class="dishes">
+<div class="dish photo" data-price="7.99">
+<img alt="Chocolate-Fudge Brownie" height="128" loading="lazy" src="brownie.jpg" width="128"/>
+<h3>Chocolate-Fudge Brownie</h3>
+<span class="price">$7.99</span>
+<p>A warm chocolate-fudge brownie topped with vanilla ice cream, caramel sauce and pecans.</p>
+<div class="qty"><button aria-label="One less Chocolate-Fudge Brownie" type="button">−</button><input aria-label="Quantity of Chocolate-Fudge Brownie" max="9" min="0" name="brownie" type="number" value="0"/><button aria-label="One more Chocolate-Fudge Brownie" type="button">+</button></div>
+</div>
+<div class="dish" data-price="5.99">
+<h3>Baked Apple Dumpling</h3>
+<span class="price">$5.99</span>
+<p>Covered with Pecan Streusel and Premium Vanilla Bean Ice Cream n' Apple Topping.</p>
+<div class="qty"><button aria-label="One less Baked Apple Dumpling" type="button">−</button><input aria-label="Quantity of Baked Apple Dumpling" max="9" min="0" name="apple" type="number" value="0"/><button aria-label="One more Baked Apple Dumpling" type="button">+</button></div>
+</div>
+</div>
+</section>
+</main>
+<div class="order-bar">
+<div class="wrap">
+<output id="running" for="menu">No dishes chosen yet</output>
+<label>Coupon code <input class="field" maxlength="15" name="couponcode" type="text"/></label>
+<button class="btn" type="submit">Calculate Total</button>
+</div>
+</div>
 </form>
-</div>
+<script>
+// quantity buttons and the running subtotal
+(function () {
+  var dishes = [].slice.call(document.querySelectorAll('.dish')), out = document.getElementById('running');
+  function qty(d) { return Math.min(9, Math.max(0, parseInt(d.querySelector('input').value, 10) || 0)); }
+  function update() {
+    var count = 0, cents = 0;
+    dishes.forEach(function (d) {
+      var q = qty(d);
+      count += q; cents += q * Math.round(d.dataset.price * 100);
+      d.classList.toggle('chosen', q > 0);
+    });
+    out.textContent = count ? count + (count === 1 ? ' dish, $' : ' dishes, $') + (cents / 100).toFixed(2) + ' before tax' : 'No dishes chosen yet';
+  }
+  dishes.forEach(function (d) {
+    var b = d.querySelectorAll('button'), i = d.querySelector('input');
+    b[0].onclick = function () { i.value = Math.max(0, qty(d) - 1); update(); };
+    b[1].onclick = function () { i.value = Math.min(9, qty(d) + 1); update(); };
+    i.addEventListener('input', update);
+  });
+  window.addEventListener('pageshow', update);
+})();
+</script>
 </body>
 </html>

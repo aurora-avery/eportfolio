@@ -25,30 +25,19 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
-<link href="css/budget.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -110,44 +99,45 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<!-- Add an image tag -->
-<div class="proj-card"><p><img alt="Budget" src="images/budget.jpg"/></p>
-</div><div class="proj-card"><h2>Budget Tracker </h2>
+<section class="block">
+<h2>Budget Tracker</h2>
 <form action="budget2.html" method="get">
-<table style="width: 50%">
-<tr>
-<td>Income</td>
-<td><input max="20000" min="0" name="income" step=".01" type="number" value="0"/></td>
-</tr>
-<tr>
-<td>Housing</td>
-<td><input max="4000" min="0" name="housing" step=".01" type="number" value="0"/></td>
-</tr>
-<tr>
-<td>Transportation</td>
-<td><input max="1000" min="0" name="trans" step=".01" type="number" value="0"/></td>
-</tr>
-<tr>
-<td>Food</td>
-<td><input max="2000" min="0" name="food" step=".01" type="number" value="0"/></td>
-</tr>
-<tr>
-<td>Internet &amp; Phone</td>
-<td><input max="500" min="0" name="internet" step=".01" type="number" value="0"/></td>
-</tr>
-<tr>
-<td>Electricity &amp; Gas</td>
-<td><input max="1000" min="0" name="utilities" step=".01" type="number" value="0"/></td>
-</tr>
-</table>
-<tr>
-<input type="submit" value="Submit"/>
-</tr>
+<div class="block-split">
+<div>
+<h3>Money coming in</h3>
+<div>
+<label for="income">Income</label>
+<input id="income" max="20000" min="0" name="income" step=".01" type="number" value="0"/>
+</div>
+<h3>Monthly expenses</h3>
+<div class="block-split even" style="gap:0 24px;">
+<div>
+<label for="housing">Housing</label>
+<input id="housing" max="4000" min="0" name="housing" step=".01" type="number" value="0"/>
+</div>
+<div>
+<label for="trans">Transportation</label>
+<input id="trans" max="1000" min="0" name="trans" step=".01" type="number" value="0"/>
+</div>
+<div>
+<label for="food">Food</label>
+<input id="food" max="2000" min="0" name="food" step=".01" type="number" value="0"/>
+</div>
+<div>
+<label for="internet">Internet &amp; Phone</label>
+<input id="internet" max="500" min="0" name="internet" step=".01" type="number" value="0"/>
+</div>
+<div>
+<label for="utilities">Electricity &amp; Gas</label>
+<input id="utilities" max="1000" min="0" name="utilities" step=".01" type="number" value="0"/>
+</div>
+</div>
+<input class="block-btn" type="submit" value="Submit"/>
+</div>
+<div class="notch-img"><i class="fa fa-usd" aria-hidden="true"></i><img alt="Budget" src="images/budget.jpg"/></div>
+</div>
 </form>
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

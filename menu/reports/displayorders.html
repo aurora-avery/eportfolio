@@ -1,7 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+
+<html lang="en">
+<head>
 <link href="../../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
-<link href="../../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/><meta charset="utf-8"/><title>Display All Orders</title>
-<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="../style.css" rel="stylesheet"/>
-<style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.5}pre{background:#f4f4f4;padding:12px;overflow:auto;white-space:pre-wrap}</style></head>
-<body><h2>Display All Orders</h2><p>This report originally ran live against the restaurant's MySQL database on the college server, using PHP PDO. That database isn't part of this static portfolio, so the report can't run here. This is the query it used:</p><pre>SELECT * FROM payment</pre><p><a href="index.html">← Back</a></p></body></html>
+<link href="../../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
+<meta content="Display All Orders" name="description"/>
+<title>Display All Orders</title>
+<!-- Dark/light mode -->
+<link href="../../css/theme.css" rel="stylesheet"/>
+<script src="../../js/theme.js"></script>
+<link href="../style.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<header class="r-nav">
+<a class="name" href="../index.html">CIS Restaurant</a>
+<a href="../index.html">Menu</a>
+<a aria-current="page" href="../reports/index.html">Reports</a>
+<a href="../../index.html">Portfolio</a>
+</header>
+<main class="wrap page">
+<h1>Display All Orders</h1>
+<p class="lede">This report originally ran live against the restaurant's MySQL database on the college server, using PHP PDO. That database isn't part of this static portfolio, so the report can't run here.</p>
+<section class="card">
+<h2>The query it used</h2>
+<pre>SELECT *
+FROM payment</pre>
+<a class="btn" href="index.html">All reports</a>
+</section>
+</main>
+</body>
+</html>

@@ -23,6 +23,11 @@
 <link href="css/versions.css" rel="stylesheet"/>
 <!-- Responsive CSS -->
 <link href="css/responsive.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <!-- <link rel="stylesheet" href="css/custom.css"> -->
 <!-- Modernizer for Portfolio -->
@@ -32,7 +37,7 @@
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -88,14 +93,20 @@
 </nav>
 </header>
 <!-- End header -->
-<p>
-<h2> Budget Tracker </h2>
-</p>
-<div id="budget"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('budget');const f=k=>parseFloat((q.get(k)||'0').slice(0,6))||0;const inc=f('income');const ex=f('housing')+f('trans')+f('food')+f('internet')+f('utilities');const rem=inc-ex;
-const fx=n=>n.toFixed(2);let o=`<p> Total Income: $${fx(inc)}</p><p> Total expenses: $${fx(ex)}</p>`;
-o+=rem>1000?`<p> You have $${fx(rem)} left over at the end of the month. Great job!</p>`:rem>500?`<p> You have $${fx(rem)} left over at the end of the month. Good job.</p>`:`<p> You have $${fx(rem)} left over at the end of the month. Let's examine our budget further.</p>`;el.innerHTML=o;})();</script>
-<div class="parallax section dbcolor">
+<div class="all-title-box" style="background-image:url('images/hdr-budget.jpg');">
+<div class="container text-center">
+<h1>Budget Tracker</h1>
+</div>
+</div>
+<div class="section lb">
 <div class="container">
+<section class="block">
+<h2>Your month</h2>
+<div id="budget"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('budget');const f=k=>parseFloat((q.get(k)||'0').slice(0,6))||0;const inc=f('income');const ex=f('housing')+f('trans')+f('food')+f('internet')+f('utilities');const rem=inc-ex;
+const fx=n=>n.toFixed(2);const usd=n=>(n<0?"-$":"$")+fx(Math.abs(n));let o=`<ul class="tiles three" style="margin-bottom:22px"><li class="tile"><strong>${usd(inc)}</strong><span>Total income</span></li><li class="tile"><strong>${usd(ex)}</strong><span>Total expenses</span></li><li class="tile"><strong>${usd(rem)}</strong><span>Left over</span></li></ul>`;
+o+=rem>1000?`<p> You have ${usd(rem)} left over at the end of the month. Great job!</p>`:rem>500?`<p> You have ${usd(rem)} left over at the end of the month. Good job.</p>`:`<p> You have ${usd(rem)} left over at the end of the month. Let's examine our budget further.</p>`;el.innerHTML=o;})();</script>
+<p style="margin-top:18px"><a href="budget.html">Change your numbers</a></p>
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

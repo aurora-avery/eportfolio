@@ -4,6 +4,10 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<!-- Dark/light mode -->
+<link href="../css/theme.css" rel="stylesheet"/>
+<script src="../js/theme.js"></script>
+<link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Live Crypto Dashboard - BTC, ETH, USDT</title>
 <!-- Chart.js CDN -->
@@ -204,7 +208,7 @@
     }
   </style>
 </head>
-<body>
+<body class="s-crypto">
 <header class="header">
 <div>
 <div class="title">Crypto Currency Dashboard</div>
@@ -283,7 +287,10 @@
 
   const ctx = document.getElementById("priceChart").getContext("2d");
 
-  const priceChart = new Chart(ctx, {
+  // light mode needs darker chart text
+    const tone = (dark, light) => () => document.documentElement.dataset.theme === "light" ? light : dark;
+
+    const priceChart = new Chart(ctx, {
     type: "line",
     data: {
       labels,
@@ -297,7 +304,7 @@
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { color: "#9ca3af", font: { size: 9 } } },
+        legend: { labels: { color: tone("#9ca3af", "#3f4f5f"), font: { size: 9 } } },
         tooltip: {
           mode: "index",
           intersect: false,
@@ -312,12 +319,13 @@
         },
       },
       scales: {
-        x: { ticks: { color: "#6b7280", maxTicksLimit: 6, font: { size: 8 } }, grid: { display: false } },
-        y: { ticks: { color: "#6b7280", font: { size: 8 } }, grid: { color: "rgba(75,85,99,0.15)" } },
+        x: { ticks: { color: tone("#8b95a3", "#4b5b6b"), maxTicksLimit: 6, font: { size: 8 } }, grid: { display: false } },
+        y: { ticks: { color: tone("#8b95a3", "#4b5b6b"), font: { size: 8 } }, grid: { color: "rgba(75,85,99,0.15)" } },
       },
       interaction: { mode: "index", intersect: false },
     },
   });
+    document.addEventListener("themechange", () => priceChart.update());
 
   function formatUSD(value) {
     return value >= 1000

@@ -1,18 +1,24 @@
 
 window.onload = function() {
 
+	// colors come from css/theme.css, so the chart follows dark and light mode
+	function draw(animate) {
+	var css = getComputedStyle(document.documentElement);
+	var v = function(name) { return css.getPropertyValue(name).trim(); };
+
+
 	// The chart sits in a half-width column, so use a legend with the
 	// percentages inside the slices
 
 	var chart = new CanvasJS.Chart("chartContainer", {
-		animationEnabled: true,
+		animationEnabled: animate,
 		backgroundColor: "transparent",
 		//title: {
 		//text: "Desktop Search Engine Market Share - 2016"
 		//},
 		toolTip: {
-			backgroundColor: "#0c2022",
-			fontColor: "#e6f0ed",
+			backgroundColor: v("--page"),
+			fontColor: v("--text"),
 			fontFamily: "Quicksand, sans-serif",
 			fontSize: 15,
 			fontStyle: "normal",
@@ -20,7 +26,7 @@ window.onload = function() {
 			content: "{label}: <strong>{y}</strong>"
 		},
 		legend: {
-			fontColor: "#e6f0ed",
+			fontColor: v("--text"),
 			fontFamily: "Quicksand, sans-serif",
 			fontSize: 14,
 			fontWeight: "normal",
@@ -48,5 +54,9 @@ window.onload = function() {
 		}]
 	});
 	chart.render();
-	
 	}
+
+	draw(true);
+	document.addEventListener("themechange", function() { draw(false); });
+
+}

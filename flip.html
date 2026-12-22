@@ -26,10 +26,15 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -92,30 +97,20 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<h1>Coin Flipper</h1>
-<form action="flip2.html" method="get">
-<!-- Data being collected -->
-<table>
-<tr>
-<td>Choose Foreign Coin</td>
-<td><select name="coin">
-<option value="mex">Mexican Peso 💲
-					<option value="can">Canadian Dollar 💲
-					<option value="egyptian">Egypt Dollar 💲
-				</option></option></option></select>
-</td>
-</tr>
-<tr>
-<td>Enter number of flips:</td>
-<td><input max="1000" min="0" name="flips" type="number" value="0"/></td>
-</tr>
-</table>
-<br/><p><input type="submit" value="Flip Now"/></p>
+<section class="block">
+<h2>Coin Flipper</h2>
+<form action="flip2.html" method="get" style="max-width:420px">
+<label for="coin">Choose Foreign Coin</label>
+<select id="coin" name="coin">
+<option value="mex">Mexican Peso 💲</option>
+<option value="can">Canadian Dollar 💲</option>
+<option value="egyptian">Egypt Dollar 💲</option>
+</select>
+<label for="flips">Enter number of flips:</label>
+<input id="flips" max="1000" min="0" name="flips" type="number" value="0"/>
+<input class="block-btn" type="submit" value="Flip Now"/>
 </form>
-</div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

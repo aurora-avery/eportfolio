@@ -1,0 +1,137 @@
+/* Light and dark colors for the script demos in /scripts and /HomeWork.
+   Each demo keeps its own look; these rules only recolor it.
+   The selector on <body> (s-name) is set in each page. */
+
+/* ---------- Demos that are dark by design: light version ---------- */
+html[data-theme=light] :is(.s-clocks,.s-crypto,.s-cyberquiz,.s-drums,.s-piano,.s-typing,.s-pong){
+  --bg:#e7f0f4; --card-bg:#ffffff; --panel:#ffffff;
+  --accent:#075985; --accent-soft:rgba(7,89,133,.12); --accent-alt:#15703a; --danger:#b4430b;
+  --text:#1c2b3a; --text-main:#1c2b3a; --muted:#4b5b6b; --text-muted:#4b5b6b;
+  --good:#15703a; --bad:#b91c1c; --correct:#15703a; --incorrect:#b91c1c;
+  --border-subtle:#c5d3dc; --border-soft:#c5d3dc;
+  --shadow-soft:0 14px 34px rgba(30,60,80,.16); --shadow-strong:var(--shadow-soft); --shadow:var(--shadow-soft);
+  background:linear-gradient(#f3f8fa,#dce8ee) fixed;color:var(--text);
+}
+html[data-theme=light] .s-clocks .clock-card,
+html[data-theme=light] .s-crypto .card,
+html[data-theme=light] .s-cyberquiz :is(.quiz-card,.result),
+html[data-theme=light] .s-drums .wrapper,
+html[data-theme=light] .s-piano .wrapper,
+html[data-theme=light] .s-typing .app,
+html[data-theme=light] .s-pong .game-container{background:#fff;border-color:#c5d3dc;box-shadow:0 14px 34px rgba(30,60,80,.16);}
+html[data-theme=light] :is(.s-drums,.s-piano) .hint code{background:#eaf2f5;border-color:#9fb3bf;}
+
+html[data-theme=light] .s-clocks .clock-face{background:radial-gradient(circle,#fff 0,#e4eef3 80%);border-color:#7f9aaa;box-shadow:0 6px 18px rgba(30,60,80,.18);}
+html[data-theme=light] .s-clocks .tick:not(.quarter){background:#7f9aaa;}
+html[data-theme=light] .s-clocks .hand.hour{background:#1c2b3a;box-shadow:none;}
+html[data-theme=light] .s-clocks .center-dot{background:#1c2b3a;border-color:#fff;}
+
+html[data-theme=light] .s-cyberquiz :is(.pill,.progress-bar,.question-difficulty,.option){background:#f1f6f8;border-color:#c5d3dc;}
+html[data-theme=light] .s-cyberquiz .question-text{color:var(--text);}
+html[data-theme=light] .s-cyberquiz .option:hover{background:#e0ecf2;border-color:var(--accent);box-shadow:none;}
+html[data-theme=light] .s-cyberquiz .option.selected{background:#d3e6f0;border-color:var(--accent);}
+html[data-theme=light] .s-cyberquiz .option.correct{background:#d9f0e0;border-color:var(--correct);box-shadow:none;}
+html[data-theme=light] .s-cyberquiz .option.incorrect{background:#fbdfdf;border-color:var(--incorrect);box-shadow:none;}
+html[data-theme=light] .s-cyberquiz .tag{border-color:#c5d3dc;}
+html[data-theme=light] .s-cyberquiz #next-btn{box-shadow:none;color:#fff;}
+
+html[data-theme=light] .s-drums .stage{background:linear-gradient(#e9f2f6,#cfdee6);box-shadow:inset 0 0 18px rgba(30,60,80,.18);}
+html[data-theme=light] .s-drums .stage::after{background:linear-gradient(rgba(90,120,140,.06),rgba(90,120,140,.2));}
+html[data-theme=light] .s-drums .key-hint{background:#fff;}
+html[data-theme=light] .s-drums .hihat-open::after{background:#fff;color:#7a5200;}
+html[data-theme=light] .s-piano .white-keys{background:#c9d8e0;box-shadow:inset 0 0 12px rgba(30,60,80,.25);}
+html[data-theme=light] .s-piano :is(.title span,.hint){color:var(--muted);}
+html[data-theme=light] .s-piano .key-white span.label{color:#4b5b6b;}
+
+html[data-theme=light] .s-typing :is(.header-title,.stat-note,#accuracy){color:var(--text);}
+html[data-theme=light] .s-typing :is(.select-wrap,.btn,.stat-card,#typingInput){background:#f1f6f8;}
+html[data-theme=light] .s-typing :is(.select-wrap,.stat-card,.text-panel,#typingInput){border-color:#b3c4ce;box-shadow:none;}
+html[data-theme=light] .s-typing .btn:hover{background:var(--accent);color:#fff;}
+html[data-theme=light] .s-typing #testText span.correct{color:#15703a;}
+html[data-theme=light] .s-typing #testText span.incorrect{background:#fbdfdf;color:#b91c1c;}
+html[data-theme=light] .s-pong .title{color:var(--text);}
+html[data-theme=light] .s-pong .btn{box-shadow:none;}
+html[data-theme=light] .s-pong .btn:hover{color:#fff;}
+
+html[data-theme=light] .s-webinterview{background:linear-gradient(#f3f8fa,#dce8ee) fixed;color:#1c2b3a;}
+html[data-theme=light] .s-webinterview .container{background:#fff;border-color:#c5d3dc;box-shadow:0 14px 34px rgba(30,60,80,.16);}
+html[data-theme=light] .s-webinterview h1{color:#075985;}
+html[data-theme=light] .s-webinterview :is(p.intro,.score){color:#4b5b6b;}
+html[data-theme=light] .s-webinterview .option:not(.correct):not(.incorrect){background:#f1f6f8;border-color:#b3c4ce;}
+html[data-theme=light] .s-webinterview .option:not(.correct):not(.incorrect):hover{background:#d3e6f0;color:#1c2b3a;}
+html[data-theme=light] .s-webinterview #nextBtn:disabled{background:#dde7ec;color:#5b6b78;}
+html[data-theme=light] .s-webinterview .feedback.correct{color:#15703a;}
+html[data-theme=light] .s-webinterview .feedback.incorrect{color:#b91c1c;}
+
+html[data-theme=light] .s-rps{background:#eaf3f3;color:#1c2b3a;}
+html[data-theme=light] .s-rps h1{color:#0a6470;}
+html[data-theme=light] .s-rps button:not(.theme-btn){background:#fff;box-shadow:inset 0 0 0 1px #0a6470;color:#0a6470;}
+html[data-theme=light] .s-rps button:not(.theme-btn):hover{background:#0a6470;color:#fff;}
+html[data-theme=light] .s-rps #stats{color:#4b5b6b;}
+html[data-theme=light] .s-rps #totals{color:#15703a;}
+
+html[data-theme=light] .s-blackjack{background:radial-gradient(circle at top,#d9efd9,#a9d1ab) fixed;color:#17301c;}
+html[data-theme=light] .s-blackjack .table{background:rgba(255,255,255,.9);border-color:#23804a;box-shadow:0 14px 34px rgba(20,70,30,.22);}
+html[data-theme=light] .s-blackjack :is(.bank-info span.label,.notes){color:#3f5945;}
+html[data-theme=light] .s-blackjack .bank-info span.value{color:#176337;}
+html[data-theme=light] .s-blackjack :is(.section-title,.status span,.notes strong){color:#75520a;}
+html[data-theme=light] .s-blackjack .notes{border-color:#b7cfba;}
+
+html[data-theme=light] .s-slot{background:#f6ead6;color:#3b2208;}
+html[data-theme=light] .s-slot h1,html[data-theme=light] .s-slot #legend h2{color:#7a4a00;text-shadow:none;}
+html[data-theme=light] .s-slot .reel{background:#fff;border-color:#b67d10;color:#3b2208;}
+html[data-theme=light] .s-slot #legend{background:#fffaf0;border-color:#b67d10;}
+
+html[data-theme=light] .s-solar{background:radial-gradient(circle at top,#4d74a8 0%,#2c4a78 45%,#1b3259 100%);}
+html[data-theme=light] .s-solar #hud{background:rgba(255,255,255,.93);border-color:#b3c4ce;box-shadow:0 10px 26px rgba(10,25,50,.35);color:#1c2b3a;}
+html[data-theme=light] .s-solar #hud h1{color:#075985;}
+html[data-theme=light] .s-solar #hud .tag{border-color:#9fb3bf;color:#3f4f5f;}
+html[data-theme=light] .s-solar #hud #focusLabel{color:#4338ca;}
+
+/* the color show itself: a white wash makes every color a pastel */
+html[data-theme=light] .s-transition .color-stage::after{background:rgba(255,255,255,.62);content:"";inset:0;pointer-events:none;position:absolute;}
+html[data-theme=light] .s-transition .label{background:rgba(255,255,255,.75);border-color:rgba(20,40,50,.3);box-shadow:none;color:#1c2b3a;}
+
+/* ---------- Demos that are light by design: dark version ---------- */
+html[data-theme=dark] .s-hangman{background:linear-gradient(#12345a,#0b2036) fixed;}
+html[data-theme=light] .s-hangman{background:linear-gradient(#e3f0fc,#bfdcf6) fixed;color:#14304d;}
+.s-hangman button:not(.theme-btn),.s-hangman button:not(.theme-btn):hover{color:#2b0d08;}
+
+html[data-theme=dark] .s-fibonacci{background:#0c2022;color:#e6f0ed;}
+html[data-theme=dark] .s-fibonacci h1{color:#9dc15b;}
+html[data-theme=dark] .s-fibonacci #fib-container{background:#143134;border-color:#2d5a5b;}
+html[data-theme=dark] .s-fibonacci .even{color:#74bdf0;}
+html[data-theme=dark] .s-fibonacci .odd{color:#5fd68f;}
+html[data-theme=dark] .s-fibonacci .prime{color:#ff9284;}
+html[data-theme=dark] .s-fibonacci .ratio{color:#f0a860;}
+html[data-theme=dark] .s-fibonacci .index{color:#b3cbc6;}
+
+html[data-theme=dark] .s-homework{background-color:#143134;box-shadow:0 18px 40px rgba(0,0,0,.38);color:#e6f0ed;}
+html[data-theme=dark]:has(.s-homework){background:#0c2022;}
+html[data-theme=light]:has(.s-homework){background:#e7f0ed;}
+html[data-theme=dark] .s-homework h1{color:#9dc15b;}
+html[data-theme=dark] .s-homework a{color:#62cdbd;}
+html[data-theme=dark] .s-homework table{border-color:#2d5a5b;}
+html[data-theme=dark] .s-homework thead th{background-color:#0f2729;}
+html[data-theme=dark] .s-homework tbody td{border-color:#2d5a5b;}
+html[data-theme=dark] .s-homework tbody tr:nth-child(even){background-color:#1b3d40;}
+html[data-theme=dark] .s-homework tbody tr:hover{background-color:#295557;}
+.s-empty{background:var(--page);}
+
+/* room for the sun/moon button under the demo */
+.s-fibonacci,.s-hangman,.s-slot,.s-rps,.s-cyberquiz,.s-crypto{padding-bottom:76px;}
+
+/* readable text in both modes */
+html .s-slot :is(#startBtn,#spinBtn){color:#2b1600;}
+html .s-piano .key-white span.label{color:#4b5563;}
+html .s-drums :is(.snare,.tom-high,.tom-mid,.tom-floor,.hihat,.crash,.ride) .piece-text{color:#111827;text-shadow:none;}
+html .s-blackjack button.danger{background:#c0392b;}
+html .s-typing .stat-note{color:#9ca3af;}
+html .s-webinterview #nextBtn:disabled{color:#a3b1c2;}
+html[data-theme=light] .s-webinterview #nextBtn:disabled{color:#4b5b6b;}
+html[data-theme=light] .s-fibonacci .index{color:#5b6b6c;}
+html[data-theme=light] .s-fibonacci .even{color:#1f6fa8;}
+html[data-theme=light] .s-fibonacci .odd{color:#1a7a43;}
+html[data-theme=light] .s-fibonacci .prime{color:#c0392b;}
+html[data-theme=light] .s-fibonacci .ratio{color:#9a4f0c;}
+@media (max-width:600px){.s-homework table{display:block;overflow-x:auto;}}

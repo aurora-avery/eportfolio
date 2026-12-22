@@ -1,52 +1,54 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 <head>
 <link href="../../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
 <meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
-<meta content="CIS Restaurant: Lunch Menu" name="description"/>
-<title>CIS Restaurant Menu</title>
+<meta content="CIS Restaurant: management reports" name="description"/>
+<title>CIS Restaurant: Management Reports</title>
+<!-- Dark/light mode -->
+<link href="../../css/theme.css" rel="stylesheet"/>
+<script src="../../js/theme.js"></script>
 <link href="../style.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
-<div id="container">
-<h2 class="blue center">CIS 122 Restaurant - Menu Orders</h2>
-<p><img alt="clipart of reports icon" src="reports.png"/></p>
-<table class="tablectr">
-<tr>
-<th colspan="3">Management Reports</th>
-</tr>
-<tr>
-<td><a href="displayorders.html">Display All Orders</a>
-[PDF]</td>
-
-<td><a href="displaytotal.html">Most Popular Menu Items</a>
-<a href="charts/mostpopular.html">[chart]</a></td>
-<td><a href="displaysales1.html">Most Popular Days of Week</a></td>
-</tr>
-<tr>
-<td># of Orders with Coupon Code</td>
-<td><a href="displaytotal2.html">Least Popular Menu Items</a></td>
-<td><a href="displaysales2.html">Total Sales by Month/Year</a></td>
-</tr>
-<tr>
-<td>Total Orders by Zip Code</td>
-<td>Total Taxes Paid by Month/Year</td>
-<td>Total Discount Given by Month/Year</td>
-</tr>
-<tr>
-<td>Min, Avg, Max Total by Month/Year</td>
-<td>Credit Card Usage by Month/Year</td>
-<td>Search for an Order</td>
-</tr>
-<tr>
-<td><a href=""></a></td>
-<td><a href=""></a></td>
-<td>Search for an Order v2</td>
-</tr>
-</table>
-</div>
+<header class="r-nav">
+<a class="name" href="../index.html">CIS Restaurant</a>
+<a href="../index.html">Menu</a>
+<a aria-current="page" href="../reports/index.html">Reports</a>
+<a href="../../index.html">Portfolio</a>
+</header>
+<main class="wrap page">
+<h1>Management Reports</h1>
+<p class="lede">Sales and order reports for the CIS 122 Restaurant, each built from a SQL query on the menu orders.</p>
+<section class="card">
+<h2>Open a report</h2>
+<ul class="reports">
+<li><a href="displaytotal.html">Most Popular Menu Items<small>Top five dishes by quantity sold</small></a></li>
+<li><a href="charts/mostpopular.html">Most Popular Menu Items (chart)<small>The same top five, drawn as a chart</small></a></li>
+<li><a href="displaytotal2.html">Least Popular Menu Items<small>Bottom five dishes by quantity sold</small></a></li>
+<li><a href="displaysales1.html">Most Popular Days of Week<small>Number of orders for each day</small></a></li>
+<li><a href="displaysales2.html">Total Sales by Month/Year<small>Subtotal, taxes and total for each month</small></a></li>
+<li><a href="displayorders.html">Display All Orders<small>Every order in the payment table</small></a></li>
+</ul>
+</section>
+<section class="card">
+<h2>Also part of the class project</h2>
+<p class="lede" style="margin-bottom:14px">These reports aren't included in this copy of the site.</p>
+<ul class="others">
+<li># of Orders with Coupon Code</li>
+<li>Total Orders by Zip Code</li>
+<li>Total Taxes Paid by Month/Year</li>
+<li>Total Discount Given by Month/Year</li>
+<li>Min, Avg, Max Total by Month/Year</li>
+<li>Credit Card Usage by Month/Year</li>
+<li>Search for an Order</li>
+<li>Search for an Order v2</li>
+</ul>
+</section>
+</main>
 </body>
 </html>

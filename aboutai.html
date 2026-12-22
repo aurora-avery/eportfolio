@@ -25,6 +25,11 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Dark/light mode -->
+<link href="css/theme.css" rel="stylesheet"/>
+<script src="js/theme.js"></script>
+<!-- Block layout -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
@@ -33,20 +38,22 @@
     <![endif]-->
 <style>
 /* Blog: each post is a card; the response expands smoothly inside it */
-.blog-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
-.blog-card.open{box-shadow:0 10px 34px rgba(0,0,0,.14);}
-.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:#222;}
-.blog-card > h2{font-size:22px;margin:0 0 8px;color:#222;}
-.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:#444;}
-.blog-toggle{background:#9dc15b;color:#fff;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
-.blog-toggle:hover,.blog-toggle:focus{background:#7fa63f;outline:none;}
-.blog-card.open .blog-toggle{background:#333;}
+.blog-card{background:linear-gradient(180deg,var(--block-top),var(--block) 90px);border-radius:12px;border-left:6px solid #9dc15b;box-shadow:var(--shadow);padding:26px 30px 22px;margin:0 0 28px;transition:box-shadow .3s ease;}
+.blog-card > h1{font-size:24px;line-height:1.35;margin:0 0 14px;color:var(--head);}
+.blog-card > h2{font-size:22px;margin:0 0 8px;color:var(--head);}
+.blog-card > h3{font-size:18px;line-height:1.5;margin:0 0 14px;color:var(--text);}
+.blog-toggle{background:#9dc15b;color:#0c2022;border:0;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease;}
+.blog-toggle:hover,.blog-toggle:focus{background:#b3d673;}
+.blog-toggle:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+.blog-card.open .blog-toggle{background:var(--tile);color:var(--head);}
 .blog-response{display:none;overflow:hidden;}
-.blog-response-inner{background:#f5f8f0;border-radius:10px;padding:18px 22px;margin-top:16px;}
+.blog-response-inner{background:var(--tile);border-radius:8px;padding:18px 22px;margin-top:16px;}
 .blog-response-inner h2{font-size:20px;line-height:1.4;}
 .blog-response-inner h3{font-size:18px;margin-top:14px;}
-.blog-response-inner hr{border-color:#dfe6d3;}
+.blog-response-inner hr{border-color:var(--line);}
 @media (max-width:600px){.blog-card{padding:20px 18px;}.blog-card > h1{font-size:20px;}.blog-response-inner{padding:14px;}}
+.blog-response-inner table{background:var(--block) !important;margin:12px 0;}
+@media (max-width:600px){.blog-response-inner table{display:block;overflow-x:auto;}}
 </style>
 <script>
   // Expands/collapses a post's response with a smooth height animation and keeps the button's own label
@@ -73,7 +80,7 @@
   }
 </script>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -321,10 +328,6 @@
 </div></div>
 
 </div>
-</div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->
