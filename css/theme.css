@@ -88,4 +88,7 @@ body.host_version{background:var(--page);color:var(--text);}
 .block.about-bubble{border-radius:28px;margin:0 auto 48px;max-width:790px;padding:32px 44px 36px;width:fit-content;}
 .block.about-bubble h3{font-size:42px;font-weight:400;line-height:1.2;margin:0 0 14px;}
 .block.about-bubble .lead{font-size:19px;text-wrap:balance;}
+/* reacts to the pointer: the edge and shadow glow, and css/motion.css lifts it while animations are on */
+.block.about-bubble{border:1px solid transparent;transition:transform .3s ease-out,box-shadow .3s,border-color .3s;}
+.block.about-bubble:hover{border-color:var(--green);box-shadow:var(--shadow),0 0 28px rgba(157,193,91,.28);}
 @media (max-width:767px){.block.about-bubble{border-radius:22px;margin-bottom:32px;padding:24px 20px 28px;}.block.about-bubble h3{font-size:32px;}.block.about-bubble .lead{font-size:17px;}}

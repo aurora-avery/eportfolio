@@ -4,9 +4,6 @@
 .demo-page,body:has(>.r-nav){display:flex;flex-direction:column;min-height:100vh;}
 .demo-page>main{flex:1 0 auto;width:100%;}
 .demo{box-sizing:border-box;margin:0 auto;max-width:800px;padding:40px 20px 72px;}
-.demo .back{margin:0 0 16px;}
-.demo .back a{color:var(--aqua);font-weight:700;text-decoration:none;}
-.demo .back a:hover{color:var(--head);}
 .demo *,.demo *::before{box-sizing:border-box;}
 .demo .block h1{color:var(--head);font-size:28px;font-weight:500;line-height:1.25;margin:0 0 20px;}
 .demo .block p{margin:0 0 14px;}

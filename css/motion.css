@@ -21,6 +21,7 @@
   /* 4. Cards and buttons lift under the pointer */
   html.motion :is(.tile.link,.blog-card,.block-btn,.blog-toggle,.submit-btn,.btn){transition:transform .2s ease-out,background-color .2s,box-shadow .2s,filter .2s;}
   html.motion :is(.tile.link,.blog-card):hover{transform:translateY(-4px);}
+  html.motion .about-bubble:hover{transform:translateY(-6px) scale(1.012);}
   html.motion :is(.block-btn,.blog-toggle,.submit-btn,.btn):hover{transform:translateY(-2px);}
   html.motion :is(.block-btn,.blog-toggle,.submit-btn,.btn):active{transform:none;}
 
