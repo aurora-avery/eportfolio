@@ -10,7 +10,7 @@ window.SITE_FOOTER = `
   <div>
     <h2>Contact Details</h2>
     <ul>
-      <li><a href="mailto:aavery4@hawkmail.hfcc.edu">aavery4@hawkmail.hfcc.edu</a></li>
+      <li><a class="green" href="contact.html">Contact Me</a></li>
       <li><a href="https://aurora-avery.github.io/eportfolio/">https://aurora-avery.github.io/eportfolio/</a></li>
       <li>Dearborn, Michigan 48120</li>
       <li>Please email for phone number</li>
