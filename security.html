@@ -22,6 +22,8 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!-- CanvasJS Pie Chart that links to the file we made to make dynamic chart -->
@@ -34,22 +36,7 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<body class="host_version">
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
+<body class="host_version blocks-page">
 
 <!-- LOADER -->
 <div id="preloader">
@@ -115,11 +102,10 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><p><img alt="image of lock representing Cybersecurity" src="images/security.jpg"/></p>
-</div><div class="proj-card"><h2>Major Security Breaches</h2>
-<!-- <p><img src="images/agile.png" alt="image of Agile SDLC"></p> -->
-<!-- <h2>Web Development Phases</h2> -->
-<!-- -->
+<!-- Block 1: breaches -->
+<section class="block">
+<h2>Major Security Breaches</h2>
+<div class="block-split">
 <table id="myTable">
 <thead>
 <tr>
@@ -128,7 +114,7 @@
 <th>Impacted Users</th>
 </tr>
 </thead>
-<tbody id="myTable">
+<tbody>
 <tr>
 <td>Yahoo</td>
 <td>2013-2016</td>
@@ -149,64 +135,60 @@
 <td>2019</td>
 <td>885 million file records leaked</td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody></table>
-<br/>
-<!-- -->
-<!-- <script>
-			document.getElementById('searchInput').addEventListener('keyup', function() {
-			  let filter = this.value.toLowerCase();
-			  let rows = document.querySelectorAll('#myTable tbody tr');
-			  
-			  rows.forEach(row => {
-				let text = row.textContent.toLowerCase();
-				row.style.display = text.includes(filter) ? '' : 'none';
-			  });
-			});
-		</script> -->
-</div><div class="proj-card"><h2>Causes of Data Breaches, According to Employees</h2>
-<div id="chartContainer" style="height: 450px; width: 70%;"> </div>
-<p><a href="https://www.stealthlabs.com/blog/infographic-20-alarming-insider-threats-statistics/">Source: Stealth Labs</a></p>
-</div><div class="proj-card"><h2>Phishing</h2>
-<p>Phishing is the attempt to steal sensitive information such as usernames, passwords, and credit card details by masquerading as a trustworthy source.</p>
-</div><div class="proj-card"><h2>How to identify phishing</h2>
-<ul>
-<li>A sense of urgency or threat</li>
-<li>Offers that are too good to be true</li>
-<li>Poor spelling and grammar</li>
-<li>Generic greetings</li>
-<li><a href="">Click Here</a></li>
+</tbody>
+</table>
+<div class="notch-img"><i class="fa fa-lock" aria-hidden="true"></i><img alt="image of lock representing Cybersecurity" src="images/security.jpg"/></div>
+</div>
+</section>
+
+<!-- Block 2: causes. Chart data is in js/mypiechart2.js -->
+<section class="block">
+<h2>Causes of Data Breaches, According to Employees</h2>
+<div class="block-split">
+<div class="chart-box" id="chartContainer"></div>
+<div>
+<h3>Top three causes</h3>
+<ul class="tiles one">
+<li class="tile"><strong>23%</strong><span>Using a mobile device</span></li>
+<li class="tile"><strong>23%</strong><span>Being pressured or stressed</span></li>
+<li class="tile"><strong>20%</strong><span>Tiredness</span></li>
 </ul>
-</div><div class="proj-card"><h2>5 Security Tips</h2>
-<ol>
-<li>Use Strong, Unique Passwords</li>
-<li>Enable Multi-Factor Authentication</li>
-<li>Keep Software and Operating Systems Updated</li>
-<li>Install Reputable Antivirus and Anti-Malware Software</li>
-<li>Avoid public Wi-Fi for sensitive transactions unless using a VPN</li>
+<p class="source"><a href="https://www.stealthlabs.com/blog/infographic-20-alarming-insider-threats-statistics/">Source: Stealth Labs</a></p>
+</div>
+</div>
+</section>
+
+<!-- Block 3: phishing, with how to spot it -->
+<section class="block">
+<div class="block-split wide-right">
+<div>
+<h2>Phishing</h2>
+<p>Phishing is the attempt to steal sensitive information such as usernames, passwords, and credit card details by masquerading as a trustworthy source.</p>
+</div>
+<div>
+<h3>How to identify phishing</h3>
+<ul class="tiles">
+<li class="tile"><i class="fa fa-clock-o" aria-hidden="true"></i><span>A sense of urgency or threat</span></li>
+<li class="tile"><i class="fa fa-gift" aria-hidden="true"></i><span>Offers that are too good to be true</span></li>
+<li class="tile"><i class="fa fa-pencil" aria-hidden="true"></i><span>Poor spelling and grammar</span></li>
+<li class="tile"><i class="fa fa-user" aria-hidden="true"></i><span>Generic greetings</span></li>
+<li class="tile span"><i class="fa fa-mouse-pointer" aria-hidden="true"></i><span><a href="">Click Here</a></span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Block 4: tips -->
+<section class="block">
+<h2>5 Security Tips</h2>
+<ol class="tiles five">
+<li class="tile"><i class="fa fa-key" aria-hidden="true"></i><span>Use Strong, Unique Passwords</span></li>
+<li class="tile"><i class="fa fa-mobile" aria-hidden="true"></i><span>Enable Multi-Factor Authentication</span></li>
+<li class="tile"><i class="fa fa-refresh" aria-hidden="true"></i><span>Keep Software and Operating Systems Updated</span></li>
+<li class="tile"><i class="fa fa-shield" aria-hidden="true"></i><span>Install Reputable Antivirus and Anti-Malware Software</span></li>
+<li class="tile"><i class="fa fa-wifi" aria-hidden="true"></i><span>Avoid public Wi-Fi for sensitive transactions unless using a VPN</span></li>
 </ol>
-<br/>
-<!-- <iframe width="745" height="419" src="https://www.youtube.com/embed/9GkSHrCBu4E" 
-		title="A Day In the Life of a Web Developer" frameborder="0" 
-		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-		</iframe>
-		
-		<br><br>
-		
-		<iframe width="768" height="432" src="https://www.youtube.com/embed/8eVXTyIZ1Hs" 
-		title="What Is Agile Methodology? | Introduction to Agile Methodology in Six Minutes 
-		| Simplilearn" frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
-		encrypted-media; gyroscope; picture-in-picture; web-share" 
-		referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-		 -->
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

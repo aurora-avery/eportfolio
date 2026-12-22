@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Blocks: dark teal section layout for the Web Projects pages.
+   Opt in with <body class="host_version blocks-page">.
+
+   .block        one topic; everything related to it lives inside
+   .block-split  two columns inside a block
+   .tiles        grid of small blocks (.tile) that belong to the parent block
+   ========================================================================== */
+.blocks-page{
+  --page:#0c2022;
+  --block:#143134;
+  --block-top:#1a3d40;
+  --tile:#21494b;
+  --line:#2d5a5b;
+  --text:#e6f0ed;
+  --muted:#b3cbc6;
+  --green:#9dc15b;
+  --aqua:#62cdbd;
+  background:var(--page);
+}
+
+/* Banner fades into the page */
+.blocks-page .all-title-box{position:relative;background-size:cover !important;background-position:center !important;}
+.blocks-page .all-title-box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(12,32,34,0),var(--page));pointer-events:none;}
+
+.blocks-page .section.lb{background:var(--page);padding:36px 0 72px;}
+
+/* ---------- Parent block ---------- */
+.block{
+  background:linear-gradient(180deg,var(--block-top),var(--block) 90px);
+  border-radius:12px;
+  box-shadow:0 18px 40px rgba(0,0,0,.38);
+  padding:36px;
+  margin:0 0 36px;
+  color:var(--text);
+}
+.block:last-child{margin-bottom:0;}
+.block h2{color:#fff;font-size:28px;font-weight:500;line-height:1.25;margin:0 0 20px;padding:0;}
+.block h3{color:var(--green);font-size:19px;font-weight:700;line-height:1.35;margin:0 0 14px;padding:0;}
+.block p{color:var(--text);font-size:16px;font-weight:500;line-height:1.7;margin:0;}
+.block a{color:var(--aqua);font-weight:700;text-decoration:underline !important;}
+.block a:hover{color:#fff;}
+.block a:focus-visible{outline:2px solid var(--green) !important;outline-offset:3px;}
+
+.block-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:center;}
+.block-split.wide-right{grid-template-columns:320px minmax(0,1fr);align-items:start;}
+.block-split > *{min-width:0;}
+
+/* ---------- Tiles: small blocks inside a parent ---------- */
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.tiles.one{grid-template-columns:minmax(0,1fr);}
+.tiles.five{grid-template-columns:repeat(5,minmax(0,1fr));}
+.tile{
+  background:var(--tile);
+  border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  color:var(--text);font-size:16px;font-weight:500;line-height:1.45;
+}
+.tile .fa{color:var(--green);font-size:20px;width:22px;text-align:center;flex:none;}
+.tile.span{grid-column:1 / -1;}
+.tiles.five .tile{flex-direction:column;align-items:flex-start;padding:20px 18px;}
+.tiles.five .fa{font-size:26px;width:auto;}
+.tile strong{color:#fff;font-size:28px;font-weight:700;line-height:1;min-width:64px;}
+
+/* ---------- Picture with stepped corners ---------- */
+.notch-img{position:relative;height:250px;border-radius:12px;overflow:hidden;}
+.notch-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.notch-img::before,.notch-img::after{content:"";position:absolute;width:64px;height:64px;background:var(--block);}
+.notch-img::before{top:0;left:0;border-bottom-right-radius:12px;}
+.notch-img::after{bottom:0;right:0;border-top-left-radius:12px;}
+.notch-img .fa{position:absolute;z-index:1;top:0;left:0;width:52px;height:52px;line-height:52px;text-align:center;font-size:22px;color:var(--green);background:var(--tile);border-radius:6px;}
+
+/* ---------- Table ---------- */
+.block table{width:100%;margin:0;background:var(--tile);color:var(--text);font-family:inherit;font-weight:500;border-radius:6px;box-shadow:none;}
+.block th{background:#0f2729;color:var(--green);border-bottom:0;font-weight:700;}
+.block td{border-bottom:1px solid var(--line);}
+.block tbody tr,.block tbody tr:nth-child(even){background:transparent;}
+.block tbody tr:last-child td{border-bottom:0;}
+.block tbody tr:hover{background:#295557;}
+
+.chart-box{height:420px;width:100%;}
+.block .source{margin-top:16px;font-size:15px;}
+
+/* ---------- Footer in the same tones ---------- */
+.blocks-page .footer{background-color:#091819;}
+.blocks-page .copyrights{background-color:#071314;}
+.blocks-page .footer p,.blocks-page .footer li,.blocks-page .footer-links a,.blocks-page .copyrights p{color:var(--muted) !important;}
+
+@media (max-width:991px){
+  .block-split,.block-split.wide-right{grid-template-columns:minmax(0,1fr);}
+  .tiles.five{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tiles.five .tile:last-child{grid-column:1 / -1;}
+  .notch-img{max-width:360px;}
+}
+@media (max-width:600px){
+  .block{padding:24px 18px;margin-bottom:24px;}
+  .block h2{font-size:24px;}
+  .tiles,.tiles.five{grid-template-columns:minmax(0,1fr);}
+  .tiles.five .tile{flex-direction:row;align-items:center;padding:16px 18px;}
+  .tiles.five .fa{font-size:20px;width:22px;}
+  .block th,.block td{padding:10px;}
+  .chart-box{height:440px;}
+}
