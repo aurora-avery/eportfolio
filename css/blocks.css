@@ -154,3 +154,6 @@
   .block .nowrap td{overflow-wrap:normal;}
   .chart-box{height:440px;}
 }
+@media (max-width:380px){
+  .block .nowrap td:last-child{white-space:normal;}
+}
