@@ -11,6 +11,15 @@ window.onload = function() {
 		//title: {
 		//text: "Desktop Search Engine Market Share - 2016"
 		//},
+		toolTip: {
+			backgroundColor: "#0c2022",
+			fontColor: "#e6f0ed",
+			fontFamily: "Quicksand, sans-serif",
+			fontSize: 15,
+			fontStyle: "normal",
+			cornerRadius: 6,
+			content: "{label}: <strong>{y}</strong>"
+		},
 		legend: {
 			fontColor: "#e6f0ed",
 			fontFamily: "Quicksand, sans-serif",
