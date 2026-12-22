@@ -22,28 +22,15 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<body class="host_version">
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -103,81 +90,102 @@
 <!-- End header -->
 <div class="all-title-box" style="background-image:url('images/hdr-webhosting.jpg');">
 <div class="container text-center">
-<h1>Domain Names &amp; Web Hosting</h1>
+<h1 class="long">Domain Names &amp; Web Hosting</h1>
 </div>
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><p class="card-q">Popular companies you can buy domain names and host web sites at are:</p>
-<ol>
-<li><a href="https://www.godaddy.com/">GoDaddy</a>
-<li><a href="https://www.bluehost.com/">Blue Host</a>
-<li><a href="https://www.namecheap.com/">Name cheap</a>
-</li></li></li></ol>
-</div><div class="proj-card"><p class=""> A .com domain name at GoDaddy.com costs $87.97 for 5 years</p>
-<p> A .com domain name at NameCheap.com costs $72.20 for 5 years</p>
-</div><div class="proj-card"><p class="card-q"> Some of the most expensive domain names ever sold are: </p>
-<ul>
-<li>CarInsurance.com - $49.7 million</li>
-<li>Insurance.com - $35.6 million</li>
-<li>VacationRentals.com - $35 million</li>
-<li>Insurance.com - $35.6 million</li>
-</ul>
-<table>
-<tr>
-<th colspan="3">Nine Newer TLDs</th>
-</tr>
-<tr>
-<td>.tv</td>
-<td>.art</td>
-<td>.ai</td>
-<tr>
-<tr>
-<td>.me</td>
-<td>.name</td>
-<td>.pro</td>
-<tr>
-<tr>
-<td>.shop</td>
-<td>.work</td>
-<td>.tech</td>
-<tr>
-</tr></tr></tr></tr></tr></tr></table>
-</div><div class="proj-card"><p class="">Web hosting at bluehost.com starts at $3.99/month</p>
-</div><div class="proj-card"><p class="card-q">Influential factors that impact Google search engine rankings include: </p>
-<ol>
-<li>Paid/sponsored site(s)</li>
-<li>Content freshness</li>
-<li>Title tags</li>
-<li>HTTPS sites - secure sites get sorted higher in results</li>
-<li>Fast loading times</li>
-<li>Backlinks - high quality sites link to your site</li>
-<li>Domain name age - longer better</li>
-<li>Mobile-friendly</li>
+<!-- Block 1: where to buy and what it costs -->
+<section class="block">
+<h2>Buying a Domain Name and Hosting</h2>
+<h3>Popular companies you can buy domain names and host web sites at</h3>
+<ol class="tiles three">
+<li class="tile link"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span><a href="https://www.godaddy.com/">GoDaddy</a></span></li>
+<li class="tile link"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span><a href="https://www.bluehost.com/">Blue Host</a></span></li>
+<li class="tile link"><i class="fa fa-shopping-cart" aria-hidden="true"></i><span><a href="https://www.namecheap.com/">Name cheap</a></span></li>
 </ol>
-</div><div class="proj-card"><p class="card-q">Example of host name/sub-domains</p>
-<ul>
-<li>my -my.hfcc.edu</li>
-<li>cislinux - cislinux.hfcc.edu</li>
-<li>online - online.hfcc.edu</li>
+<div class="block-part">
+<h3>What it costs</h3>
+<ul class="tiles three">
+<li class="tile"><strong>$87.97</strong><span>A .com domain name at GoDaddy.com for 5 years</span></li>
+<li class="tile"><strong>$72.20</strong><span>A .com domain name at NameCheap.com for 5 years</span></li>
+<li class="tile"><strong>$3.99</strong><span>Web hosting at bluehost.com, starting price per month</span></li>
 </ul>
-</div><div class="proj-card"><p class="card-q">Ways in which you can prevent search engines from indexing your web site include:</p>
-<ul>
-<li>robots.txt (good bots)</li>
-<li>robots meta tag (good bad)</li>
-<li>captcha (bad bots)</li>
-<li>block ip address (bad bots)</li>
+</div>
+</section>
+
+<!-- Block 2: names, TLDs and sub-domains -->
+<section class="block">
+<h2>Domain Names</h2>
+<div class="block-split even">
+<div>
+<h3>Some of the most expensive domain names ever sold</h3>
+<ul class="tiles one">
+<li class="tile"><strong>$49.7M</strong><span>CarInsurance.com</span></li>
+<li class="tile"><strong>$35.6M</strong><span>Insurance.com</span></li>
+<li class="tile"><strong>$35M</strong><span>VacationRentals.com</span></li>
 </ul>
-</div><div class="proj-card"><p class="card-q">Three ways that technology can interat with civil rights and civil liberties</p>
-<ol>
-<li>Civil rights - free from discrimination: W3C Validation (accessability)</li>
-<li>Civil liberty - right to privacy: facial recognition, "Right to be forgotton"</li>
-<li>Civil liberty - freedom of speech: web site content moderation, e.g., Section 230 of the Communications Decency Act (CDA)</li>
+</div>
+<div>
+<h3>Nine Newer TLDs</h3>
+<ul class="tiles three keep3">
+<li class="tile center">.tv</li>
+<li class="tile center">.art</li>
+<li class="tile center">.ai</li>
+<li class="tile center">.me</li>
+<li class="tile center">.name</li>
+<li class="tile center">.pro</li>
+<li class="tile center">.shop</li>
+<li class="tile center">.work</li>
+<li class="tile center">.tech</li>
+</ul>
+</div>
+</div>
+<div class="block-part">
+<h3>Example of host name/sub-domains</h3>
+<ul class="tiles three">
+<li class="tile"><span><b>my</b> - my.hfcc.edu</span></li>
+<li class="tile"><span><b>cislinux</b> - cislinux.hfcc.edu</span></li>
+<li class="tile"><span><b>online</b> - online.hfcc.edu</span></li>
+</ul>
+</div>
+</section>
+
+<!-- Block 3: getting ranked and staying unlisted -->
+<section class="block">
+<h2>Search Engines</h2>
+<h3>Influential factors that impact Google search engine rankings</h3>
+<ol class="tiles">
+<li class="tile"><i class="fa fa-usd" aria-hidden="true"></i><span>Paid/sponsored site(s)</span></li>
+<li class="tile"><i class="fa fa-refresh" aria-hidden="true"></i><span>Content freshness</span></li>
+<li class="tile"><i class="fa fa-tag" aria-hidden="true"></i><span>Title tags</span></li>
+<li class="tile"><i class="fa fa-lock" aria-hidden="true"></i><span>HTTPS sites - secure sites get sorted higher in results</span></li>
+<li class="tile"><i class="fa fa-tachometer" aria-hidden="true"></i><span>Fast loading times</span></li>
+<li class="tile"><i class="fa fa-link" aria-hidden="true"></i><span>Backlinks - high quality sites link to your site</span></li>
+<li class="tile"><i class="fa fa-calendar" aria-hidden="true"></i><span>Domain name age - longer better</span></li>
+<li class="tile"><i class="fa fa-mobile" aria-hidden="true"></i><span>Mobile-friendly</span></li>
 </ol>
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+<div class="block-part">
+<h3>Ways you can prevent search engines from indexing your web site</h3>
+<ul class="tiles">
+<li class="tile"><i class="fa fa-file-text-o" aria-hidden="true"></i><span>robots.txt (good bots)</span></li>
+<li class="tile"><i class="fa fa-code" aria-hidden="true"></i><span>robots meta tag (good bad)</span></li>
+<li class="tile"><i class="fa fa-check-square-o" aria-hidden="true"></i><span>captcha (bad bots)</span></li>
+<li class="tile"><i class="fa fa-ban" aria-hidden="true"></i><span>block ip address (bad bots)</span></li>
+</ul>
+</div>
+</section>
+
+<!-- Block 4: civil rights -->
+<section class="block">
+<h2>Civil Rights and Civil Liberties</h2>
+<h3>Three ways that technology can interact with them</h3>
+<ol class="tiles three">
+<li class="tile top"><i class="fa fa-users" aria-hidden="true"></i><span><b>Civil rights - free from discrimination</b><br/>W3C Validation (accessibility)</span></li>
+<li class="tile top"><i class="fa fa-eye-slash" aria-hidden="true"></i><span><b>Civil liberty - right to privacy</b><br/>facial recognition, "Right to be forgotten"</span></li>
+<li class="tile top"><i class="fa fa-comments" aria-hidden="true"></i><span><b>Civil liberty - freedom of speech</b><br/>web site content moderation, e.g., Section 230 of the Communications Decency Act (CDA)</span></li>
+</ol>
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

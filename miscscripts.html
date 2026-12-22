@@ -25,29 +25,16 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
 </head>
-<body class="host_version">
+<body class="host_version blocks-page">
 <!-- LOADER -->
 <div id="preloader">
 <div class="loader-container">
@@ -110,39 +97,56 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><h2>These scripts are all made with one file each using HTML/JS </h2><br/>
-</div><div class="proj-card"><h3>JavaScript Games</h3>
-<p><a href="scripts/rps.html">Rock Paper Scissors game</a> - with advanced A.I. (more than 
+<p class="page-intro">These scripts are all made with one file each using HTML/JS</p>
+
+<section class="block">
+<h2>JavaScript Games</h2>
+<ul class="tiles">
+<li class="tile link span top"><i class="fa fa-hand-scissors-o" aria-hidden="true"></i><span><a href="scripts/rps.html">Rock Paper Scissors game</a> - with advanced A.I. (more than 
 		just a random computer move).  This A.I. algorithm uses the second-order Markov model 
 		— meaning the computer doesn't just look at the players last move, but their last 
-		two moves to predict what the human player will play next.  Good luck!</p>
-<p><a href="scripts/pong.html">Pong game</a> - JavaScript</p>
-<p><a href="scripts/blackjack.html">Blackjack game</a> - JavaScript.</p>
-<p><a href="scripts/hangman.html">Hangman game</a> - JavaScript.</p>
-<p><a href="scripts/slot.html">Slot Machine game</a> - JavaScript.</p>
-<br/>
-</div><div class="proj-card"><h3>JavaScript Quizzes</h3>
-<p><a href="scripts/cyberquiz.html">Cybersecurity Quiz</a> - JavaScript and CSS.</p>
-<p><a href="scripts/typing.html">Typing Speed Script</a> - Test your speed.</p>
-<p><a href="scripts/webinterview.html">Entry Level Web Developer Interview</a> - JavaScript and CSS.</p>
-<p><a href="scripts/tuition_estimator.html">Tuition Calculator</a> - pure JavaScript (client-side)</p>
-<br/>
-</div><div class="proj-card"><h3>JavaScript Effects</h3>
-<p><a href="scripts/solar.html">Solar System</a> - uses three.js library - highly interactive</p>
-<p><a href="scripts/clocks.html">World Clocks</a> - JavaScript</p>
-<p><a href="scripts/transition.html">Page color animation with chill music</a></p>
-<br/>
-</div><div class="proj-card"><h3>JavaScript Interactivity</h3>
-<p><a href="scripts/piano.html">Playable Piano</a> - JavaScript</p>
-<p><a href="scripts/drums.html">Playable drum set</a> - JavaScript</p>
-<br/>
-</div><div class="proj-card"><h3>JavaScript Numbers and Data</h3>
-<p><a href="scripts/crypto.html">Crypto prices</a> - JavaScript</p>
-<p><a href="scripts/fibonacci.html">Fibonacci numbers display</a> - to 10,000,000 in JavaScript.</p>
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+		two moves to predict what the human player will play next.  Good luck!</span></li>
+<li class="tile link"><i class="fa fa-gamepad" aria-hidden="true"></i><span><a href="scripts/pong.html">Pong game</a> - JavaScript</span></li>
+<li class="tile link"><i class="fa fa-heart" aria-hidden="true"></i><span><a href="scripts/blackjack.html">Blackjack game</a> - JavaScript.</span></li>
+<li class="tile link"><i class="fa fa-font" aria-hidden="true"></i><span><a href="scripts/hangman.html">Hangman game</a> - JavaScript.</span></li>
+<li class="tile link"><i class="fa fa-money" aria-hidden="true"></i><span><a href="scripts/slot.html">Slot Machine game</a> - JavaScript.</span></li>
+</ul>
+</section>
+
+<section class="block">
+<h2>JavaScript Quizzes</h2>
+<ul class="tiles">
+<li class="tile link"><i class="fa fa-shield" aria-hidden="true"></i><span><a href="scripts/cyberquiz.html">Cybersecurity Quiz</a> - JavaScript and CSS.</span></li>
+<li class="tile link"><i class="fa fa-keyboard-o" aria-hidden="true"></i><span><a href="scripts/typing.html">Typing Speed Script</a> - Test your speed.</span></li>
+<li class="tile link"><i class="fa fa-code" aria-hidden="true"></i><span><a href="scripts/webinterview.html">Entry Level Web Developer Interview</a> - JavaScript and CSS.</span></li>
+<li class="tile link"><i class="fa fa-calculator" aria-hidden="true"></i><span><a href="scripts/tuition_estimator.html">Tuition Calculator</a> - pure JavaScript (client-side)</span></li>
+</ul>
+</section>
+
+<div class="block-row">
+<section class="block">
+<h2>JavaScript Effects</h2>
+<ul class="tiles one">
+<li class="tile link"><i class="fa fa-sun-o" aria-hidden="true"></i><span><a href="scripts/solar.html">Solar System</a> - uses three.js library - highly interactive</span></li>
+<li class="tile link"><i class="fa fa-clock-o" aria-hidden="true"></i><span><a href="scripts/clocks.html">World Clocks</a> - JavaScript</span></li>
+<li class="tile link"><i class="fa fa-music" aria-hidden="true"></i><span><a href="scripts/transition.html">Page color animation with chill music</a></span></li>
+</ul>
+</section>
+<section class="block">
+<h2>JavaScript Interactivity</h2>
+<ul class="tiles one">
+<li class="tile link"><i class="fa fa-music" aria-hidden="true"></i><span><a href="scripts/piano.html">Playable Piano</a> - JavaScript</span></li>
+<li class="tile link"><i class="fa fa-bullseye" aria-hidden="true"></i><span><a href="scripts/drums.html">Playable drum set</a> - JavaScript</span></li>
+</ul>
+</section>
+<section class="block">
+<h2>JavaScript Numbers and Data</h2>
+<ul class="tiles one">
+<li class="tile link"><i class="fa fa-line-chart" aria-hidden="true"></i><span><a href="scripts/crypto.html">Crypto prices</a> - JavaScript</span></li>
+<li class="tile link"><i class="fa fa-sort-numeric-asc" aria-hidden="true"></i><span><a href="scripts/fibonacci.html">Fibonacci numbers display</a> - to 10,000,000 in JavaScript.</span></li>
+</ul>
+</section>
+</div>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

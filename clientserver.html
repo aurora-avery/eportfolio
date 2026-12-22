@@ -22,28 +22,15 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<body class="host_version">
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
+<body class="host_version blocks-page">
 
 <!-- LOADER -->
 <div id="preloader">
@@ -104,13 +91,15 @@
 <!-- End header -->
 <div class="all-title-box" style="background-image:url('images/hdr-clientserver.jpg');">
 <div class="container text-center">
-<h1>Client Server Computing and IT Job Market</h1>
+<h1 class="long">Client Server Computing and IT Job Market</h1>
 <p>by Aurora Avery</p>
 </div>
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><h2>What is the client server model?</h2>
+<!-- Block 1: the model, its advantages and example software -->
+<section class="block">
+<h2>What is the client server model?</h2>
 <blockquote>The client-server model is a network architecture where tasks and resources are divided between two main
         types of systems: clients and servers. The client is typically a user's device or application that requests
         services, such as retrieving data, running a process, or accessing files. The server is a more powerful system
@@ -118,15 +107,17 @@
         request-response pattern: the client sends a request, and the server returns the appropriate data or action.
         This model is widely used in web applications, email, online banking, and many other networked systems because
         it centralizes resources, improves security, and supports multiple clients simultaneously. -ChatGPT</blockquote>
-</div><div class="proj-card"><h2>Advantages of the client server model</h2>
-<ol>
-<li>Scalability – There are lots of systems that can connect to servers, which can be upgraded to allow more users as needed.</li>
-<li>Centralized resources and management – There is a saved backup of files allowing users to restore version of applications that could have been lost from their personal device. As well as making updates as they choose.</li>
-<li>Improved security – There is a central point to restrict access or create authentication.</li>
-<li>Better maintenance and updates – Individual devices don't require updating as the server is maintained to support all users.</li>
+<div class="block-part">
+<h3>Advantages of the client server model</h3>
+<ol class="tiles">
+<li class="tile top"><i class="fa fa-expand" aria-hidden="true"></i><span><b>Scalability</b><br/>There are lots of systems that can connect to servers, which can be upgraded to allow more users as needed.</span></li>
+<li class="tile top"><i class="fa fa-folder-open" aria-hidden="true"></i><span><b>Centralized resources and management</b><br/>There is a saved backup of files allowing users to restore version of applications that could have been lost from their personal device. As well as making updates as they choose.</span></li>
+<li class="tile top"><i class="fa fa-lock" aria-hidden="true"></i><span><b>Improved security</b><br/>There is a central point to restrict access or create authentication.</span></li>
+<li class="tile top"><i class="fa fa-wrench" aria-hidden="true"></i><span><b>Better maintenance and updates</b><br/>Individual devices don't require updating as the server is maintained to support all users.</span></li>
 </ol>
-</div><div class="proj-card"><h2>Examples of Client Server Software</h2>
-<!-- This is a 6 row by 3 column table -->
+</div>
+<div class="block-part">
+<h3>Examples of Client Server Software</h3>
 <table>
 <thead>
 <tr>
@@ -152,7 +143,7 @@
 <td>Core FTP<br/>Transmit for Mac</td>
 </tr>
 <tr>
-<td>Web Development/Coding</td>
+<td>Web Development/<wbr/>Coding</td>
 <td>HTML5<br/>CSS<br/>JavaScript</td>
 <td>PHP<br/>Python<br/>SQL</td>
 </tr>
@@ -163,22 +154,36 @@
 </tr>
 </tbody>
 </table>
-</div><div class="proj-card"><h2>Examples of TCP/IP Protocols</h2>
-<ul>
-<li>HTTP - hypertext transfer protocol</li>
-<li>HTTPS - secure/encrypted web pages</li>
-<li>FTP - file transfer protocol (FileZilla)</li>
-<li>DHCP - Dynamic Host Configuration Protocol</li>
-<li>SMTP - simple mail transfer protocol (outgoing)</li>
+</div>
+</section>
+
+<!-- Block 2: protocols, utilities and addresses -->
+<section class="block">
+<h2>Networking</h2>
+<div class="block-split even">
+<div>
+<h3>Examples of TCP/IP Protocols</h3>
+<ul class="tiles one">
+<li class="tile"><span><b>HTTP</b> - hypertext transfer protocol</span></li>
+<li class="tile"><span><b>HTTPS</b> - secure/encrypted web pages</span></li>
+<li class="tile"><span><b>FTP</b> - file transfer protocol (FileZilla)</span></li>
+<li class="tile"><span><b>DHCP</b> - Dynamic Host Configuration Protocol</span></li>
+<li class="tile"><span><b>SMTP</b> - simple mail transfer protocol (outgoing)</span></li>
 </ul>
-</div><div class="proj-card"><h2>Examples of network utilities</h2>
-<ul>
-<li><a href="https://www.whois.com/whois/">whois</a> - database of who owns domain names</li>
-<li>ping - test if a host/resource is available</li>
-<li>ipconfig - lookup information about your IP address</li>
-<li>tracert - watch a packet travel to a destination</li>
-<li>pathping - shows packet loss and latency from PC to destination</li>
+</div>
+<div>
+<h3>Examples of network utilities</h3>
+<ul class="tiles one">
+<li class="tile"><span><a href="https://www.whois.com/whois/">whois</a> - database of who owns domain names</span></li>
+<li class="tile"><span><b>ping</b> - test if a host/resource is available</span></li>
+<li class="tile"><span><b>ipconfig</b> - lookup information about your IP address</span></li>
+<li class="tile"><span><b>tracert</b> - watch a packet travel to a destination</span></li>
+<li class="tile"><span><b>pathping</b> - shows packet loss and latency from PC to destination</span></li>
 </ul>
+</div>
+</div>
+<div class="block-part">
+<h3>Relative and absolute addresses</h3>
 <table>
 <thead>
 <tr>
@@ -200,20 +205,32 @@
                 </td>
 </tr>
 </table>
-<br/>
-</div><div class="proj-card"><h2>Software/Web Related Certifications</h2>
-<ul>
-<li><a href="https://www.coursera.org/specializations/python">Python for Everybody Specialization</a> - Has you build a Python webpage from University of Michigan professors.</li>
-<li><a href="https://www.coursera.org/specializations/meta-full-stack-developer">Meta Full-Stack Developer Specialization Coursera</a> - Through this program, you'll gain hands-on experience with core full-stack web development technologies including Python, Javascript, HTML, CSS, React, and Django from Meta instructors.</li>
-<li><a href="https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science?index=product&amp;queryId=bc8b9df122263e483afca1794b40e66f&amp;position=3">HarvardX: CS50's Introduction to Computer Science</a> - Topics include abstraction, algorithms, data structures, encapsulation, resource management, security, software engineering, and web development. Languages include C, Python, SQL, and JavaScript plus CSS and HTML from Harvard Professors.</li>
+</div>
+</section>
+
+<!-- Block 3: certifications and openings -->
+<section class="block">
+<h2>IT Job Market</h2>
+<div class="block-split even">
+<div>
+<h3>Software/Web Related Certifications</h3>
+<ul class="tiles one">
+<li class="tile top"><i class="fa fa-certificate" aria-hidden="true"></i><span><a href="https://www.coursera.org/specializations/python">Python for Everybody Specialization</a><br/>Has you build a Python webpage from University of Michigan professors.</span></li>
+<li class="tile top"><i class="fa fa-certificate" aria-hidden="true"></i><span><a href="https://www.coursera.org/specializations/meta-full-stack-developer">Meta Full-Stack Developer Specialization Coursera</a><br/>Through this program, you'll gain hands-on experience with core full-stack web development technologies including Python, Javascript, HTML, CSS, React, and Django from Meta instructors.</span></li>
+<li class="tile top"><i class="fa fa-certificate" aria-hidden="true"></i><span><a href="https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science?index=product&amp;queryId=bc8b9df122263e483afca1794b40e66f&amp;position=3">HarvardX: CS50's Introduction to Computer Science</a><br/>Topics include abstraction, algorithms, data structures, encapsulation, resource management, security, software engineering, and web development. Languages include C, Python, SQL, and JavaScript plus CSS and HTML from Harvard Professors.</span></li>
 </ul>
-</div><div class="proj-card"><h2>Current Software/Web Openings and Technical Skills</h2>
-<ul>
-<li><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=bl-PErceoFWyargID0RWLg&amp;page=1">Software Developer for DataAnnotation</a> - Python or Javascript proficiency. Also all of the following programming languages are also relevant: TypeScript, C, C#, C++, HTML/CSS, React, Go, Java, Kotlin, SQL, and Swift. (with or currently enrolled in bachelor's degree)</li>
-<li><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=PdD9Bv1dMX9aMg41MJbmLQ&amp;page=1">Defense Software Engineer II for Belcan</a> - Ability to develop in C, C++, Python with a Bachelor's in Computer Science required.</li>
-<li> <a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=IMp3_ZPVxTmD2Aba-LJCaA&amp;page=1">Junior Full Stack Software Engineer for AccordWave, LLC</a> - Degree in Computer Science alongside Git and PHP proficiency.</li>
+</div>
+<div>
+<h3>Current Software/Web Openings and Technical Skills</h3>
+<ul class="tiles one">
+<li class="tile top"><i class="fa fa-briefcase" aria-hidden="true"></i><span><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=bl-PErceoFWyargID0RWLg&amp;page=1">Software Developer for DataAnnotation</a><br/>Python or Javascript proficiency. Also all of the following programming languages are also relevant: TypeScript, C, C#, C++, HTML/CSS, React, Go, Java, Kotlin, SQL, and Swift. (with or currently enrolled in bachelor's degree)</span></li>
+<li class="tile top"><i class="fa fa-briefcase" aria-hidden="true"></i><span><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=PdD9Bv1dMX9aMg41MJbmLQ&amp;page=1">Defense Software Engineer II for Belcan</a><br/>Ability to develop in C, C++, Python with a Bachelor's in Computer Science required.</span></li>
+<li class="tile top"><i class="fa fa-briefcase" aria-hidden="true"></i><span><a href="https://www.ziprecruiter.com/jobs-search?search=Entry+Level+Software+Engineer&amp;location=Dearborn%2C+MI&amp;lk=IMp3_ZPVxTmD2Aba-LJCaA&amp;page=1">Junior Full Stack Software Engineer for AccordWave, LLC</a><br/>Degree in Computer Science alongside Git and PHP proficiency.</span></li>
 </ul>
-</div></div><!-- end container -->
+</div>
+</div>
+</section>
+</div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->
 <footer class="footer">

@@ -22,6 +22,8 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!-- prism scripts -->
@@ -32,22 +34,7 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<body class="host_version">
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
+<body class="host_version blocks-page">
 
 <!-- LOADER -->
 <div id="preloader">
@@ -113,8 +100,10 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><p>Below are a few examples of basic PHP scripts </p>
-</div><div class="proj-card"><h3>Example #1: Output, Concatenation and Built-In Functions</h3>
+<p class="page-intro">Below are a few examples of basic PHP scripts</p>
+
+<section class="block">
+<h2>Example #1: Output, Concatenation and Built-In Functions</h2>
 <pre><code class="language-php line-numbers">
         &lt;?php     
     
@@ -127,9 +116,11 @@
 <!--&lt; removing the greater than or less than symbol lets you see code on a website without it trying to run it -->
         ?&gt;
             </code></pre>
-<p><button onclick="window.location.href='ex1.html'">Run It Now</button></p>
-<!-- <p><a href="ex1.html">Run It Now</a></p> -->
-</div><div class="proj-card"><h3>Example #2: Variables, Math, Built-In Function, and Javascript</h3>
+<button class="block-btn" onclick="window.location.href='ex1.html'">Run It Now</button>
+</section>
+
+<section class="block">
+<h2>Example #2: Variables, Math, Built-In Function, and Javascript</h2>
 <pre><code class="language-php line-numbers">
         &lt;?php
 			// get data 
@@ -154,8 +145,11 @@
 		
 		&lt;button onclick="location.reload();"&gt;Try Another Problem
 			</code></pre>
-<p><button onclick="window.location.href='ex2.html'">Run It Now</button></p>
-</div><div class="proj-card"><h3>Example #3: Multi-line Echo with Hyperlinks</h3>
+<button class="block-btn" onclick="window.location.href='ex2.html'">Run It Now</button>
+</section>
+
+<section class="block">
+<h2>Example #3: Multi-line Echo with Hyperlinks</h2>
 <pre><code class="language-php line-numbers">
 			&lt;?php
 			echo '&lt;p&gt;A.I. Ethics&lt;/p&gt;
@@ -168,11 +162,8 @@
 				';
 			?&gt;
 			</code></pre>
-<p><button onclick="window.location.href='ex3.html'">Run It Now</button></p>
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+<button class="block-btn" onclick="window.location.href='ex3.html'">Run It Now</button>
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->

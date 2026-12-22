@@ -22,6 +22,8 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
+<!-- Block layout for Web Projects pages -->
+<link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 <!-- CanvasJS Pie Chart that links to the file we made to make dynamic chart -->
@@ -34,22 +36,7 @@
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
       <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
-<body class="host_version">
-<style>
-/* Web Projects: each section is a card so text and images stand out */
-.proj-card{background:#fff;border-radius:14px;border-left:6px solid #9dc15b;box-shadow:0 6px 22px rgba(0,0,0,.08);padding:26px 30px 22px;margin:0 0 28px;overflow-x:auto;}
-.proj-card > h1,.proj-card > h2,.proj-card > h3{margin-top:0;color:#222;line-height:1.35;}
-.proj-card > h1{font-size:26px;} .proj-card > h2{font-size:23px;} .proj-card > h3{font-size:20px;}
-.proj-card .card-q{font-size:19px;font-weight:600;color:#222;margin-top:0;}
-.proj-card img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);margin:8px 0;}
-.proj-card blockquote{background:#f5f8f0;border-left:4px solid #9dc15b;border-radius:8px;padding:14px 18px;margin:10px 0 16px;font-style:italic;}
-.proj-card pre{background:#1e2024;color:#e4e7eb;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;}
-.proj-card table{width:100%;border-collapse:collapse;margin:8px 0;}
-.proj-card iframe{max-width:100%;border-radius:10px;}
-.proj-card > br:first-child{display:none;}
-.all-title-box{background-size:cover !important;background-position:center !important;}
-@media (max-width:600px){.proj-card{padding:20px 16px;}}
-</style>
+<body class="host_version blocks-page">
 
 <!-- LOADER -->
 <div id="preloader">
@@ -115,7 +102,9 @@
 </div>
 <div class="section lb" id="overviews">
 <div class="container">
-<div class="proj-card"><h1>What is the Web Development Process (Methodology)</h1>
+<!-- Block 1: the process. Chart data is in js/mypiechart.js -->
+<section class="block">
+<h2>What is the Web Development Process (Methodology)</h2>
 <blockquote>"The web development process is the structured workflow of creating 
 		a website or web application, starting with planning and gathering 
 		requirements, followed by designing the user interface and user 
@@ -131,7 +120,22 @@
 		needs, technical requirements, and business goals."<br/><br/>
 		
 		- Source: ChatGPT</blockquote>
-</div><div class="proj-card"><h1>SDLCs and Project Management</h1>
+<div class="block-part block-split even">
+<div>
+<h3>Web Development Phases</h3>
+<div class="chart-box" id="chartContainer"></div>
+</div>
+<div>
+<h3>A day in the life of a web developer</h3>
+<div class="video"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9GkSHrCBu4E" title="A Day In the Life of a Web Developer">
+</iframe></div>
+</div>
+</div>
+</section>
+
+<!-- Block 2: waterfall and agile -->
+<section class="block">
+<h2>SDLCs and Project Management</h2>
 <blockquote>The web design and developing process can be thought of as type of 
 		Software Development Life Cycle (SDLC) or methodology.  The waterfall 
 		model depicted below is a long-standing, traditional SDLC that is 
@@ -139,55 +143,55 @@
 		intended to more quickly respond to changing customer and product 
 		requirements using an incremental process with frequent releases and 
 		customer feedback.</blockquote>
-</div><div class="proj-card"><h2>Traditional Waterfall SDLC Methodology</h2>
-<p><img alt="image of Waterfall SDLC" src="images/waterfall.png"/></p>
-<p>Source: Wikipedia</p>
-</div><div class="proj-card"><h2>Agile Methodology</h2>
-<p><img alt="image of Agile SDLC" src="images/agile.png"/></p>
-</div><div class="proj-card"><h2>Web Development Phases</h2>
-<div id="chartContainer" style="height: 450px; width: 70%;"> </div>
-<br/>
-</div><div class="proj-card"><form action="search.html" method="get">
-<table style="width: 50%;">
-<tr>
-<th colspan="2" style="text-align: center;">Search Sites</th>
-</tr>
-<tr>
-<td>Site to search:</td>
-<td>
-<select name="site">
-<option value="google">Google Web
-							<option value="googlei">Google Images
-							<option value="duck">DuckDuckGo
-							<option value="wiki">Wikipedia
-							<option value="amaz">Amazon
-							<option value="wal">Walmart
-							<option value="kohl">Kohls
-							<option value="wh">Whitehouse
-							<option value="krog">Krogers
-							<option value="uofm">U of M
-						</option></option></option></option></option></option></option></option></option></option></select>
-</td>
-</tr>
-<tr>
-<td>Search term(s):</td>
-<td>
-<input maxlength="25" name="terms" size="25" type="text"/>
-</td>
-</tr>
-<tr>
-<td colspan="2" style="text-align: center;">
-<input type="submit" value="Search!"/>
-</td>
-</tr>
-</table>
+<div class="block-part block-split even">
+<div>
+<h3>Traditional Waterfall SDLC Methodology</h3>
+<div class="figure"><img alt="image of Waterfall SDLC" src="images/waterfall.png"/></div>
+<p class="caption">Source: Wikipedia</p>
+</div>
+<div>
+<h3>Agile in six minutes</h3>
+<div class="video"><iframe allow="accelerometer; autoplay; clipboard-write; 
+		encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/8eVXTyIZ1Hs" title="What Is Agile Methodology? | Introduction to Agile Methodology in Six Minutes 
+		| Simplilearn"></iframe></div>
+</div>
+</div>
+<div class="block-part">
+<h3>Agile Methodology</h3>
+<div class="figure"><img alt="image of Agile SDLC" src="images/agile.png"/></div>
+</div>
+</section>
+
+<!-- Block 3: search forms -->
+<section class="block">
+<h2>Search Tools</h2>
+<div class="block-split wide-right">
+<div>
+<h3>Search Sites</h3>
+<form action="search.html" method="get">
+<label for="site">Site to search:</label>
+<select id="site" name="site">
+<option value="google">Google Web</option>
+<option value="googlei">Google Images</option>
+<option value="duck">DuckDuckGo</option>
+<option value="wiki">Wikipedia</option>
+<option value="amaz">Amazon</option>
+<option value="wal">Walmart</option>
+<option value="kohl">Kohls</option>
+<option value="wh">Whitehouse</option>
+<option value="krog">Krogers</option>
+<option value="uofm">U of M</option>
+</select>
+<label for="terms">Search term(s):</label>
+<input id="terms" maxlength="25" name="terms" type="text"/>
+<input class="block-btn" type="submit" value="Search!"/>
 </form>
-<br/>
-<!-- -->
-</div><div class="proj-card"><p>Search elected officials:
-			<input id="searchInput" placeholder="Type to filter..." type="text"/>
-</p>
-<table id="myTable">
+</div>
+<div>
+<h3>Search elected officials</h3>
+<label for="searchInput">Name, position or phone number:</label>
+<input id="searchInput" placeholder="Type to filter..." type="text"/>
+<table class="nowrap" id="myTable">
 <thead>
 <tr>
 <th>Name</th>
@@ -195,7 +199,7 @@
 <th>Contact</th>
 </tr>
 </thead>
-<tbody id="myTable">
+<tbody>
 <tr>
 <td>Abdullah Hammoud</td>
 <td>Mayor of Dearborn</td>
@@ -234,21 +238,9 @@
 			  });
 			});
 		</script>
-<br/><br/>
-<!-- <div id="countdown">Loading... </div>
-			This was for time till Midterm counter
-		<p><script src="js/countdown.js"></script></p> -->
-</div><div class="proj-card"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="419" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9GkSHrCBu4E" title="A Day In the Life of a Web Developer" width="745">
-</iframe>
-<br/><br/>
-<iframe allow="accelerometer; autoplay; clipboard-write; 
-		encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="432" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/8eVXTyIZ1Hs" title="What Is Agile Methodology? | Introduction to Agile Methodology in Six Minutes 
-		| Simplilearn" width="768"></iframe>
-<!-- -->
-</div></div><!-- end container -->
-</div><!-- end section -->
-<div class="parallax section dbcolor">
-<div class="container">
+</div>
+</div>
+</section>
 </div><!-- end container -->
 </div><!-- end section -->
 <!-- start footer -->
