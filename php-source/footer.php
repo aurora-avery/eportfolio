@@ -21,7 +21,7 @@
                         </div>
 
                         <ul class="footer-links">
-                            <li><a href="mailto:aaver4@hawkmail.hfcc.edu">aavery4@hawkmail.hfcc.edu</a></li>
+                            <li><a href="mailto:auroraa.develops@gmail.com">auroraa.develops@gmail.com</a></li>
                             <li><a href="https://cislinux.hfcc.edu/~aavery4/">https://cislinux.hfcc.edu/~aavery4/</a></li>
                             <li>Dearborn, Michigan 48120</li>
                             <li>Please email for phone number</li>

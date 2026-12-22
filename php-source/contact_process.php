@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = htmlspecialchars(strip_tags(trim($_POST['message'])));
 
     // Your receiving email address
-    $to = "aavery4@hawkmail.hfcc.edu";
+    $to = "auroraa.develops@gmail.com";
     
     // Set the subject to the company name (or a default if left blank)
     if (!empty($company)) {

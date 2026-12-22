@@ -43,17 +43,21 @@
 <h2>Let's Connect!</h2>
 <p>Whether you are looking to hire, or want to start a project together - the best way to reach me is email.</p>
 <br/>
-<p>Note: The contact form will send me an email with the email address you provide, with your company name being the subject line. </p>
+<p>The form sends your message straight to my inbox, and I will reply to the email address you enter.</p>
 </div>
 <div class="contact-right">
 <h2>Contact</h2>
 <p class="req-text">* Required</p>
-<form action="contact_process.html" method="POST" onsubmit="var f=this,b='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nCompany: '+(f.company?f.company.value:'')+'\n\n'+f.message.value;location.href='mailto:auroraa.develops@gmail.com?subject='+encodeURIComponent((f.company&amp;&amp;f.company.value)||('Portfolio message from '+f.name.value))+'&amp;body='+encodeURIComponent(b);setTimeout(function(){location.href='contact_process.html'},800);return false;">
-<input name="name" placeholder="Name *" required="" type="text"/>
-<input name="email" placeholder="Email *" required="" type="email"/>
-<input name="company" placeholder="Company" type="text"/>
-<textarea name="message" placeholder="Message *" required="" rows="5"></textarea>
+<!-- js/contact.js sends this without leaving the page; the action is only used when JavaScript is off -->
+<form action="https://formsubmit.co/auroraa.develops@gmail.com" id="contact-form" method="POST">
+<input name="_next" type="hidden" value="https://aurora-avery.github.io/eportfolio/contact_process.html"/>
+<input autocomplete="off" class="honey" name="_honey" tabindex="-1" type="text" aria-hidden="true"/>
+<input aria-label="Name" autocomplete="name" name="name" placeholder="Name *" required="" type="text"/>
+<input aria-label="Email" autocomplete="email" name="email" placeholder="Email *" required="" type="email"/>
+<input aria-label="Company" autocomplete="organization" name="company" placeholder="Company" type="text"/>
+<textarea aria-label="Message" name="message" placeholder="Message *" required="" rows="5"></textarea>
 <button class="submit-btn" type="submit">SUBMIT</button>
+<p class="form-status" id="contact-status" role="status" tabindex="-1"></p>
 </form>
 </div>
 </div>
@@ -63,5 +67,6 @@
 <a class="dmtop global-radius" href="#" id="scroll-to-top"><i class="fa fa-angle-up"></i></a>
 <script src="js/all.js"></script>
 <script src="js/custom.js"></script>
+<script src="js/contact.js"></script>
 </body>
 </html>
