@@ -223,6 +223,10 @@ body.host_version .stat-wrap .effect-1:after{box-shadow:0 0 0 2px var(--line);}
 $('.hero-carousel').owlCarousel({items:1, loop:true, nav:true, dots:true, mouseDrag:true, touchDrag:true,
   autoplay:true, autoplayTimeout:6000, autoplayHoverPause:true, smartSpeed:700,
   navText:["<i class='fa fa-angle-left'></i>","<i class='fa fa-angle-right'></i>"]});
+// the slides stop moving by themselves while animations are off
+function slides(){ $('.hero-carousel').trigger(document.documentElement.classList.contains('motion') ? 'play.owl.autoplay' : 'stop.owl.autoplay', [6000]); }
+slides();
+document.addEventListener('motionchange', slides);
 </script>
 
 <script src="js/timeline.min.js"></script>

@@ -19,7 +19,7 @@
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     try { localStorage.setItem(KEY, next); } catch (e) {}
     // soft fade between the two modes where the browser supports it
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(function () { apply(next); });
+    if (document.startViewTransition && root.classList.contains('motion')) document.startViewTransition(function () { apply(next); });
     else apply(next);
   };
 

@@ -15,17 +15,29 @@
 ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;}
 li{position:relative;}
 nav a,nav button{background:none;border:0;color:#fff;cursor:pointer;display:block;letter-spacing:1px;padding:8px 0;position:relative;text-decoration:none;white-space:nowrap;}
-li>a::after,li>button::after{background:#9dc15b;bottom:4px;content:"";height:2px;left:0;position:absolute;right:0;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out;}
-li>a:hover::after,li:hover>button::after,li>a.here::after,li>button.here::after{transform:scaleX(1);}
+/* three dots meet above the section you point at, and stay above the current one */
+li::after,li>a::before,li>a::after,li>button::before,li>button::after{background:#fff;border-radius:50%;content:"";height:7px;opacity:0;position:absolute;top:-4px;transition:left .9s ease,right .9s ease,opacity .9s ease;width:7px;}
+li::after{left:calc(50% - 3.5px);}
+li>:is(a,button)::before{left:-10px;}
+li>:is(a,button)::after{right:-10px;}
+li:hover::after,li:has(>.here)::after,li:hover>:is(a,button)::before,li:hover>:is(a,button)::after,li>.here::before,li>.here::after{opacity:1;}
+li:hover>:is(a,button)::before,li>.here::before{left:calc(50% - 17px);}
+li:hover>:is(a,button)::after,li>.here::after{right:calc(50% - 17px);}
 li>a:hover,li:hover>button,.here{color:#9dc15b;}
 .drop div{background:var(--block);border-radius:0 0 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.35);left:-18px;min-width:230px;opacity:0;padding:8px 0;position:absolute;top:100%;transform:translateY(-8px);transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s;visibility:hidden;}
 .drop.open div{opacity:1;transform:none;visibility:visible;}
 .drop div a{color:var(--text);letter-spacing:0;padding:7px 18px;}
 .drop div a.here{color:var(--green);font-weight:700;}
 .drop div a:hover{background:#9dc15b;color:#0c2022;}
-.theme-btn,.burger{align-items:center;background:none;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;flex:none;height:44px;justify-content:center;margin-left:28px;padding:0;width:44px;}
-.theme-btn:hover,.burger:hover{border-color:#9dc15b;color:#9dc15b;}
-.theme-btn svg{height:22px;width:22px;}
+.round,.burger{align-items:center;background:none;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;flex:none;height:44px;justify-content:center;margin-left:28px;padding:0;width:44px;}
+.round:hover,.burger:hover{border-color:#9dc15b;color:#9dc15b;}
+.round svg{height:22px;width:22px;}
+:host([motion=on]) .paused,:host([motion=off]) .moving{display:none;}
+.theme-btn{margin-left:10px;}
+.moving line{animation:trail 2.4s ease-in-out infinite;}
+.moving line:nth-of-type(2){animation-delay:.15s;}
+.moving line:nth-of-type(3){animation-delay:.3s;}
+@keyframes trail{0%,55%,100%{stroke-dashoffset:0;}28%{stroke-dashoffset:9;}}
 :host([mode=dark]) .moon,:host([mode=light]) .sun{display:none;}
 .burger{border-radius:6px;display:none;margin-left:12px;}
 @media (hover:hover) and (min-width:992px){.drop:hover div{opacity:1;transform:none;visibility:visible;}}
@@ -33,21 +45,22 @@ li>a:hover,li:hover>button,.here{color:#9dc15b;}
 @media (max-width:991px){
   .bar{flex-wrap:wrap;padding:12px 16px;}
   .burger{display:inline-flex;}
-  .theme-btn{margin-left:auto;}
+  .motion-btn{margin-left:auto;}
   nav{display:none;flex:1 0 100%;max-height:calc(100vh - 93px);order:9;overflow:auto;padding:10px 0 6px;}
   nav.open{display:block;}
   ul{display:block;}
   nav a,nav button{padding:10px 0;text-align:left;width:100%;}
-  li>a::after,li>button::after{display:none;}
+  li::after,li>a::before,li>a::after,li>button::after{display:none;}
   .drop div{background:rgba(255,255,255,.06);box-shadow:none;display:none;position:static;transform:none;}
   .drop.open div{display:block;}
   .drop div a{color:#e6f0ed;}
   .drop div a.here{color:#9dc15b;}
-  .drop>button::before{content:"+";float:right;font-size:20px;line-height:1.2;}
+  .drop>button::before{background:none;content:"+";float:right;font-size:20px;height:auto;line-height:1.2;opacity:1;position:static;transition:none;width:auto;}
   .drop.open>button::before{content:"\\2212";}
 }
-@media (max-width:380px){.brand img{height:44px;width:168px;}.bar{padding:12px;}}
-@media (prefers-reduced-motion:reduce){*,*::after{transition:none !important;}}`;
+@media (max-width:480px){.brand img{height:42px;width:160px;}.bar{padding:12px;}.theme-btn,.burger{margin-left:8px;}}
+@media (max-width:350px){.brand img{height:32px;width:122px;}}
+@media (prefers-reduced-motion:reduce){:host([motion=off]) *,:host([motion=off]) *::before,:host([motion=off]) *::after{transition:none !important;}}`;
 
   var FOOTER_CSS = `
 footer{background:var(--footer) url(${ROOT}images/world-map.png) no-repeat center 40%;color:#a9bdb9;}
@@ -68,6 +81,10 @@ li:first-child{padding-top:0;}
   var SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
   var MOON = '<svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8z"/></svg>';
 
+  // a ball with speed lines while animations are on, a pause sign while they are off
+  var MOVING = '<svg class="moving" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="9" aria-hidden="true"><circle cx="16.5" cy="12" r="5" fill="currentColor" stroke="none"/><line x1="9.5" y1="6.5" x2="4" y2="6.5"/><line x1="8" y1="12" x2="1.5" y2="12"/><line x1="9.5" y1="17.5" x2="4" y2="17.5"/></svg>';
+  var PAUSED = '<svg class="paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>';
+
   // links are written from the main folder; make them work from any folder
   function fixLinks(root) {
     root.querySelectorAll('[href],[src]').forEach(function (el) {
@@ -82,7 +99,8 @@ li:first-child{padding-top:0;}
       if (this.shadowRoot) return;
       var host = this, s = this.attachShadow({ mode: 'open' });
       s.innerHTML = '<style>' + BASE + HEADER_CSS + '</style><header class="bar">' + window.SITE_HEADER +
-        '<button class="theme-btn" type="button">' + SUN + MOON + '</button>' +
+        '<button class="round motion-btn" type="button">' + MOVING + PAUSED + '</button>' +
+        '<button class="round theme-btn" type="button">' + SUN + MOON + '</button>' +
         '<button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20"/></svg></button></header>';
       fixLinks(s);
 
@@ -131,6 +149,21 @@ li:first-child{padding-top:0;}
       b.addEventListener('click', function (e) {
         window.toggleTheme();
         if (e.detail) b.blur(); // keep the space bar free for the games
+      });
+
+      // animations on / off
+      var m = s.querySelector('.motion-btn');
+      function showMotion() {
+        var on = document.documentElement.classList.contains('motion');
+        host.setAttribute('motion', on ? 'on' : 'off');
+        m.title = on ? 'Turn animations off' : 'Turn animations on';
+        m.setAttribute('aria-label', m.title);
+      }
+      showMotion();
+      document.addEventListener('motionchange', showMotion);
+      m.addEventListener('click', function (e) {
+        window.toggleMotion();
+        if (e.detail) m.blur();
       });
     }
   });

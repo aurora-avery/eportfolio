@@ -1,6 +1,6 @@
-/* Page animations. js/motion.js adds "motion" to <html> and "seen" to each
-   part when you scroll to it. All of it is skipped for reduced motion and print. */
-@media screen and (prefers-reduced-motion:no-preference){
+/* Page animations. js/motion.js adds "motion" to <html> while animations are on,
+   and "seen" to each part when you scroll to it. Print skips all of it. */
+@media screen{
   /* 1. Fade in and rise on scroll */
   html.motion :is(.block,.blog-card,.message-box,.post-media,.stat-wrap,.section-title,.testimonial,.resume-paper,.contact-card,.page-intro,.course>h2,.dish,.wrap>.card,.cols>.card):not(.seen){opacity:0;}
   html.motion .seen{animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--wait,0ms) backwards;}
@@ -15,14 +15,14 @@
   html.motion .tiles>.tile:nth-child(n+5){animation-delay:.36s !important;}
 
   /* 3. Page titles rise as the page opens */
-  .all-title-box h1,.hero h1,.hero .owl-item.active .dtab .container,.hero-carousel .owl-item.active .dtab .container{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;}
-  .all-title-box p,.hero p{animation:rise .8s cubic-bezier(.2,.7,.2,1) .15s backwards;}
+  html.motion :is(.all-title-box h1,.hero h1,.hero-carousel .owl-item.active .dtab .container){animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;}
+  html.motion :is(.all-title-box p,.hero p){animation:rise .8s cubic-bezier(.2,.7,.2,1) .15s backwards;}
 
   /* 4. Cards and buttons lift under the pointer */
-  .tile.link,.blog-card,.block-btn,.blog-toggle,.submit-btn,.btn{transition:transform .2s ease-out,background-color .2s,box-shadow .2s,filter .2s;}
-  .tile.link:hover,.blog-card:hover{transform:translateY(-4px);}
-  .block-btn:hover,.blog-toggle:hover,.submit-btn:hover,.btn:hover{transform:translateY(-2px);}
-  :is(.block-btn,.blog-toggle,.submit-btn,.btn):active{transform:none;}
+  html.motion :is(.tile.link,.blog-card,.block-btn,.blog-toggle,.submit-btn,.btn){transition:transform .2s ease-out,background-color .2s,box-shadow .2s,filter .2s;}
+  html.motion :is(.tile.link,.blog-card):hover{transform:translateY(-4px);}
+  html.motion :is(.block-btn,.blog-toggle,.submit-btn,.btn):hover{transform:translateY(-2px);}
+  html.motion :is(.block-btn,.blog-toggle,.submit-btn,.btn):active{transform:none;}
 
   /* 5. One page fades into the next; the header stays put */
   @view-transition{navigation:auto;}
