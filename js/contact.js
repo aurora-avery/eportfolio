@@ -31,29 +31,31 @@
     button.disabled = true;
     button.textContent = 'SENDING…';
     show('', '');
+    // FormSubmit can take close to a minute, so say that it is still working
+    var slow = setTimeout(function () { show('good', 'Still sending. This can take up to a minute, please keep this page open.'); }, 5000);
 
+    // plain form data (not JSON) so the browser doesn't need a permission request first, which FormSubmit's bot check can block
+    form.elements._subject.value = subject;
+    form.elements._replyto.value = d.email; // hitting Reply writes to the visitor
     fetch('https://formsubmit.co/ajax/' + TO, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
-      body: JSON.stringify({
-        name: d.name,
-        email: d.email,
-        company: d.company || 'Not given',
-        message: d.message,
-        _replyto: d.email, // hitting Reply writes to the visitor
-        _subject: subject,
-        _template: 'table'
-      })
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout ? AbortSignal.timeout(100000) : undefined,
+      body: new FormData(form)
     })
       .then(function (r) { return r.json(); })
       .then(function (r) {
+        clearTimeout(slow);
         if (String(r.success) !== 'true') throw new Error(r.message || 'Not sent');
         form.reset();
         show('good', 'Thank you! Your message was sent. I will reply to ' + d.email + '.');
       })
       .catch(function (err) {
+        clearTimeout(slow);
+        // blocked before it got there: send the form the classic way, which comes back to the thank-you page
+        if (err instanceof TypeError) { form.submit(); return; }
         show('bad', /activat/i.test(err.message) ? 'This form is waiting to be switched on.' : 'Sorry, your message could not be sent.');
+        console.warn('Contact form:', err.message);
         offerEmail(subject, d);
       })
       .then(function () {
