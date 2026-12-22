@@ -8,14 +8,21 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Rock Paper Scissors Game" name="description"/>
 <title>Rock Paper Scissors Game</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <h1>Rock Paper Scissors Game</h1>
 <div id="rps"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('rps');const p=(q.get('player')||'').slice(0,1);const c=['r','p','s'][Math.floor(Math.random()*3)];
@@ -29,5 +36,6 @@ const win={r:'s',p:'r',s:'p'};if(!img[p])o+='<p>Pick rock, paper or scissors.</p
 </p>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

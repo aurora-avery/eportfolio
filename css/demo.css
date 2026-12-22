@@ -1,10 +1,12 @@
 /* Small PHP demo pages: one block on the page, with a slim bar on top */
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap');
 .demo-page{background:var(--page);color:var(--text);font-family:Quicksand,sans-serif;font-size:16px;font-weight:500;line-height:1.6;margin:0;}
-.mini-bar{align-items:center;background:var(--chrome);display:flex;justify-content:space-between;padding:12px 24px;}
-.mini-bar a{color:#fff;font-weight:700;text-decoration:none;}
-.mini-bar a:hover{color:#9dc15b;}
+.demo-page,body:has(>.r-nav){display:flex;flex-direction:column;min-height:100vh;}
+.demo-page>main{flex:1 0 auto;width:100%;}
 .demo{box-sizing:border-box;margin:0 auto;max-width:800px;padding:40px 20px 72px;}
+.demo .back{margin:0 0 16px;}
+.demo .back a{color:var(--aqua);font-weight:700;text-decoration:none;}
+.demo .back a:hover{color:var(--head);}
 .demo *,.demo *::before{box-sizing:border-box;}
 .demo .block h1{color:var(--head);font-size:28px;font-weight:500;line-height:1.25;margin:0 0 20px;}
 .demo .block p{margin:0 0 14px;}
@@ -13,7 +15,7 @@
 .demo .block th,.demo .block td{padding:10px 14px;text-align:left;}
 .demo .block input[type=text],.demo .block input[type=number],.demo .block input[type=email],.demo .block select{font-family:inherit;margin:4px 0 0;max-width:320px;}
 .demo .block td input[type=number]{margin:0;max-width:140px;}
-.demo button:not(.theme-btn),.demo input[type=submit],.demo input[type=button]{background:#9dc15b;border:0;border-radius:6px;color:#0c2022;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;margin:6px 6px 6px 0;min-height:44px;padding:0 22px;}
+.demo button,.demo input[type=submit],.demo input[type=button]{background:#9dc15b;border:0;border-radius:6px;color:#0c2022;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;margin:6px 6px 6px 0;min-height:44px;padding:0 22px;}
 .demo button:hover,.demo input[type=submit]:hover,.demo input[type=button]:hover{background:#b3d673;}
 .demo button:focus-visible,.demo input[type=submit]:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
 .demo .block pre{background:#091819;border-radius:6px;color:#e6f0ed;overflow:auto;padding:16px;white-space:pre-wrap;}

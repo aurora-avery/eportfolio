@@ -4,9 +4,14 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Pong - Human vs Computer</title>
@@ -27,7 +32,7 @@
       padding: 0;
     }
 
-    body {
+    .page-stage {
       min-height: 100vh;
       background: radial-gradient(circle at top, #111827 0, #020817 40%, #000 100%);
       display: flex;
@@ -136,7 +141,9 @@
     }
   </style>
 </head>
-<body class="s-pong">
+<body>
+<site-header></site-header>
+<div class="page-stage s-pong">
 <div class="wrapper">
 <div class="title">PONG · HUMAN vs CPU</div>
 <div class="subtitle">Use W/S or ↑/↓ to move · First to 10 wins</div>
@@ -158,6 +165,8 @@
     Spacebar = Pause/Resume · Click inside game if keys don't respond.
   </div>
 </div>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
   const canvas = document.getElementById('pongCanvas');
   const ctx = canvas.getContext('2d');
@@ -382,6 +391,8 @@
 
   // Input handling
   document.addEventListener('keydown', (e) => {
+    // the page can scroll now, so keep the game keys from moving it
+    if (['ArrowUp', 'ArrowDown', 'Space'].includes(e.code) && e.target.tagName !== 'BUTTON') e.preventDefault();
     if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') {
       player.moveUp = true;
     } else if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') {

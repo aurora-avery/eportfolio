@@ -2,16 +2,24 @@
 <html lang="en"><head>
 <link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/><meta charset="utf-8"/><title>Thanks for reaching out</title>
-<meta content="width=device-width, initial-scale=1" name="viewport"/><link href="css/theme.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><!-- Shared by every page: colors, header, footer, animations -->
+<link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="contact.html">← Contact</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="contact.html">← Contact</a></p>
 <div class="block">
 <h2>Thanks for reaching out</h2><p>This portfolio is a static site, so the form can't send email by itself. Your email app should have opened with your message ready to send. If it didn't, email me at <a href="mailto:aavery4@hawkmail.hfcc.edu">aavery4@hawkmail.hfcc.edu</a>.</p>
 </div>
 </main>
+<site-footer></site-footer>
 </body></html>

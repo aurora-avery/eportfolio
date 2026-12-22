@@ -1,11 +1,23 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"/>
+<title>Test page</title>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
-<body class="s-empty">
+<body>
+<site-header></site-header>
+<div class="page-stage s-empty">
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
   const API_KEY = "PASTE_YOUR_COINMARKETCAP_KEY"; // 🔑 replace with your real key
   const API_URL = 

@@ -8,14 +8,21 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Tuition Calculator" name="description"/>
 <title>HFC Tuition Calculator</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <h1>Tuition Calculator - Winter &amp; Summer 2027 Semesters</h1>
 <form action="tuition2.html" method="get">
@@ -44,5 +51,6 @@
 </form>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

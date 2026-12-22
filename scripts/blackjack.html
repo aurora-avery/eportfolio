@@ -4,14 +4,19 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Blackjack Casino</title>
 <style>
-    body {
+    .page-stage {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
       background: radial-gradient(circle at top, #1f7a1f, #004000);
@@ -233,7 +238,9 @@
     }
   </style>
 </head>
-<body class="s-blackjack">
+<body>
+<site-header></site-header>
+<div class="page-stage s-blackjack">
 <div class="table">
 <h1>Blackjack</h1>
 <div class="bank-row">
@@ -282,6 +289,8 @@
       Dealer hits until 17 and stands on all 17s. Each hand costs <strong>$5</strong> from your bankroll.
     </div>
 </div>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
     // --- Game State ---
     const betAmount = 5;

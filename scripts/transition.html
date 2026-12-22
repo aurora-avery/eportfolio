@@ -4,9 +4,14 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Color Flow + Chill Beat</title>
@@ -18,7 +23,7 @@
       --zoom: 1.05;
     }
 
-    html, body {
+    .page-stage {
       margin: 0;
       padding: 0;
       height: 100%;
@@ -93,13 +98,17 @@
     }
   </style>
 </head>
-<body class="s-transition">
+<body>
+<site-header></site-header>
+<div class="page-stage boxed s-transition">
 <div class="color-stage">
 <div class="color-layer" id="colorLayer"></div>
 </div>
 <div class="label" id="label">Color flow + Chill Beats</div>
 <!-- YouTube chill beat embed (e.g., Lofi Girl livestream) -->
 <iframe allow="autoplay; encrypted-media" allowfullscreen="" frameborder="0" id="music" src="https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&amp;loop=1&amp;playlist=jfKfPfyJRdk"></iframe>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
     const layer = document.getElementById("colorLayer");
     const label = document.getElementById("label");

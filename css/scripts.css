@@ -65,8 +65,8 @@ html[data-theme=light] .s-webinterview .feedback.incorrect{color:#b91c1c;}
 
 html[data-theme=light] .s-rps{background:#eaf3f3;color:#1c2b3a;}
 html[data-theme=light] .s-rps h1{color:#0a6470;}
-html[data-theme=light] .s-rps button:not(.theme-btn){background:#fff;box-shadow:inset 0 0 0 1px #0a6470;color:#0a6470;}
-html[data-theme=light] .s-rps button:not(.theme-btn):hover{background:#0a6470;color:#fff;}
+html[data-theme=light] .s-rps button{background:#fff;box-shadow:inset 0 0 0 1px #0a6470;color:#0a6470;}
+html[data-theme=light] .s-rps button:hover{background:#0a6470;color:#fff;}
 html[data-theme=light] .s-rps #stats{color:#4b5b6b;}
 html[data-theme=light] .s-rps #totals{color:#15703a;}
 
@@ -95,7 +95,7 @@ html[data-theme=light] .s-transition .label{background:rgba(255,255,255,.75);bor
 /* ---------- Demos that are light by design: dark version ---------- */
 html[data-theme=dark] .s-hangman{background:linear-gradient(#12345a,#0b2036) fixed;}
 html[data-theme=light] .s-hangman{background:linear-gradient(#e3f0fc,#bfdcf6) fixed;color:#14304d;}
-.s-hangman button:not(.theme-btn),.s-hangman button:not(.theme-btn):hover{color:#2b0d08;}
+.s-hangman button,.s-hangman button:hover{color:#2b0d08;}
 
 html[data-theme=dark] .s-fibonacci{background:#0c2022;color:#e6f0ed;}
 html[data-theme=dark] .s-fibonacci h1{color:#9dc15b;}
@@ -118,8 +118,6 @@ html[data-theme=dark] .s-homework tbody tr:nth-child(even){background-color:#1b3
 html[data-theme=dark] .s-homework tbody tr:hover{background-color:#295557;}
 .s-empty{background:var(--page);}
 
-/* room for the sun/moon button under the demo */
-.s-fibonacci,.s-hangman,.s-slot,.s-rps,.s-cyberquiz,.s-crypto{padding-bottom:76px;}
 
 /* readable text in both modes */
 html .s-slot :is(#startBtn,#spinBtn){color:#2b1600;}
@@ -135,3 +133,12 @@ html[data-theme=light] .s-fibonacci .odd{color:#1a7a43;}
 html[data-theme=light] .s-fibonacci .prime{color:#c0392b;}
 html[data-theme=light] .s-fibonacci .ratio{color:#9a4f0c;}
 @media (max-width:600px){.s-homework table{display:block;overflow-x:auto;}}
+
+/* the area between the shared header and footer */
+.page-stage{box-sizing:border-box;}
+.page-stage:not(.s-homework):not(.s-empty){min-height:calc(100vh - 93px) !important;height:auto !important;}
+.page-stage.s-empty{min-height:50vh;}
+.page-stage.boxed{height:calc(100vh - 150px) !important;min-height:420px !important;overflow:hidden;position:relative;transform:translateZ(0);}
+.page-stage.s-fibonacci{margin:0 !important;padding:20px;}
+body:has(.s-homework){background:var(--page);}
+.s-transition .color-layer{inset:-12% !important;}

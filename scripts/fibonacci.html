@@ -4,14 +4,19 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Fibonacci Numbers</title>
 <style>
-    body {
+    .page-stage {
         font-family: Arial, sans-serif;
         line-height: 1.6;
         margin: 20px;
@@ -68,7 +73,9 @@
     }
 </style>
 </head>
-<body class="s-fibonacci">
+<body>
+<site-header></site-header>
+<div class="page-stage s-fibonacci">
 <h1>Fibonacci Numbers</h1>
 <p>The <strong>Fibonacci sequence</strong> is a series of numbers in which each number is the sum of the two preceding ones. It usually starts with 0 and 1. For example: 0, 1, 1, 2, 3, 5, 8, 13, 21, and so on.</p>
 <p>Mathematically, it is defined as:</p>
@@ -79,6 +86,8 @@
 <p>𝜙 ≈ 1.6180339887 …</p>
 <p>On this page, we will display Fibonacci numbers sequentially up to 10,000,000, one number every 0.5 seconds. Numbers are color-coded for even/odd/prime, with index and ratio to previous number shown.</p>
 <div id="fib-container"></div>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
     // Generate Fibonacci numbers up to a given limit
     function generateFibonacci(limit) {

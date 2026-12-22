@@ -4,15 +4,20 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Hangman with Hearts</title>
 <style>
-  body {
+  .page-stage {
     font-family: Arial, sans-serif;
     background: linear-gradient(to bottom, #4a90e2, #50a7f0);
     color: #fff;
@@ -56,7 +61,9 @@
   }
 </style>
 </head>
-<body class="s-hangman">
+<body>
+<site-header></site-header>
+<div class="page-stage s-hangman">
 <h1>Hangman with Hearts Game ❤️</h1>
 <div id="wordDisplay">_ _ _ _</div>
 <div id="letters">
@@ -66,6 +73,8 @@
 <div id="message"></div>
 <div id="lives"></div>
 <button id="restartBtn" style="display:none;">Restart Game</button>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
 const words = [
   'javascript', 'hangman', 'programming', 'developer', 'computer', 

@@ -6,19 +6,27 @@
 <title>Check Email Domain</title>
 <link href="images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="index.html">← Home</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="index.html">← Home</a></p>
 <div class="block">
 <div id="domain"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('domain');const e=(q.get('email')||'').slice(0,25);
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){el.innerHTML='<p>Invalid email address. Please go back and re-enter.</p>';return}
 const d=e.split('@').pop();el.innerHTML=d==='hawkmail.hfcc.edu'?'<p>Your email address comes from the correct domain name: hawkmail.hfcc.edu</p>':'<p>Your email address did not come from the correct domain name.</p>';})();</script>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

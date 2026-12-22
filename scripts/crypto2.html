@@ -4,9 +4,14 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Live Crypto Dashboard - BTC, ETH, USDT</title>
@@ -31,7 +36,7 @@
       padding: 0;
     }
 
-    body {
+    .page-stage {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
         -system, -ui-sans-serif, sans-serif;
       background: radial-gradient(circle at top, #111827 0, #020817 40%, #000 100%);
@@ -199,7 +204,7 @@
     }
 
     @media (max-width: 800px) {
-      body {
+      .page-stage {
         padding: 16px;
       }
       .layout {
@@ -208,7 +213,9 @@
     }
   </style>
 </head>
-<body class="s-crypto">
+<body>
+<site-header></site-header>
+<div class="page-stage s-crypto">
 <header class="header">
 <div>
 <div class="title">Crypto Currency Dashboard</div>
@@ -274,6 +281,8 @@
 </aside>
 </main>
 <!-- This is where I updated code to have real time not an average of market pricing-->
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
   const API_KEY = "PASTE_YOUR_COINMARKETCAP_KEY"; // your CoinMarketCap API key
   const API_URL =

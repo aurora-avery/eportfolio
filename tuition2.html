@@ -8,14 +8,21 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Insert description here" name="description"/>
 <title>HFC Tuition Calculator</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <h1>Tuition Calculator - Fall 2025 Semester</h1>
 <div id="tuition"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('tuition');let r=(q.get('residency')||'').slice(0,2);const lo=parseInt((q.get('lower')||'0').slice(0,2))||0,up=parseInt((q.get('upper')||'0').slice(0,2))||0;const fa=(q.get('faid')||'').slice(0,3);let o='';
@@ -25,5 +32,6 @@ if(rates){const t=lo*rates[1]+up*rates[2]+(lo+up)*24+50+60;o+=`<p>Total ${rates[
 if(fa=='yes')o+='<p>Financial aid information: </p><ul><li><a href="https://www.hfcc.edu/financial-aid">Financial Aid</a><li><a href="https://foundation.hfcc.edu/scholarships">Scholarships</a><li><a href="https://www.hfcc.edu/payment/ez-pay">EZ Pay Information</a></ul>';el.innerHTML=o;})();</script>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

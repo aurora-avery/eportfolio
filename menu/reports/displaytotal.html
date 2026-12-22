@@ -9,18 +9,23 @@
 <meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
 <meta content="Most Popular Menu Items" name="description"/>
 <title>Most Popular Menu Items</title>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../../css/theme.css" rel="stylesheet"/>
+<link href="../../css/motion.css" rel="stylesheet"/>
 <script src="../../js/theme.js"></script>
+<script src="../../js/header.js"></script>
+<script src="../../js/footer.js"></script>
+<script src="../../js/layout.js"></script>
+<script src="../../js/motion.js"></script>
 <link href="../style.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
-<header class="r-nav">
+<site-header></site-header>
+<div class="r-nav">
 <a class="name" href="../index.html">CIS Restaurant</a>
 <a href="../index.html">Menu</a>
 <a aria-current="page" href="../reports/index.html">Reports</a>
-<a href="../../index.html">Portfolio</a>
-</header>
+</div>
 <main class="wrap page">
 <h1>Most Popular Menu Items</h1>
 <p class="lede">This report originally ran live against the restaurant's MySQL database on the college server, using PHP PDO. That database isn't part of this static portfolio, so the report can't run here.</p>
@@ -34,5 +39,6 @@ limit 5</pre>
 <a class="btn" href="index.html">All reports</a>
 </section>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

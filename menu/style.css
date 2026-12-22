@@ -21,8 +21,12 @@ a:hover{color:var(--ink);}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
 .wrap{margin:0 auto;max-width:1120px;padding:0 24px;}
 
-/* ---------- Bar ---------- */
-.r-nav{align-items:center;background:#0a1616;display:flex;gap:28px;padding:14px 28px;}
+body{display:flex;flex-direction:column;min-height:100vh;}
+body>main{flex:1 0 auto;width:100%;}
+site-footer{margin-top:auto;}
+
+/* ---------- Restaurant bar, under the site header ---------- */
+.r-nav{align-items:center;background:#0f2020;border-bottom:1px solid rgba(211,174,109,.32);display:flex;gap:28px;padding:14px 28px;}
 .r-nav .name{color:#fff;font:400 22px/1 Marcellus,Georgia,serif;margin-right:auto;text-decoration:none;}
 .r-nav a{color:#e9e4d6;font-weight:700;text-decoration:none;}
 .r-nav a:hover,.r-nav a[aria-current]{color:#d8b476;}
@@ -100,7 +104,6 @@ a:hover{color:var(--ink);}
 @media (max-width:600px){
   .r-nav{flex-wrap:wrap;gap:10px 18px;padding:12px 16px;}
   .r-nav .name{flex:1 1 100%;order:-2;}
-  .r-nav .theme-btn{margin-left:auto;}
   .wrap{padding-left:16px;padding-right:16px;}
   .page{padding-top:32px;}
   .hero .wrap{min-height:260px;padding-bottom:28px;}
@@ -116,7 +119,7 @@ a:hover{color:var(--ink);}
 }
 @media print{
   :root,html[data-theme]{--bg:#fff;--panel:#fff;--ink:#000;--soft:#333;--brass:#000;--line:#999;}
-  .r-nav,.hero,.order-bar,.dish img,.qty,.theme-btn{display:none !important;}
+  .r-nav,.hero,.order-bar,.dish img,.qty{display:none !important;}
   .dish.photo{grid-template-columns:minmax(0,1fr) auto;}
   .dish.photo p{grid-column:1 / -1;}
 }

@@ -8,14 +8,21 @@
 <script src="../js/calculator.js"></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Tuition Estimator</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/blocks.css" rel="stylesheet"/>
 <link href="../css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="../miscscripts.html">← Misc Scripts</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="../miscscripts.html">← Misc Scripts</a></p>
 <div class="block">
 <h1>Tuition Estimator</h1>
 <p>The information and costs below are correct for the Winter 2027 and Summer 2027 semesters (tuition plus the $24 per credit hour fees and the $50 registration and $60 infrastructure fees).</p>
@@ -53,5 +60,6 @@
 </form>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

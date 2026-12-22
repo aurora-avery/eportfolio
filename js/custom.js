@@ -6,18 +6,6 @@
     "use strict";
 
     /* ==============================================
-    Fixed menu
-    =============================================== */
-    
-	$(window).on('scroll', function () {
-		if ($(window).scrollTop() > 50) {
-			$('.top-navbar').addClass('fixed-menu');
-		} else {
-			$('.top-navbar').removeClass('fixed-menu');
-		}
-	});
-
-    /* ==============================================
     Back top
     =============================================== */
     jQuery(window).scroll(function() {
@@ -69,28 +57,6 @@
 		});
 	}
 	
-    /* ==============================================
-     Fun Facts -->
-     =============================================== */
-
-    function count($this) {
-        var current = parseInt($this.html(), 10);
-        current = current + 50; /* Where 50 is increment */
-        $this.html(++current);
-        if (current > $this.data('count')) {
-            $this.html($this.data('count'));
-        } else {
-            setTimeout(function() {
-                count($this)
-            }, 200);
-        }
-    }
-    $(".stat_count, .stat_count_download").each(function() {
-        $(this).data('count', parseInt($(this).html(), 10));
-        $(this).html('0');
-        count($(this));
-    });
-
 	/* ==============================================
      Bootstrap Touch Slider -->
      =============================================== */

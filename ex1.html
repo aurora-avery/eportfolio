@@ -7,14 +7,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Basic PHP</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php1.html">← Basic PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php1.html">← Basic PHP</a></p>
 <div class="block">
 <p>Hello World</p>
 <p>Hello World</p>
@@ -22,5 +29,6 @@
     or get adulation by the public, but because it is fun to program." - Linus Torvalds  </p><div id="today"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('today');const d=new Date();const p=n=>String(n).padStart(2,'0');el.outerHTML=`<p>Today is ${d.toLocaleDateString('en-US',{weekday:'long'})} ${p(d.getMonth()+1)}/${p(d.getDate())}/${d.getFullYear()}</p>`;})();</script><p>Go to <a href="https://www.w3schools.com/css/">W3Schools</a></p>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

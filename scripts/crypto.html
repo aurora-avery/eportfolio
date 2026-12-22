@@ -2,464 +2,273 @@
 
 <html lang="en">
 <head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Live Crypto Prices</title>
+<meta content="Live crypto prices and history from the public Coinbase Exchange API" name="description"/>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
-<link href="../css/scripts.css" rel="stylesheet"/>
-<meta charset="utf-8"/>
-<title>Live Crypto Dashboard - BTC, ETH, USDT</title>
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
+<link href="../css/blocks.css" rel="stylesheet"/>
+<link href="../css/demo.css" rel="stylesheet"/>
 <style>
-    :root {
-      --bg: #050816;
-      --card-bg: #0f172a;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --bad: #ef4444;
-      --good: #22c55e;
-      --radius: 18px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        -system, -ui-sans-serif, sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020817 40%, #000 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      overflow-x: hidden;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .title {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .status {
-      font-size: 11px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(260px, 1.1fr);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .card {
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.04), transparent),
-                  var(--card-bg);
-      border-radius: var(--radius);
-      padding: 16px 16px 14px;
-      border: 1px solid rgba(148, 163, 253, 0.06);
-      box-shadow:
-        0 18px 45px rgba(15, 23, 42, 0.8),
-        inset 0 0 0 0.5px rgba(148, 163, 253, 0.08);
-      backdrop-filter: blur(14px);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .coin-name {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .coin-symbol {
-      font-size: 10px;
-      color: var(--accent);
-      margin-left: 4px;
-    }
-
-    .price {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .change {
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .change.positive {
-      color: var(--good);
-    }
-
-    .change.negative {
-      color: var(--bad);
-    }
-
-    .label-sm {
-      font-size: 9px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Fixed-height chart wrapper to prevent layout loop */
-    .chart-wrapper {
-      margin-top: 14px;
-      height: 260px;
-      position: relative;
-    }
-
-    #priceChart {
-      width: 100% !important;
-      height: 100% !important;
-      display: block;
-    }
-
-    .side-card-title {
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-
-    .side-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .side-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .side-label {
-      color: var(--text);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .updated-at {
-      font-size: 9px;
-      margin-top: 10px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 800px) {
-      body {
-        padding: 16px;
-      }
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.demo{max-width:1140px;}
+.top{align-items:baseline;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;}
+#status{color:var(--muted);margin:0;}
+#status::before{background:var(--muted);border-radius:50%;content:"";display:inline-block;height:10px;margin-right:8px;width:10px;}
+#status.live::before{background:var(--green);}
+.coins{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;}
+.demo .coins button{background:var(--tile);border-radius:8px;box-shadow:inset 0 0 0 1px transparent;color:var(--text);display:block;font-weight:500;margin:0;min-height:0;padding:16px 18px;text-align:left;transition:background-color .2s;}
+.demo .coins button:hover{background:var(--tile-hover);}
+.demo .coins button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--aqua);}
+.coins b{color:var(--head);display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.35;}
+.coins small{font-size:15px;font-variant-numeric:tabular-nums;}
+.up{color:var(--up);}.down{color:var(--down);}
+:root{--up:#a5d06a;--down:#ffab91;}
+html[data-theme=light]{--up:#2f6410;--down:#a8320f;}
+.ranges{display:flex;gap:6px;}
+.demo .ranges button{background:var(--tile);color:var(--text);margin:0;min-height:40px;padding:0 16px;}
+.demo .ranges button:hover{background:var(--tile-hover);}
+.demo .ranges button[aria-pressed=true]{background:#9dc15b;color:#0c2022;}
+#chart{height:340px;margin-top:18px;outline-offset:4px;position:relative;touch-action:pan-y;}
+#chart svg{display:block;overflow:visible;}
+#chart text{fill:var(--muted);font-family:inherit;font-size:14px;font-variant-numeric:tabular-nums;}
+#tip{background:var(--page);border:1px solid var(--line);border-radius:6px;left:0;padding:8px 12px;pointer-events:none;position:absolute;top:0;white-space:nowrap;}
+#tip b{color:var(--head);display:block;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.3;}
+#tip span{color:var(--muted);font-size:14px;}
+#message{align-items:center;color:var(--text);display:flex;inset:0;justify-content:center;position:absolute;text-align:center;}
+#message:empty{display:none;}
+details{margin-top:20px;}
+summary{color:var(--aqua);cursor:pointer;font-weight:700;}
+.rows{margin-top:12px;max-height:300px;overflow:auto;}
+.rows table{width:100%;}
+.demo .rows td,.demo .rows th{font-variant-numeric:tabular-nums;}
+@media (max-width:900px){.coins{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:460px){.coins{gap:10px;}.demo .coins button{padding:12px;}.coins b{font-size:20px;}#chart{height:260px;}}
+</style>
 </head>
-<body class="s-crypto">
-<header class="header">
-<div>
-<div class="title">Crypto Currency Dashboard</div>
-<div class="subtitle">
-        Live prices for Bitcoin (BTC), Ethereum (ETH), and Tether (USDT), auto-updating every 5 seconds.
-      </div>
+<body class="demo-page">
+<site-header></site-header>
+<main class="demo">
+<p class="back"><a href="../miscscripts.html">← Misc Scripts</a></p>
+<section class="block">
+<div class="top">
+<h1>Live Crypto Prices</h1>
+<p id="status" role="status">Connecting…</p>
 </div>
-<div class="status">
-<span class="status-dot"></span>
-      Live feed active
-    </div>
-</header>
-<main class="layout">
-<!-- Left: Chart + price cards -->
-<section class="card">
-<div class="label-sm">3-Asset Overview</div>
-<div class="cards-grid">
-<div>
-<div class="coin-name">Bitcoin<span class="coin-symbol">BTC</span></div>
-<div class="price" id="btc-price">--</div>
-<div class="change" id="btc-change">24h: --</div>
-<div class="label-sm" id="btc-extra"></div>
+<div class="coins" id="coins"></div>
+<div class="top">
+<h2 id="title">Bitcoin</h2>
+<div aria-label="Time range" class="ranges" id="ranges" role="group"></div>
 </div>
-<div>
-<div class="coin-name">Ethereum<span class="coin-symbol">ETH</span></div>
-<div class="price" id="eth-price">--</div>
-<div class="change" id="eth-change">24h: --</div>
-<div class="label-sm" id="eth-extra"></div>
-</div>
-<div>
-<div class="coin-name">Tether<span class="coin-symbol">USDT</span></div>
-<div class="price" id="usdt-price">--</div>
-<div class="change" id="usdt-change">24h: --</div>
-<div class="label-sm" id="usdt-extra"></div>
-</div>
-</div>
-<div class="chart-wrapper">
-<canvas id="priceChart"></canvas>
-</div>
-<div class="updated-at" id="updated-at">Waiting for first update…</div>
+<div aria-label="Price chart. Use the left and right arrow keys to read each point." id="chart" role="group" tabindex="0"><div id="message">Loading prices…</div></div>
+<details>
+<summary>See the numbers as a table</summary>
+<div class="rows"><table><thead><tr><th>Time</th><th>Price (USD)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
 </section>
-<!-- Right: meta info -->
-<aside class="card">
-<div class="side-card-title">Snapshot</div>
-<div class="side-list">
-<div class="side-row">
-<span class="side-label">Data Source</span>
-<span>CoinGecko Simple Price API</span>
-</div>
-<div class="side-row">
-<span class="side-label">Interval</span>
-<span>Every 5 seconds</span>
-</div>
-<div class="side-row">
-<span class="side-label">Assets</span>
-<span>BTC, ETH, USDT</span>
-</div>
-<div class="side-row">
-<span class="side-label">Note</span>
-<span>For monitoring only; not a trading interface.</span>
-</div>
-</div>
-</aside>
+<section class="block">
+<h2>How this page gets its data</h2>
+<ul class="tiles two">
+<li class="tile"><span><strong>History:</strong> the chart asks the Coinbase Exchange REST API for past prices with <code>fetch()</code> and draws the JSON it gets back.</span></li>
+<li class="tile"><span><strong>Live prices:</strong> a WebSocket stays open and Coinbase sends each new trade as it happens, so the page never has to keep asking.</span></li>
+</ul>
+<p style="margin-top:18px">Both are free, public and need no API key. Prices are in US dollars and are for demonstration only.</p>
+<p class="source">Source: <a href="https://docs.cdp.coinbase.com/exchange/websocket-feed/overview" rel="noopener" target="_blank">Coinbase Exchange API documentation</a></p>
+</section>
 </main>
+<site-footer></site-footer>
 <script>
-    const API_URL =
-      "https://api.coingecko.com/api/v3/simple/price" +
-      "?ids=bitcoin,ethereum,tether" +
-      "&vs_currencies=usd" +
-      "&include_24hr_change=true";
+(function () {
+  var REST = 'https://api.exchange.coinbase.com/products/', FEED = 'wss://ws-feed.exchange.coinbase.com';
+  var COINS = [['BTC-USD', 'Bitcoin'], ['ETH-USD', 'Ethereum'], ['SOL-USD', 'Solana'], ['XRP-USD', 'XRP']];
+  // label, seconds covered, seconds per point (sizes the API offers)
+  var RANGES = [['24H', 86400, 900], ['7D', 604800, 3600], ['30D', 2592000, 21600]];
+  var $ = function (id) { return document.getElementById(id); };
+  var coin = COINS[0], range = RANGES[0], points = [], hover = -1, latest = {}, live = {}, request = 0;
 
-    const REFRESH_MS = 5000;
-    const MAX_POINTS = 50;
+  function usd(n) {
+    var d = n >= 1000 ? 2 : n >= 1 ? 2 : 4;
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function when(t, long) {
+    var o = long ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : range[0] === '24H' ? { hour: 'numeric' } : { month: 'short', day: 'numeric' };
+    return new Date(t * 1000).toLocaleString('en-US', o);
+  }
 
-    const labels = [];
-    const series = {
-      btc: [],
-      eth: [],
-      usdt: []
-    };
+  /* ---------- Coin buttons and range buttons ---------- */
+  COINS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span></span><b>–</b><small>24h change –</small>';
+    b.firstChild.textContent = c[1] === 'XRP' ? 'XRP' : c[1] + ' (' + c[0].slice(0, 3) + ')';
+    b.onclick = function () { coin = c; load(); };
+    c.button = b;
+    $('coins').appendChild(b);
+  });
+  RANGES.forEach(function (r) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = r[0];
+    b.onclick = function () { range = r; load(); };
+    r.button = b;
+    $('ranges').appendChild(b);
+  });
 
-    const ctx = document.getElementById("priceChart").getContext("2d");
+  function setPrice(id, price, open) {
+    var c = COINS.find(function (x) { return x[0] === id; });
+    if (!c || !(price > 0)) return;
+    latest[id] = price;
+    c.button.querySelector('b').textContent = usd(price);
+    if (open > 0) {
+      var p = (price / open - 1) * 100, s = c.button.querySelector('small');
+      s.textContent = (p >= 0 ? '▲ +' : '▼ −') + Math.abs(p).toFixed(2) + '% in 24h';
+      s.className = p >= 0 ? 'up' : 'down';
+    }
+    if (c === coin && points.length) { points[points.length - 1] = { t: Date.now() / 1000, p: price }; queueDraw(); }
+  }
 
-    // light mode needs darker chart text
-    const tone = (dark, light) => () => document.documentElement.dataset.theme === "light" ? light : dark;
+  /* ---------- History: REST API ---------- */
+  function load() {
+    var mine = ++request;
+    COINS.forEach(function (c) { c.button.setAttribute('aria-pressed', c === coin); });
+    RANGES.forEach(function (r) { r.button.setAttribute('aria-pressed', r === range); });
+    $('title').textContent = coin[1];
+    points = []; hover = -1; draw();
+    $('message').textContent = 'Loading prices…';
+    fetch(REST + coin[0] + '/candles?granularity=' + range[2])
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) {
+        if (mine !== request) return;
+        var from = Date.now() / 1000 - range[1];
+        // each row is [time, low, high, open, close, volume], newest first
+        points = rows.filter(function (r) { return r[0] >= from; }).map(function (r) { return { t: r[0], p: r[4] }; }).reverse();
+        if (latest[coin[0]]) points.push({ t: Date.now() / 1000, p: latest[coin[0]] });
+        $('message').textContent = points.length > 1 ? '' : 'No price history to show right now.';
+        draw(); table();
+      })
+      .catch(function () { if (mine === request) $('message').textContent = 'The price history could not be loaded. Please try again in a minute.'; });
+  }
 
-    const priceChart = new Chart(ctx, {
-      type: "line",
-      data: {
-        labels,
-        datasets: [
-          {
-            label: "BTC (USD)",
-            data: series.btc,
-            borderWidth: 1.6,
-            tension: 0.25,
-            pointRadius: 0,
-          },
-          {
-            label: "ETH (USD)",
-            data: series.eth,
-            borderWidth: 1.6,
-            tension: 0.25,
-            pointRadius: 0,
-          },
-          {
-            label: "USDT (USD)",
-            data: series.usdt,
-            borderWidth: 1.2,
-            tension: 0.25,
-            pointRadius: 0,
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false, // uses .chart-wrapper height
-        plugins: {
-          legend: {
-            labels: {
-              color: tone("#9ca3af", "#3f4f5f"),
-              font: { size: 9 }
-            }
-          },
-          tooltip: {
-            mode: "index",
-            intersect: false,
-            backgroundColor: "rgba(15,23,42,0.96)",
-            borderColor: "rgba(148,163,253,0.3)",
-            borderWidth: 1,
-            titleColor: "#e5e7eb",
-            bodyColor: "#9ca3af",
-            titleFont: { size: 10 },
-            bodyFont: { size: 9 },
-            padding: 8
-          }
-        },
-        scales: {
-          x: {
-            ticks: {
-              color: tone("#8b95a3", "#4b5b6b"),
-              maxTicksLimit: 6,
-              font: { size: 8 }
-            },
-            grid: { display: false }
-          },
-          y: {
-            ticks: {
-              color: tone("#8b95a3", "#4b5b6b"),
-              font: { size: 8 }
-            },
-            grid: {
-              color: "rgba(75,85,99,0.15)"
-            }
-          }
-        },
-        interaction: {
-          mode: "index",
-          intersect: false
-        }
-      }
+  function table() {
+    var body = $('rows'); body.textContent = '';
+    points.slice().reverse().forEach(function (d) {
+      var tr = body.insertRow(); tr.insertCell().textContent = when(d.t, true); tr.insertCell().textContent = usd(d.p);
     });
-    document.addEventListener("themechange", () => priceChart.update());
+  }
 
-    function formatUSD(value) {
-      if (value >= 1000) {
-        return "$" + value.toLocaleString(undefined, {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-      }
-      return "$" + value.toFixed(4);
+  /* ---------- Chart ---------- */
+  var waiting = false;
+  function queueDraw() { if (!waiting) { waiting = true; requestAnimationFrame(function () { waiting = false; draw(); }); } }
+  function make(tag, attrs, parent, text) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  function niceStep(span) {
+    var raw = span / 4, pow = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / pow;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * pow;
+  }
+  var geo;
+  function draw() {
+    var box = $('chart'), old = box.querySelector('svg'), tip = $('tip');
+    if (old) old.remove();
+    if (tip) tip.remove();
+    if (points.length < 2) return;
+    var W = box.clientWidth, H = box.clientHeight, L = 74, R = 10, T = 12, B = 30;
+    var ps = points.map(function (d) { return d.p; }), lo = Math.min.apply(0, ps), hi = Math.max.apply(0, ps);
+    var pad = (hi - lo || hi * .01) * .08; lo -= pad; hi += pad;
+    var t0 = points[0].t, t1 = points[points.length - 1].t;
+    var x = function (t) { return L + (t - t0) / (t1 - t0) * (W - L - R); }, y = function (p) { return T + (hi - p) / (hi - lo) * (H - T - B); };
+    geo = { x: x };
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('aria-hidden', 'true');
+    var step = niceStep(hi - lo), digits = Math.max(0, -Math.floor(Math.log10(step)) + (step / Math.pow(10, Math.floor(Math.log10(step))) === 2.5 ? 1 : 0));
+    for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      make('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }, svg);
+      make('text', { x: L - 10, y: y(v) + 5, 'text-anchor': 'end' }, svg, '$' + v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }));
     }
-
-    function formatChange(val) {
-      const fixed =
-        Math.abs(val) >= 1 ? val.toFixed(2) : val.toFixed(3);
-      return (val >= 0 ? "+" : "") + fixed + "%";
+    var n = W < 520 ? 3 : 6;
+    for (var i = 0; i < n; i++) {
+      var t = t0 + (t1 - t0) * (i + .5) / n;
+      make('text', { x: x(t), y: H - 6, 'text-anchor': 'middle' }, svg, when(t));
     }
-
-    function setChangeElement(el, value) {
-      el.classList.remove("positive", "negative");
-      if (value > 0) el.classList.add("positive");
-      else if (value < 0) el.classList.add("negative");
-      el.textContent = "24h: " + formatChange(value);
+    var path = points.map(function (d, i) { return (i ? 'L' : 'M') + x(d.t).toFixed(1) + ' ' + y(d.p).toFixed(1); }).join('');
+    make('path', { d: path + 'L' + x(t1) + ' ' + (H - B) + 'L' + L + ' ' + (H - B) + 'Z', fill: 'var(--aqua)', opacity: .1 }, svg);
+    make('path', { d: path, fill: 'none', stroke: 'var(--aqua)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    var at = points[hover < 0 ? points.length - 1 : Math.min(hover, points.length - 1)];
+    if (hover >= 0) make('line', { x1: x(at.t), x2: x(at.t), y1: T, y2: H - B, stroke: 'var(--muted)' }, svg);
+    make('circle', { cx: x(at.t), cy: y(at.p), r: 5, fill: 'var(--aqua)', stroke: 'var(--block)', 'stroke-width': 2 }, svg);
+    box.appendChild(svg);
+    if (hover >= 0) {
+      tip = document.createElement('div'); tip.id = 'tip';
+      tip.appendChild(document.createElement('b')).textContent = usd(at.p);
+      tip.appendChild(document.createElement('span')).textContent = when(at.t, true);
+      box.appendChild(tip);
+      var left = x(at.t) + 14; if (left + tip.offsetWidth > W) left = x(at.t) - 14 - tip.offsetWidth;
+      tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, y(at.p) - tip.offsetHeight - 12) + 'px';
     }
+  }
+  $('chart').addEventListener('pointermove', function (e) {
+    if (points.length < 2) return;
+    var px = e.clientX - this.getBoundingClientRect().left, best = 0;
+    points.forEach(function (d, i) { if (Math.abs(geo.x(d.t) - px) < Math.abs(geo.x(points[best].t) - px)) best = i; });
+    if (best !== hover) { hover = best; draw(); }
+  });
+  $('chart').addEventListener('pointerleave', function () { hover = -1; draw(); });
+  $('chart').addEventListener('blur', function () { hover = -1; draw(); });
+  $('chart').addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!d || points.length < 2) return;
+    e.preventDefault();
+    hover = Math.max(0, Math.min(points.length - 1, (hover < 0 ? points.length - 1 : hover) + d));
+    draw();
+  });
+  new ResizeObserver(queueDraw).observe($('chart'));
 
-    async function fetchAndUpdate() {
-      try {
-        const res = await fetch(API_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
+  /* ---------- Live prices: WebSocket ---------- */
+  var tries = 0;
+  function status(text, live) { $('status').textContent = text; $('status').className = live ? 'live' : ''; }
+  function connect() {
+    var ws = new WebSocket(FEED);
+    ws.onopen = function () {
+      ws.send(JSON.stringify({ type: 'subscribe', product_ids: COINS.map(function (c) { return c[0]; }), channels: ['ticker'] }));
+    };
+    ws.onmessage = function (e) {
+      var m = JSON.parse(e.data);
+      if (m.type !== 'ticker') return;
+      tries = 0;
+      if ($('status').className !== 'live') status('Live from Coinbase', true);
+      live[m.product_id] = true;
+      setPrice(m.product_id, +m.price, +m.open_24h);
+    };
+    ws.onclose = function () {
+      live = {};
+      status('Live feed paused, reconnecting…');
+      snapshot();
+      setTimeout(connect, Math.min(30000, 2000 * Math.pow(2, tries++)));
+    };
+  }
+  // one-time prices, so the page is never empty while the live feed is down
+  function snapshot() {
+    COINS.forEach(function (c) {
+      fetch(REST + c[0] + '/stats').then(function (r) { return r.json(); }).then(function (s) { if (!live[c[0]]) setPrice(c[0], +s.last, +s.open); }).catch(function () {});
+    });
+  }
 
-        const btc = data.bitcoin?.usd;
-        const eth = data.ethereum?.usd;
-        const usdt = data.tether?.usd;
-        const btcCh = data.bitcoin?.usd_24h_change;
-        const ethCh = data.ethereum?.usd_24h_change;
-        const usdtCh = data.tether?.usd_24h_change;
-
-        if ([btc, eth, usdt].some(v => typeof v !== "number")) {
-          throw new Error("Unexpected API response");
-        }
-
-        document.getElementById("btc-price").textContent = formatUSD(btc);
-        document.getElementById("eth-price").textContent = formatUSD(eth);
-        document.getElementById("usdt-price").textContent = formatUSD(usdt);
-
-        setChangeElement(document.getElementById("btc-change"), btcCh || 0);
-        setChangeElement(document.getElementById("eth-change"), ethCh || 0);
-        setChangeElement(document.getElementById("usdt-change"), usdtCh || 0);
-
-        document.getElementById("btc-extra").textContent =
-          "Mkt leader • High volatility";
-        document.getElementById("eth-extra").textContent =
-          "Smart contracts hub";
-        document.getElementById("usdt-extra").textContent =
-          "USD-pegged stablecoin";
-
-        const now = new Date();
-        const label = now.toLocaleTimeString([], {
-          hour12: false,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
-
-        labels.push(label);
-        series.btc.push(btc);
-        series.eth.push(eth);
-        series.usdt.push(usdt);
-
-        if (labels.length > MAX_POINTS) {
-          labels.shift();
-          series.btc.shift();
-          series.eth.shift();
-          series.usdt.shift();
-        }
-
-        priceChart.update("none");
-        document.getElementById("updated-at").textContent =
-          "Last updated: " + label;
-      } catch (err) {
-        console.error(err);
-        document.getElementById("updated-at").textContent =
-          "Error fetching data. Check connection or API limits.";
-      }
-    }
-
-    fetchAndUpdate();
-    setInterval(fetchAndUpdate, REFRESH_MS);
-  </script>
+  load();
+  snapshot();
+  connect();
+})();
+</script>
 </body>
 </html>

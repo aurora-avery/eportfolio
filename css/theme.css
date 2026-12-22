@@ -49,29 +49,10 @@ html[data-theme=light]{
   --ombre-panel:linear-gradient(160deg,#0e7c78,#0d5a72);
 }
 
-/* ---------- Sun / moon switch ---------- */
-.theme-btn{align-items:center;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;cursor:pointer;display:inline-flex;flex:none;height:44px;justify-content:center;margin:0;padding:0;width:44px;}
-.theme-btn:hover{background:rgba(255,255,255,.12);border-color:#9dc15b;color:#9dc15b;}
-.theme-btn:focus-visible{outline:2px solid #9dc15b;outline-offset:3px;}
-.theme-btn svg{display:none;height:22px;width:22px;}
-html[data-theme=dark] .theme-btn .sun,html[data-theme=light] .theme-btn .moon{display:block;}
-.theme-btn.float{background:#10292b;bottom:16px;position:fixed;right:16px;z-index:99999;}
-@media (prefers-reduced-motion:no-preference){
-  .theme-btn.turned svg{animation:theme-turn .35s ease-out;}
-  @keyframes theme-turn{from{opacity:.2;transform:rotate(-70deg) scale(.7);}}
-}
-
-/* ---------- Main template: navbar ---------- */
-.top-navbar .bg-light{background:var(--chrome) !important;}
-.top-navbar .navbar-light .navbar-nav li .dropdown-menu{background:var(--block);}
-.top-navbar .dropdown-menu .dropdown-item{color:var(--text);}
-.top-navbar .theme-btn{margin-left:14px;}
-@media (max-width:991px){
-  .top-navbar .theme-btn{margin-left:auto;margin-right:12px;order:1;}
-  .top-navbar .navbar-toggler{order:2;}
-  .top-navbar .navbar-collapse{order:3;}
-}
-#preloader{background:var(--page);}
+/* ---------- Page frame ---------- */
+html{background:var(--page);}
+body{margin:0;}
+html,body{height:auto !important;}   /* the template sets 100%, which would stop the header from staying on top */
 
 /* ---------- Main template: text and tables inside sections ---------- */
 body.host_version{background:var(--page);color:var(--text);}

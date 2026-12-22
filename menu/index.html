@@ -9,18 +9,23 @@
 <meta content="CIS Restaurant, Lunch Menu" name="keywords"/>
 <meta content="CIS Restaurant: Lunch Menu" name="description"/>
 <title>CIS Restaurant Menu</title>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="style.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
-<header class="r-nav">
+<site-header></site-header>
+<div class="r-nav">
 <a class="name" href="index.html">CIS Restaurant</a>
 <a aria-current="page" href="index.html">Menu</a>
 <a href="reports/index.html">Reports</a>
-<a href="../index.html">Portfolio</a>
-</header>
+</div>
 <div class="hero">
 <div class="wrap">
 <h1>Lunch Menu</h1>
@@ -177,6 +182,7 @@
 </div>
 </div>
 </form>
+<site-footer></site-footer>
 <script>
 // quantity buttons and the running subtotal
 (function () {

@@ -8,15 +8,22 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Grade Calculator" name="description"/>
 <title>Grade Calculator</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <!-- This is used for Exam#2/Grade Calculator also some noting in tuition2.php-->
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <h1>Grade Calculator - Fall 2025 Semester</h1>
 <div id="grade"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('grade');const f=k=>parseFloat((q.get(k)||'0').slice(0,6))||0;
@@ -24,5 +31,6 @@ let g=['hw1','hw2','hw3','hw4','q1','q2','q3','q4','q5','exam1'].reduce((a,k)=>a
 const l=g>100?'an A+!':g>=90?'an A!':g>=80?'an B!':g>=70?'an C.':g>=60?'an D.':'an E.';el.innerHTML=`<p>Current course grade is a ${g}%, which is ${l}</p>`;})();</script>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

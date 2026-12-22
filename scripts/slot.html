@@ -4,14 +4,19 @@
 <head>
 <link href="../images/favicon.ico?v=2" rel="icon" type="image/x-icon"/>
 <link href="../images/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/motion.css" rel="stylesheet"/>
 <script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
 <link href="../css/scripts.css" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <title>Buffalo-Style Slot Machine (Demo Only)</title>
 <style>
-    body {
+    .page-stage {
         background: #4b2600;
         font-family: Arial, sans-serif;
         color: #fff;
@@ -117,7 +122,9 @@
     }
 </style>
 </head>
-<body class="s-slot">
+<body>
+<site-header></site-header>
+<div class="page-stage s-slot">
 <h1>Buffalo-Style Slot Machine (Demo)</h1>
 <div id="startArea">
 <p>Enter starting credits:</p>
@@ -151,6 +158,8 @@
 </ul>
 </div>
 </div>
+</div><!-- end stage -->
+<site-footer></site-footer>
 <script>
 const symbols = ["🦬", "🦅", "🐺", "🐃", "🌙", "A", "K", "Q", "J"];
 let balance = 0;

@@ -7,8 +7,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Your Generated Table</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 <script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let r=parseInt((q.get('rows')||'').slice(0,3));let c=parseInt((q.get('cols')||'').slice(0,3));if(!(r>=1))r=1;if(!(c>=1))c=1;r=Math.min(r,500);c=Math.min(c,50);
@@ -20,8 +26,9 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.nr
 const m=document.getElementById('table-rows');let h='';for(let i=1;i<=r;i++){h+=`<tr ${i%2==0?'class="alt"':''}>`;for(let j=1;j<=c;j++)h+=`<td>Row ${i}, Col ${j}</td>`;h+='</tr>'}m.insertAdjacentHTML('beforebegin',h);});})();</script>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="index.html">← Home</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="index.html">← Home</a></p>
 <div class="block">
 <h2>Generated Table (<span class="nrows"></span> rows × <span class="ncols"></span> columns)</h2>
 <div class="scroll"><table>
@@ -29,5 +36,6 @@ const m=document.getElementById('table-rows');let h='';for(let i=1;i<=r;i++){h+=
 </table></div>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

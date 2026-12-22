@@ -9,8 +9,14 @@
 <meta content="Color Picker" name="keywords"/>
 <meta content="Color Picker" name="description"/>
 <title>Color Mixer</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 <script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const a=(q.get('color1')||'').slice(0,8),b=(q.get('color2')||'').slice(0,8);const s=[a,b].sort().join('+');
@@ -18,13 +24,15 @@ const mix={'blue+green':'Cyan','green+red':'Yellow','blue+red':'Magenta','green+
 document.documentElement.style.setProperty('--mixcolor',mix||'white');document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.mixname').forEach(e=>e.textContent=mix));})();</script>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <div class="center-div">
 <h2> <span class="mixname"></span> is your mixed color</h2>
 </div>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

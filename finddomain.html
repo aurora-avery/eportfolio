@@ -7,14 +7,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Check Email Domain</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="index.html">← Home</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="index.html">← Home</a></p>
 <div class="block">
 <h2>Enter Your Email Address</h2>
 <form action="finddomain_result.html" method="get">
@@ -25,5 +32,6 @@
 </form>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>

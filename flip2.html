@@ -25,69 +25,21 @@
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- Custom CSS -->
 <link href="css/custom2.css" rel="stylesheet"/>
-<!-- Dark/light mode -->
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <!-- Block layout -->
 <link href="css/blocks.css" rel="stylesheet"/>
 <!-- Modernizer for Portfolio -->
 <script src="js/modernizer.js"></script>
 </head>
 <body class="host_version blocks-page">
-<!-- LOADER -->
-<div id="preloader">
-<div class="loader-container">
-<div class="progress-br float shadow">
-<div class="progress__item"></div>
-</div>
-</div>
-</div>
-<!-- END LOADER -->
-<!-- Start header -->
-<header class="top-navbar">
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-<div class="container-fluid">
-<a class="navbar-brand" href="index.html">
-<img alt="Aurora Avery ePortfolio" height="54" src="images/logo-aurora-avery.png" width="206"/>
-</a>
-<button aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#navbars-host" data-toggle="collapse" type="button">
-<span class="icon-bar"></span>
-<span class="icon-bar"></span>
-<span class="icon-bar"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbars-host">
-<ul class="navbar-nav ml-auto">
-<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
-<!-- Web Project drop down menu -->
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="dropdown-a">Web Projects </a>
-<div aria-labelledby="dropdown-a" class="dropdown-menu">
-<a class="dropdown-item" href="clientserver.html">Client Server </a>
-<a class="dropdown-item" href="webhosting.html">Web Hosting </a>
-<a class="dropdown-item" href="methodologies.html">Methodologies </a>
-<a class="dropdown-item" href="miscscripts.html">Misc Scripts</a>
-<a class="dropdown-item" href="php1.html">Basic PHP </a>
-<a class="dropdown-item" href="php2.html">Intermediate PHP </a>
-<a class="dropdown-item" href="security.html">Security News </a>
-<a class="dropdown-item" href="menu/">Restaurant Menu</a>
-<a class="dropdown-item" href="menu/reports/">Restaurant Menu Reports</a>
-<a class="dropdown-item" href="budget.html">Budget Tracker</a>
-</div>
-</li>
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="dropdown-a">My Blog </a>
-<div aria-labelledby="dropdown-a" class="dropdown-menu">
-<a class="dropdown-item" href="languages.html">Languages </a>
-<a class="dropdown-item" href="aboutai.html">About AI </a>
-</div>
-</li>
-<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-</ul>
-</div>
-</div>
-</nav>
-</header>
+<site-header></site-header>
 <!-- End header -->
 <div class="all-title-box">
 <div class="container text-center">
@@ -105,55 +57,7 @@ if(flips>0)o=`<ul class="tiles three" style="margin-bottom:22px">${o}</ul><p>Tot
 </section>
 </div><!-- end container -->
 </div><!-- end section -->
-<!-- start footer -->
-<footer class="footer">
-<div class="container">
-<div class="row">
-<div class="col-lg-4 col-md-4 col-xs-12">
-<div class="widget clearfix">
-<div class="widget-title">
-<h3>Personal Interests</h3>
-</div>
-<p>Building webpages and playing RPG video games like World of Warcraft, where I also build and publish my own open-source addons (<a href="https://github.com/aurora-avery" target="_blank" rel="noopener" style="color:#9dc15b;text-decoration:underline;">see them on GitHub</a>). Afterward, I recharge from the screen time with calming walks in nature and cooking.</p>
-</div><!-- end clearfix -->
-</div><!-- end col -->
-<div class="col-lg-4 col-md-4 col-xs-12">
-</div>
-<div class="col-lg-4 col-md-4 col-xs-12">
-<div class="widget clearfix">
-<div class="widget-title">
-<h3>Contact Details</h3>
-</div>
-<ul class="footer-links">
-<li><a href="mailto:aavery4@hawkmail.hfcc.edu">aavery4@hawkmail.hfcc.edu</a></li>
-<li><a href="https://aurora-avery.github.io/eportfolio/">https://aurora-avery.github.io/eportfolio/</a></li>
-<li>Dearborn, Michigan 48120</li>
-<li>Please email for phone number</li>
-</ul><!-- end links -->
-</div><!-- end clearfix -->
-</div><!-- end col -->
-</div><!-- end row -->
-</div><!-- end container -->
-</footer><!-- end footer -->
-<div class="copyrights">
-<div class="container">
-<div class="footer-distributed">
-<div class="footer-left">
-<p class="footer-company-name">© 2026 Aurora Avery. All Rights Reserved.</p>
-</div>
-<div class="footer-right">
-<!-- <ul class="footer-links-soi">
-						<li><a href="#"><i class="fa fa-facebook"></i></a></li>
-						<li><a href="#"><i class="fa fa-github"></i></a></li>
-						<li><a href="#"><i class="fa fa-twitter"></i></a></li>
-						<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
-						<li><a href="#"><i class="fa fa-pinterest"></i></a></li>
-					</ul> end links -->
-</div>
-</div>
-</div><!-- end container -->
-</div><!-- end copyrights -->
-<!-- end footer -->
+<site-footer></site-footer>
 <a class="dmtop global-radius" href="#" id="scroll-to-top"><i class="fa fa-angle-up"></i></a>
 <!-- ALL JS FILES -->
 <script src="js/all.js"></script>

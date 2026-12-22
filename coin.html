@@ -8,18 +8,26 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Coin Flipper" name="description"/>
 <title>Coin Flipper</title>
+<!-- Shared by every page: colors, header, footer, animations -->
 <link href="css/theme.css" rel="stylesheet"/>
+<link href="css/motion.css" rel="stylesheet"/>
 <script src="js/theme.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <link href="css/blocks.css" rel="stylesheet"/>
 <link href="css/demo.css" rel="stylesheet"/>
 </head>
 <body class="demo-page">
-<header class="mini-bar"><a href="php2.html">← Intermediate PHP</a></header>
+<site-header></site-header>
 <main class="demo">
+<p class="back"><a href="php2.html">← Intermediate PHP</a></p>
 <div class="block">
 <div id="coin"></div><script>(function(){const q=new URLSearchParams(location.search);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const el=document.getElementById('coin');let h=0,t=0,o='';for(let x=1;x<=20;x++){if(Math.random()<.5){o+=`<p> Flip #${x}: Heads <img src="images/heads.png" alt="image of coin head"> </p>`;h++}else{o+=`<p> Flip #${x}: Tails &nbsp;&nbsp;&nbsp;<img src="images/tails.png" alt="image of coin tails"></p>`;t++}}
 o+=`<p> Number of coins flipped heads ${h} (${h/20*100}%) </p><p> Number of coins flipped tails ${t} (${t/20*100}%) </p>`;el.innerHTML=o;})();</script>
 </div>
 </main>
+<site-footer></site-footer>
 </body>
 </html>
