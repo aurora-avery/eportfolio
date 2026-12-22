@@ -12,8 +12,8 @@ window.SITE_FOOTER = `
     <ul>
       <li><a class="green" href="contact.html">Contact Me</a></li>
       <li><a href="https://aurora-avery.github.io/eportfolio/">https://aurora-avery.github.io/eportfolio/</a></li>
+      <li><a class="green" href="https://github.com/aurora-avery" target="_blank" rel="noopener">My GitHub</a></li>
       <li>Dearborn, Michigan 48120</li>
-      <li>Please email for phone number</li>
     </ul>
   </div>
 </div>
