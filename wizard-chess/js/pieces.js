@@ -50,6 +50,8 @@ function bone(from, to, r1, r2 = r1) {
   return place(g, ...a.add(b).multiplyScalar(0.5).toArray());
 }
 
+export const shapes = { place, box, ball, tube, ring, turned, bone }; // the braziers use these too
+
 // A closed skin over rows of points: at(t, s) gives the point t of the way
 // along (0 to 1) and s of the way around (0 to 1). Both ends are closed.
 function skin(at, rows, around) {
@@ -426,7 +428,7 @@ export const boardTextures = { light, dark };
 const SLOTS = ['stone', 'trim', 'mail'];
 
 // Lay the stone's grain on each face from whichever side it faces most.
-function grain(geometry) {
+export function grain(geometry) {
   const g = geometry.index ? geometry.toNonIndexed() : geometry;
   const p = g.attributes.position, uv = new Float32Array(p.count * 2);
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();

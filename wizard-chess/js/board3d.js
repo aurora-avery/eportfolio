@@ -1,6 +1,7 @@
 // The chamber, the board and the pieces on it.
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
+import { Brazier } from './brazier.js';
 import { STONE, boardTextures, makePiece } from './pieces.js';
 import { Effects, dotTexture } from './effects.js';
 import { castleRook, ease, moveTo, rise, salute, strike, surrender } from './animations.js';
@@ -113,26 +114,8 @@ export class Board3D {
     }
     s.add(...this.walls);
 
-    // Braziers at the corners.
-    this.flames = [];
-    const iron = new THREE.MeshStandardMaterial({ color: '#2a2527', roughness: 0.6, metalness: 0.6 });
-    for (const [x, z] of [[-6.4, -6.4], [6.4, -6.4], [-6.4, 6.4], [6.4, 6.4]]) {
-      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.3, 0.45, 12), iron);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.24, 1.1, 8), iron);
-      bowl.position.set(x, 0.75, z);
-      stem.position.set(x, 0, z);
-      const lamp = new THREE.PointLight('#ff8a3d', 42, 13, 1.8);
-      lamp.position.set(x, 2, z);
-      s.add(bowl, stem, lamp);
-      const tongues = [];
-      for (let i = 0; i < 9; i++) {
-        const t = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture, color: i % 3 ? '#ff6a1c' : '#ffd076', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-        t.userData = { x, z, phase: i / 9 };
-        s.add(t);
-        tongues.push(t);
-      }
-      this.flames.push({ lamp, tongues });
-    }
+    this.braziers = [[-6.4, -6.4], [6.4, -6.4], [-6.4, 6.4], [6.4, 6.4]].map(([x, z], i) => new Brazier(x, z, i));
+    this.braziers.forEach(b => s.add(b.group));
 
     const spots = new Float32Array(160 * 3).map((_, i) => i % 3 === 1 ? Math.random() * 7 : (Math.random() - 0.5) * 18);
     const motes = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(spots, 3));
@@ -406,15 +389,7 @@ export class Board3D {
     // Shadows are redrawn only while something moves, and until the rubble settles.
     this.stir = this.tweens.size ? 3.5 : this.stir - dt;
     if (this.stir > 0) this.renderer.shadowMap.needsUpdate = true;
-    this.flames.forEach(({ lamp, tongues }, i) => {
-      lamp.intensity = 40 + Math.sin(now * 9 + i * 2) * 5 + Math.sin(now * 23 + i) * 4;
-      for (const t of tongues) {
-        const { x, z, phase } = t.userData, life = (now * 0.9 + phase) % 1;
-        t.position.set(x + Math.sin(now * 4 + phase * 20) * 0.13 * (1 + life), 1 + life * 1.25, z + Math.cos(now * 3 + phase * 30) * 0.13);
-        t.scale.setScalar((1 - life) * 1.0 + 0.1);
-        t.material.opacity = Math.min(1, (1 - life) * 1.1) * 0.75;
-      }
-    });
+    this.braziers.forEach(b => b.update(now));
     this.motes.rotation.y = now * 0.012;
     const glow = 0.7 + Math.sin(now * 4) * 0.25;
     for (const kind of ['goal', 'hint', 'check']) this.kinds[kind].forEach(m => { m.material.opacity = glow; });

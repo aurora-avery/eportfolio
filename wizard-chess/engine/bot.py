@@ -196,18 +196,23 @@ class Search:
 
 def choose_move(board, level="medium", rng=random):
     """Pick a move for the side to move. The board is left as it was."""
+    return weigh_moves(board, level, rng)[0]
+
+
+def weigh_moves(board, level, rng=random, avoid=None):
+    """The best move and its score, leaving out the move `avoid` if there is one."""
     settings = LEVELS[level]
-    moves = board.legal_moves()
+    moves = [m for m in board.legal_moves() if m != avoid]
     if not moves:
-        return None
+        return None, -MATE
     if rng.random() < settings["blunder"]:
-        return rng.choice(moves)
+        return rng.choice(moves), 0
 
     rng.shuffle(moves)
     noise = {m: rng.uniform(-1, 1) * settings["noise"] for m in moves}
     search = Search(board, settings["seconds"])
     moves = search.order(moves)
-    best = moves[0]
+    best, best_score = moves[0], evaluate(board)
     # Look one move ahead, then two, and so on until the level's limit or time.
     for depth in range(1, settings["depth"] + 1):
         try:
@@ -226,9 +231,9 @@ def choose_move(board, level="medium", rng=random):
                     leader, leader_score = move, score
                 # Leave room for noise: only exact scores may be compared.
                 alpha = max(alpha, leader_score - 2 * settings["noise"])
-            best = leader
+            best, best_score = leader, leader_score
             if leader_score > MATE - 1000:
                 break  # found a forced checkmate
         except OutOfTime:
             break
-    return best
+    return best, best_score

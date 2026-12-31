@@ -7,13 +7,20 @@ The page sends a request as JSON text and gets a reply the same way:
 import json
 
 from .board import move_to_uci
-from .bot import choose_move
+from .bot import choose_move, weigh_moves
 from .clock import TOURNAMENT, Clock
 from .game import Game, IllegalMove
 from .lessons import LESSONS, LessonGame
 
 game = Game()
 level = "medium"
+# How many times each side may take back a move in one game (None: no limit).
+TAKE_BACKS = {"easy": None, "medium": 3, "hard": 0}
+# The Medium bot takes its move back when the answer to it cost this much,
+# in hundredths of a pawn: a little less than a knight.
+REGRET = 250
+take_backs = None  # {"player": 3, "bot": 3}, or None in a lesson
+expected = None    # how the bot rated the game when it last moved
 clock = None  # only the Difficult bot plays with one
 
 
@@ -28,6 +35,8 @@ def handle(text):
 def report():
     """The state of the game, with the clock if there is one."""
     state = game.state()
+    if take_backs:
+        state["takeBacks"] = dict(take_backs)
     if clock:
         if state["over"]:
             clock.stop()
@@ -42,8 +51,11 @@ def time_is_up():
 
 
 def new_game(request):
-    global game, level, clock
+    global game, level, clock, take_backs, expected
     game, level = Game(), request["level"]
+    allowed = TAKE_BACKS[level]
+    take_backs = {"player": allowed, "bot": allowed if level == "medium" else 0}
+    expected = None
     clock = Clock(**TOURNAMENT) if level == "hard" else None
     return {"state": report()}
 
@@ -71,19 +83,51 @@ def move(request):
     return {"event": event, "state": report()}
 
 
+def bot_thinks_again():
+    """If the player's answer punished the bot's last move, the Medium bot may
+    take that move back and play another. Returns the new move, or None."""
+    global expected
+    if not take_backs["bot"] or expected is None or len(game.moves) < 2:
+        return None
+    now = weigh_moves(game.board, level)[1]
+    if expected - now < REGRET:
+        return None
+    mistake, answer = game.moves[-2:]
+    game.undo(2)
+    better, score = weigh_moves(game.board, level, avoid=mistake)
+    if better is None or score - now < REGRET:  # nothing else was any better
+        game.move(move_to_uci(mistake))
+        game.move(move_to_uci(answer))
+        return None
+    take_backs["bot"] -= 1
+    expected = score
+    return better
+
+
 def bot_move(_request):
+    global expected
     if clock:
         clock.start()
-    best = choose_move(game.board, level)
+    best = bot_thinks_again()
+    before = report() if best else None  # the position it went back to
+    if not best:
+        best, expected = weigh_moves(game.board, level)
     if time_is_up():
         return {"state": report()}
     event = game.move(move_to_uci(best))
     if clock:
         clock.press()  # the player's time waits for ready()
-    return {"event": event, "state": report()}
+    return {"event": event, "state": report(), "tookBack": before}
 
 
 def undo(request):
+    global expected
+    left = take_backs["player"]
+    if left == 0:
+        raise IllegalMove("no moves left to take back")
+    if left:
+        take_backs["player"] -= 1
+    expected = None
     game.undo(request["count"])
     if clock:  # time already used is not given back
         clock.stop()
@@ -98,6 +142,8 @@ def resign(request):
 
 
 def hint(_request):
+    if level != "easy":
+        raise IllegalMove("hints are only for easy games")
     best = choose_move(game.board, "medium")
     return {"hint": move_to_uci(best) if best else None}
 
@@ -108,8 +154,8 @@ def lessons(_request):
 
 
 def lesson(request):
-    global game, clock
-    clock = None
+    global game, clock, take_backs
+    clock = take_backs = None
     game = LessonGame(request["id"], request.get("step", 0))
     return {"state": game.state()}
 

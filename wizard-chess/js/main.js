@@ -155,7 +155,18 @@ async function botMoves(answer, here = visit) {
   const reply = await answer;
   if (here !== visit) return;
   setClock(reply.state.clock);
+  if (reply.tookBack) { // the bot thinks better of its last move
+    busy = true;
+    $('status').textContent = 'The bot takes its last move back.';
+    say('The bot takes its last move back.');
+    await board.wait(900);
+    board.setPosition(reply.tookBack.fen);
+    board.clearMarks();
+    await board.wait(700);
+    if (here !== visit) return;
+  }
   await perform(reply);
+  if (here === visit && reply.tookBack && !state.over) $('status').textContent = `The bot took its move back and played ${reply.event.san}. ${$('status').textContent}.`;
   if (here === visit) await startMyClock();
 }
 
@@ -275,9 +286,12 @@ function refresh() {
   $('taken').textContent = Object.entries(full).map(([kind, count]) =>
     ({ q: '♛', r: '♜', b: '♝', n: '♞', p: '♟\uFE0E' })[kind].repeat(Math.max(0, count - left.filter(p => p === enemy(kind)).length))).join('');
 
-  $('hint').hidden = $('undo').hidden = mode === 'online';
+  const allowed = state.takeBacks?.player; // a number, or null for no limit
+  $('hint').hidden = mode === 'online' || level !== 'easy';
+  $('undo').hidden = mode === 'online' || level === 'hard';
+  $('undo').textContent = allowed == null ? 'Take back' : `Take back (${allowed})`;
   $('hint').disabled = !myTurn();
-  $('undo').disabled = busy || status === 'time' || history.length < (mySide === 'w' ? 2 : 3);
+  $('undo').disabled = busy || allowed === 0 || status === 'time' || history.length < (mySide === 'w' ? 2 : 3);
   $('resign').disabled = over;
   $('again').hidden = $('leave').hidden = !over;
 }
@@ -346,6 +360,8 @@ function startBot(chosen, note = '') {
   $('moves').replaceChildren();
   $('taken').textContent = '';
   $('again').hidden = $('leave').hidden = true;
+  $('hint').hidden = level !== 'easy';
+  $('undo').hidden = level === 'hard';
   for (const id of ['hint', 'undo', 'resign']) $(id).disabled = true;
   board.setPosition(START);
   board.look(mySide);
