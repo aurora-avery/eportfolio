@@ -6,6 +6,8 @@ import { Effects, dotTexture } from './effects.js';
 import { castleRook, ease, moveTo, rise, salute, strike, surrender } from './animations.js';
 import { sfx } from './sound.js';
 
+const NEAREST = 3.2, FARTHEST = 32; // how close and how far the camera may zoom
+
 export class Cancelled extends Error {} // thrown inside animations when the scene is reset
 
 export const point = name =>
@@ -30,6 +32,7 @@ export class Board3D {
     this.speed = 1;          // 1 = full battles; higher is quicker
     this.pieces = new Map(); // square name -> figure
     this.leftovers = [];
+    this.stir = 1;
     this.tweens = new Set();
     this.side = 'w';
     this.fromAbove = false;
@@ -37,6 +40,7 @@ export class Board3D {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.localClippingEnabled = true; // for the queen's slice
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.autoUpdate = false; // see frame()
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.canvas = this.renderer.domElement;
@@ -52,7 +56,11 @@ export class Board3D {
     this.scene.add(this.root);
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
     this.controls = new OrbitControls(this.camera, this.canvas);
-    Object.assign(this.controls, { enablePan: false, enableDamping: true, minDistance: 7, maxDistance: 26, maxPolarAngle: 1.36 });
+    Object.assign(this.controls, {
+      enablePan: false, enableDamping: true, maxPolarAngle: 1.36,
+      minDistance: NEAREST, maxDistance: FARTHEST,
+      zoomToCursor: true, // the scroll wheel goes toward whatever is under the mouse
+    });
     this.controls.target.set(0, 0.2, 0);
 
     this.buildChamber();
@@ -92,15 +100,17 @@ export class Board3D {
 
     // A ring of pillars joined by pointed arches.
     const count = 14, radius = 13;
-    const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62, 0.78, 11, 10), rock, count);
-    const arches = new THREE.InstancedMesh(new THREE.TorusGeometry(2.55, 0.34, 7, 18, Math.PI), rock, count);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    const pillar = new THREE.CylinderGeometry(0.62, 0.78, 11, 10), arch = new THREE.TorusGeometry(2.55, 0.34, 7, 18, Math.PI);
+    this.walls = [];
     for (let i = 0; i < count; i++) {
       const a = (i + 0.5) / count * Math.PI * 2, b = (i + 1) / count * Math.PI * 2;
-      pillars.setMatrixAt(i, m.makeTranslation(Math.sin(a) * radius, 5, Math.cos(a) * radius));
-      arches.setMatrixAt(i, m.compose(new THREE.Vector3(Math.sin(b) * radius, 6.4, Math.cos(b) * radius), q.setFromAxisAngle(up, b), one));
+      const column = new THREE.Mesh(pillar, rock), span = new THREE.Mesh(arch, rock);
+      column.position.set(Math.sin(a) * radius, 5, Math.cos(a) * radius);
+      span.position.set(Math.sin(b) * radius, 6.4, Math.cos(b) * radius);
+      span.rotation.y = b;
+      this.walls.push(column, span);
     }
-    s.add(pillars, arches);
+    s.add(...this.walls);
 
     // Braziers at the corners.
     this.flames = [];
@@ -249,6 +259,7 @@ export class Board3D {
         this.canvas.style.cursor = name && onHover(name) ? 'pointer' : 'grab';
       }
     });
+    this.canvas.addEventListener('wheel', () => { this.goal = null; }, { passive: true });
     let cursor = [4, 1];
     this.canvas.addEventListener('keydown', e => {
       const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
@@ -258,6 +269,8 @@ export class Board3D {
         cursor = cursor.map((v, i) => Math.max(0, Math.min(7, v + step[i] * flip)));
         this.mark('cursor', [nameAt(...cursor)]);
         this.onCursor?.(nameAt(...cursor));
+      } else if ('+=-'.includes(e.key)) {
+        this.zoom(e.key === '-' ? -1 : 1);
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         onSquare(nameAt(...cursor));
@@ -281,7 +294,43 @@ export class Board3D {
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    if (!this.away) this.look();
+    if (this.away) return;
+    // Keep the player's own angle and zoom when the window changes shape.
+    const { camera, controls } = this, offset = camera.position.clone().sub(controls.target);
+    const aim = controls.target.clone(), zoom = this.usual ? offset.length() / this.usual : 0;
+    this.look();
+    if (zoom) {
+      controls.target.copy(aim);
+      camera.position.copy(aim).addScaledVector(offset.normalize(), this.clampZoom(this.usual * zoom));
+      controls.update();
+    }
+  }
+
+  clampZoom(distance) { return Math.max(NEAREST, Math.min(FARTHEST, distance)); }
+  get distance() { return this.camera.position.distanceTo(this.controls.target); }
+
+  // The + and - buttons: direction is 1 to come closer, -1 to back away.
+  zoom(direction) {
+    if (this.away) return;
+    this.goal = this.clampZoom((this.goal ?? this.distance) * (direction > 0 ? 0.78 : 1 / 0.78));
+  }
+
+  // Runs every frame: glide to the zoom the buttons asked for, keep the view
+  // over the board, and let nothing in the chamber get in the way.
+  settleCamera(dt) {
+    const { camera, controls } = this, aim = controls.target;
+    if (this.goal) {
+      const now = this.distance, next = now + (this.goal - now) * (this.calm ? 1 : Math.min(1, dt * 9));
+      camera.position.sub(aim).setLength(next).add(aim);
+      if (Math.abs(next - this.goal) < 0.02) this.goal = null;
+    }
+    // Zoomed in, the view may wander over the board; zoomed out, it recentres.
+    const roam = 3.5 * Math.max(0, Math.min(1, (1 - this.distance / this.usual) * 2.5));
+    const clamp = v => Math.max(-roam, Math.min(roam, v));
+    const shift = new THREE.Vector3(clamp(aim.x), this.fromAbove ? 0 : 0.25, clamp(aim.z)).sub(aim).multiplyScalar(Math.min(1, dt * 8));
+    aim.add(shift);
+    camera.position.add(shift);
+    this.onZoom?.(this.distance < NEAREST + 0.05, this.distance > FARTHEST - 0.05);
   }
 
   // Stand behind one army, far enough back to see the whole board.
@@ -294,8 +343,8 @@ export class Board3D {
     const forWidth = (fromAbove ? 4.75 : 4.75) / (half * aspect) + (fromAbove ? 0 : 3.1);
     const forHeight = (fromAbove ? 4.8 : 4.0) / half;
     const far = Math.min(26, Math.max(forWidth, forHeight));
-    this.scene.fog.near = far + 1;
-    this.scene.fog.far = far + 22;
+    this.usual = far;
+    this.goal = null;
     const flip = side === 'w' ? 1 : -1;
     this.controls.target.set(0, fromAbove ? 0 : 0.25, 0);
     this.camera.position.set(0, Math.cos(angle) * far, Math.sin(angle) * far * flip);
@@ -319,6 +368,7 @@ export class Board3D {
     this.away = true;
     controls.enabled = false;
     controls.minDistance = 1;
+    this.goal = null;
     await fly(home, { eye, aim }, 650);
     return async () => {
       await fly({ eye, aim }, home, 650);
@@ -329,7 +379,7 @@ export class Board3D {
   comeHome() {
     this.away = false;
     this.controls.enabled = true;
-    this.controls.minDistance = 7;
+    this.controls.minDistance = NEAREST;
   }
 
   // ---------- time ----------
@@ -352,6 +402,9 @@ export class Board3D {
       }
     }
     this.fx.update(dt);
+    // Shadows are redrawn only while something moves, and until the rubble settles.
+    this.stir = this.tweens.size ? 3.5 : this.stir - dt;
+    if (this.stir > 0) this.renderer.shadowMap.needsUpdate = true;
     this.flames.forEach(({ lamp, tongues }, i) => {
       lamp.intensity = 40 + Math.sin(now * 9 + i * 2) * 5 + Math.sin(now * 23 + i) * 4;
       for (const t of tongues) {
@@ -365,6 +418,12 @@ export class Board3D {
     const glow = 0.7 + Math.sin(now * 4) * 0.25;
     for (const kind of ['goal', 'hint', 'check']) this.kinds[kind].forEach(m => { m.material.opacity = glow; });
     this.controls.update();
+    if (!this.away) this.settleCamera(dt);
+    const eye = this.camera.position, back = this.distance, outside = Math.hypot(eye.x, eye.z) > 9;
+    this.scene.fog.near = back + 1;
+    this.scene.fog.far = back + 22;
+    // Pillars between the camera and the board step aside.
+    for (const wall of this.walls) wall.visible = !(outside && wall.position.x * eye.x + wall.position.z * eye.z > 0);
     const shake = this.calm ? 0 : this.fx.shake;
     const jolt = [Math.random() - 0.5, Math.random() - 0.5].map(v => v * shake);
     this.camera.position.x += jolt[0];
@@ -391,6 +450,7 @@ export class Board3D {
       this.look();
     }
     for (const [name, letter] of Object.entries(readFen(fen))) this.add(name, letter);
+    this.stir = 0.5;
   }
 
   add(name, letter) {

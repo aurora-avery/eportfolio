@@ -24,7 +24,7 @@ in two browser windows and press "Find an opponent" in both.
 | `engine/game.py` | One game, described so the 3D board can act it out |
 | `engine/bridge.py` | Lets the web page call the engine |
 | `server/app.py` | Pairs up online players and referees. `MATCH_WAIT` is the five minutes |
-| `js/pieces.js` | Carves the 3D figures |
+| `js/pieces.js` | Carves the 3D figures: crouching pawns, riders, tower guards and the rest |
 | `js/animations.js` | How each kind of piece walks and fights |
 | `js/board3d.js`, `js/effects.js`, `js/sound.js` | The chamber and camera, rubble and dust, sounds |
 | `js/main.js` | Menus and game flow |

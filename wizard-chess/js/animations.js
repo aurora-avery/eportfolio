@@ -2,8 +2,8 @@
 //
 //            moving                          capturing
 //   pawn     marches in short steps          two quick cuts, then a stab
-//   rook     grinds along, shaking           backs up and rams
-//   knight   leaps in an arc                 leaps, rears and stamps down
+//   rook     grinds along, shaking           backs up and rams, shield first
+//   knight   leaps in an arc                 leaps, rears and stamps, mace swinging
 //   bishop   glides, leaning on its crook    calls down a column of light
 //   queen    sweeps round in a full turn     spins and slices clean through
 //   king     strides heavily                 one overhead two-handed blow
@@ -28,6 +28,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 // Turn limbs to new angles, e.g. pose(stage, piece, 200, { armR: -2.8 }).
 function pose(stage, piece, ms, angles, curve = ease.inOut) {
+  // A weapon that is swung lines up with the arm, whatever angle it rested at.
+  if ('weapon' in angles) angles = { 'weapon.y': 0, 'weapon.z': 0, ...angles };
   const { parts } = piece.userData;
   const plan = Object.entries(angles).filter(([name]) => parts[name.split('.')[0]]).map(([name, to]) => {
     const [part, axis = 'x'] = name.split('.');
@@ -38,11 +40,11 @@ function pose(stage, piece, ms, angles, curve = ease.inOut) {
 
 function relax(stage, piece, ms = 260) {
   const angles = { 'body.x': 0, 'body.y': 0, 'body.z': 0 };
-  for (const name of ['armL', 'armR', 'weapon']) {
+  for (const name of ['armL', 'armR', 'weapon', 'riderArm']) {
     const part = piece.userData.parts[name];
     if (part) {
       angles[name] = part.userData.rest;
-      angles[name + '.y'] = 0;
+      angles[name + '.y'] = part.userData.yaw;
       angles[name + '.z'] = part.userData.splay;
     }
   }
@@ -181,8 +183,8 @@ const BLOW = {
     const start = piece.position.clone();
     const back = start.clone().addScaledVector(dir, -0.35), crash = start.clone().addScaledVector(dir, 0.42);
     sfx.grind(0.5);
-    await Promise.all([slide(stage, piece, back, 420), pose(stage, piece, 420, { 'body.x': -0.22 })]);
-    await Promise.all([slide(stage, piece, crash, 150, null, ease.in), pose(stage, piece, 150, { 'body.x': 0.3 }, ease.in)]);
+    await Promise.all([slide(stage, piece, back, 420), pose(stage, piece, 420, { 'body.x': -0.22, armR: -2.9, armL: -0.7 })]);
+    await Promise.all([slide(stage, piece, crash, 150, null, ease.in), pose(stage, piece, 150, { 'body.x': 0.3, armR: -1.2, armL: -1.5 }, ease.in)]);
     stage.fx.shake = 0.14;
     hit({ push: 4.6, up: 2.2, spread: 1.1, count: 60 });
     await stage.wait(230);
@@ -190,12 +192,12 @@ const BLOW = {
 
   async n(stage, piece, victim, hit) {
     // The leap itself is done by strike(); here the horse rears over its prey.
-    await pose(stage, piece, 330, { 'body.x': -0.62, armL: -2.3, armR: -1.9 });
+    await pose(stage, piece, 330, { 'body.x': -0.45, armL: -2.3, armR: -1.9, riderArm: -3.3 });
     await pose(stage, piece, 120, { armL: -1.7, armR: -2.4 });
     await pose(stage, piece, 120, { armL: -2.4, armR: -1.8 });
     const press = victim.scale, size = press.x;
     await Promise.all([
-      pose(stage, piece, 130, { 'body.x': 0.38, armL: -0.7, armR: -0.6 }, ease.in),
+      pose(stage, piece, 130, { 'body.x': 0.38, armL: -0.7, armR: -0.6, riderArm: -1.1 }, ease.in),
       stage.tween(130, t => { press.y = size * (1 - 0.75 * max(0, t - 0.4) / 0.6); press.x = press.z = size * (1 + 0.25 * max(0, t - 0.4)); }),
     ]);
     stage.fx.shake = 0.15;
@@ -377,6 +379,6 @@ export async function surrender(stage, king) {
 export function salute(stage, piece) { // the winners raise their arms
   const wait = Math.random() * 300;
   return stage.wait(wait).then(() => pose(stage, piece, 450, piece.userData.kind === 'n'
-    ? { 'body.x': -0.4, armL: -2.2, armR: -1.9 }
+    ? { 'body.x': -0.25, armL: -2.2, armR: -1.9, riderArm: -3 }
     : { armR: -2.9, weapon: piece.userData.kind === 'b' ? 1.3 : 1.4, 'armL.z': 0.3 }, ease.back));
 }

@@ -80,7 +80,11 @@ button.main + button { width: 100%; margin-top: 8px; }
 #tools button { background: rgb(23 26 36 / 0.78); font-size: 16px; }
 #tools button:hover { background: #343a4e; }
 #tools button[aria-pressed="true"] { background: var(--bone); color: var(--stone); }
-#loading { position: absolute; z-index: 1; left: 0; right: 0; bottom: 14px; width: fit-content; max-width: calc(100% - 24px); margin: auto; padding: 8px 14px; background: rgb(23 26 36 / 0.85); border-radius: 3px; }
+#zoom { position: absolute; z-index: 1; right: 12px; bottom: 12px; display: grid; gap: 6px; }
+#zoom button { width: 44px; height: 44px; padding: 0; background: rgb(23 26 36 / 0.78); font-size: 28px; line-height: 1; }
+#zoom button:hover:enabled { background: #343a4e; }
+@media (max-width: 700px) { #zoom { grid-auto-flow: column; } }
+#loading { position: absolute; z-index: 1; left: 0; right: 0; bottom: 14px; width: fit-content; max-width: calc(100% - 136px); margin: auto; padding: 8px 14px; background: rgb(23 26 36 / 0.85); border-radius: 3px; }
 #loading:empty { display: none; }
 
 dialog { background: var(--cloth); color: var(--bone); border: 0; border-radius: 4px; padding: 22px; width: min(440px, calc(100vw - 32px)); }

@@ -463,6 +463,12 @@ toggle('view', on => {
   if (board.away) board.fromAbove = on; // takes effect when the close-up ends
   else board.look(board.side, on);
 });
+$('zoom-in').onclick = () => board.zoom(1);
+$('zoom-out').onclick = () => board.zoom(-1);
+board.onZoom = (nearest, farthest) => {
+  if ($('zoom-in').disabled !== nearest) $('zoom-in').disabled = nearest;
+  if ($('zoom-out').disabled !== farthest) $('zoom-out').disabled = farthest;
+};
 toggle('pace', on => { board.speed = on ? 3 : 1; });
 toggle('mute', on => { sound.on = !on; });
 
