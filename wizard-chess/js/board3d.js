@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { Brazier } from './brazier.js';
+import { Chamber } from './chamber.js';
 import { STONE, boardTextures, makePiece } from './pieces.js';
 import { Effects, dotTexture } from './effects.js';
 import { castleRook, ease, moveTo, rise, salute, strike, surrender } from './animations.js';
@@ -52,11 +53,11 @@ export class Board3D {
     host.append(this.canvas);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#171a24');
-    this.scene.fog = new THREE.Fog('#171a24', 13, 34);
+    this.scene.background = new THREE.Color('#0e0c0a');
+    this.scene.fog = new THREE.Fog('#0e0c0a', 13, 34);
     this.root = new THREE.Group();
     this.scene.add(this.root);
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
     this.controls = new OrbitControls(this.camera, this.canvas);
     Object.assign(this.controls, {
       enablePan: false, enableDamping: true, maxPolarAngle: 1.36,
@@ -81,8 +82,8 @@ export class Board3D {
 
   buildChamber() {
     const s = this.scene;
-    s.add(new THREE.HemisphereLight('#a9b6d8', '#3a2c26', 1.35));
-    const moon = new THREE.DirectionalLight('#dfe6ff', 2.3); // falls from a crack in the roof
+    s.add(new THREE.HemisphereLight('#b4bcc4', '#4a4136', 1.35));
+    const moon = new THREE.DirectionalLight('#f4ecdc', 2.3); // daylight from the high windows
     moon.position.set(-5, 12, 4);
     moon.castShadow = true;
     moon.shadow.mapSize.set(2048, 2048);
@@ -91,30 +92,10 @@ export class Board3D {
     Object.assign(moon.shadow.camera, { left: -6.5, right: 6.5, top: 6.5, bottom: -6.5, near: 2, far: 24 });
     s.add(moon);
 
-    const rock = new THREE.MeshStandardMaterial({ map: boardTextures.dark, color: '#8f8b9c', roughness: 0.95 });
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(34, 48), rock.clone());
-    floor.material.map = boardTextures.dark.clone();
-    floor.material.map.repeat.set(16, 16);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.5;
-    floor.receiveShadow = true;
-    s.add(floor);
+    this.chamber = new Chamber();
+    s.add(this.chamber.group);
 
-    // A ring of pillars joined by pointed arches.
-    const count = 14, radius = 13;
-    const pillar = new THREE.CylinderGeometry(0.62, 0.78, 11, 10), arch = new THREE.TorusGeometry(2.55, 0.34, 7, 18, Math.PI);
-    this.walls = [];
-    for (let i = 0; i < count; i++) {
-      const a = (i + 0.5) / count * Math.PI * 2, b = (i + 1) / count * Math.PI * 2;
-      const column = new THREE.Mesh(pillar, rock), span = new THREE.Mesh(arch, rock);
-      column.position.set(Math.sin(a) * radius, 5, Math.cos(a) * radius);
-      span.position.set(Math.sin(b) * radius, 6.4, Math.cos(b) * radius);
-      span.rotation.y = b;
-      this.walls.push(column, span);
-    }
-    s.add(...this.walls);
-
-    this.braziers = [[-6.4, -6.4], [6.4, -6.4], [-6.4, 6.4], [6.4, 6.4]].map(([x, z], i) => new Brazier(x, z, i));
+    this.braziers = [[-6.4, -6.4], [6.4, -6.4], [-6.4, 6.4], [6.4, 6.4]].map(([x, z], i) => new Brazier(x, z, i, this.chamber.stone));
     this.braziers.forEach(b => s.add(b.group));
 
     const spots = new Float32Array(160 * 3).map((_, i) => i % 3 === 1 ? Math.random() * 7 : (Math.random() - 0.5) * 18);
@@ -309,9 +290,9 @@ export class Board3D {
       if (Math.abs(next - this.goal) < 0.02) this.goal = null;
     }
     // Zoomed in, the view may wander over the board; zoomed out, it recentres.
-    const roam = 3.5 * Math.max(0, Math.min(1, (1 - this.distance / this.usual) * 2.5));
+    const close = Math.max(0, Math.min(1, (1 - this.distance / this.usual) * 2.5)), roam = 3.5 * close;
     const clamp = v => Math.max(-roam, Math.min(roam, v));
-    const shift = new THREE.Vector3(clamp(aim.x), this.fromAbove ? 0 : 0.25, clamp(aim.z)).sub(aim).multiplyScalar(Math.min(1, dt * 8));
+    const shift = new THREE.Vector3(clamp(aim.x), this.aimHeight + (0.25 - this.aimHeight) * close * (this.fromAbove ? 0 : 1), clamp(aim.z)).sub(aim).multiplyScalar(Math.min(1, dt * 8));
     aim.add(shift);
     camera.position.add(shift);
     this.onZoom?.(this.distance < NEAREST + 0.05, this.distance > FARTHEST - 0.05);
@@ -323,15 +304,17 @@ export class Board3D {
     this.fromAbove = fromAbove;
     const aspect = this.camera.aspect, tall = aspect < 1.15;
     const angle = fromAbove ? 0.02 : tall ? 0.7 : 0.94;
-    const half = Math.tan(this.camera.fov * Math.PI / 360);
+    const half = Math.tan(19 * Math.PI / 180); // a little inside the true view, for a margin
     const forWidth = (fromAbove ? 4.75 : 4.75) / (half * aspect) + (fromAbove ? 0 : 3.1);
     const forHeight = (fromAbove ? 4.8 : 4.0) / half;
     const far = Math.min(26, Math.max(forWidth, forHeight));
-    this.usual = far;
     this.goal = null;
     const flip = side === 'w' ? 1 : -1;
-    this.controls.target.set(0, fromAbove ? 0 : 0.25, 0);
+    // High enough to see the pawns over the back row, aimed high enough to see the hall.
+    this.aimHeight = fromAbove ? 0 : tall ? 1.8 : 1.3;
+    this.controls.target.set(0, this.aimHeight, 0);
     this.camera.position.set(0, Math.cos(angle) * far, Math.sin(angle) * far * flip);
+    this.usual = this.distance;
     this.controls.update();
   }
 
@@ -395,11 +378,10 @@ export class Board3D {
     for (const kind of ['goal', 'hint', 'check']) this.kinds[kind].forEach(m => { m.material.opacity = glow; });
     this.controls.update();
     if (!this.away) this.settleCamera(dt);
-    const eye = this.camera.position, back = this.distance, outside = Math.hypot(eye.x, eye.z) > 9;
+    const eye = this.camera.position, back = this.distance;
     this.scene.fog.near = back + 1;
     this.scene.fog.far = back + 22;
-    // Pillars between the camera and the board step aside.
-    for (const wall of this.walls) wall.visible = !(outside && wall.position.x * eye.x + wall.position.z * eye.z > 0);
+    this.chamber.update(eye);
     const shake = this.calm ? 0 : this.fx.shake;
     const jolt = [Math.random() - 0.5, Math.random() - 0.5].map(v => v * shake);
     this.camera.position.x += jolt[0];

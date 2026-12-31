@@ -50,8 +50,6 @@ function bone(from, to, r1, r2 = r1) {
   return place(g, ...a.add(b).multiplyScalar(0.5).toArray());
 }
 
-export const shapes = { place, box, ball, tube, ring, turned, bone }; // the braziers use these too
-
 // A closed skin over rows of points: at(t, s) gives the point t of the way
 // along (0 to 1) and s of the way around (0 to 1). Both ends are closed.
 function skin(at, rows, around) {
@@ -180,6 +178,9 @@ const helm = (y, z = 0, r = 0.09) => ({
   trim: [flesh([[0, y + r * 0.5, z + r * 0.75, r * 0.5, 0.01], [0, y + r * 0.1, z + r * 0.85, r * 0.8, r * 0.45], [0, y - r * 0.45, z + r * 0.75, r * 0.6, r * 0.35], [0, y - r * 0.9, z + r * 0.55, r * 0.3, 0.01]], 8, 12),
     ring(r * 1.06, 0.012, 0, y + r * 0.35, z, PI / 2 - 0.12), box(0.014, r * 1.1, r * 2, 0, y + r * 0.72, z - r * 0.1)],
 });
+
+// The hall and its fires are built from these too.
+export const shapes = { place, box, ball, egg, tube, ring, spike, turned, octagon, bone, flesh, shield, leg, helm, pauldron };
 
 // ---------- the six figures ----------
 // stone: the figure itself. trim: polished plates and weapons. mail: chain mail.
