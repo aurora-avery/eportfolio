@@ -41,9 +41,15 @@ export class Effects {
     this.ring.rotation.x = -Math.PI / 2;
     this.ring.visible = false;
     this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 5, 24, 1, true),
-      new THREE.MeshBasicMaterial({ color: '#a9f5da', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+      new THREE.MeshBasicMaterial({ color: '#ff9a4a', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
     this.beam.position.y = 2.5;
     scene.add(this.ring, this.beam);
+    this.flames = Array.from({ length: 36 }, () => {
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      sprite.visible = false;
+      scene.add(sprite);
+      return { sprite, life: 0 };
+    });
   }
 
   // Break a figure into pieces. push is the direction of the blow; up and
@@ -73,6 +79,18 @@ export class Effects {
       d.v = [(Math.random() - 0.5) * size * 1.6, 0.15 + Math.random() * 0.4, (Math.random() - 0.5) * size * 1.6];
       d.sprite.position.set(at.x + (Math.random() - 0.5) * 0.4, y + Math.random() * 0.2, at.z + (Math.random() - 0.5) * 0.4);
       d.sprite.visible = true;
+    }
+  }
+
+  // A blast of flame that bursts outwards and curls up.
+  fire(at, y = 0.7) {
+    for (const f of this.flames) {
+      const a = Math.random() * Math.PI * 2, force = 0.6 + Math.random() * 2.2;
+      f.life = f.total = 0.45 + Math.random() * 0.6;
+      f.size = 0.35 + Math.random() * 0.6;
+      f.v = [Math.cos(a) * force, 0.5 + Math.random() * 2, Math.sin(a) * force];
+      f.sprite.position.set(at.x, y, at.z);
+      f.sprite.visible = true;
     }
   }
 
@@ -121,6 +139,18 @@ export class Effects {
       d.sprite.material.opacity = t * 0.36;
       d.sprite.visible = d.life > 0;
     }
+    for (const f of this.flames) {
+      if (f.life <= 0) continue;
+      f.life -= dt;
+      const t = Math.max(0, f.life / f.total), { position, scale, material } = f.sprite;
+      position.set(position.x + f.v[0] * dt, position.y + f.v[1] * dt, position.z + f.v[2] * dt);
+      f.v[0] *= 1 - 3 * Math.min(dt, 0.3);
+      f.v[2] *= 1 - 3 * Math.min(dt, 0.3);
+      scale.setScalar(f.size * (1.5 - t));
+      material.color.setHSL(0.02 + t * 0.09, 1, 0.3 + t * 0.4); // from yellow to deep red
+      material.opacity = t * 0.8;
+      f.sprite.visible = f.life > 0;
+    }
     if (this.ring.visible) {
       this.ringLife -= dt * 2;
       this.ring.scale.setScalar(this.ringSize * (1.1 - this.ringLife));
@@ -135,6 +165,7 @@ export class Effects {
       bits.forEach((bit, i) => { bit.life = 0; mesh.setMatrixAt(i, hidden); });
       mesh.instanceMatrix.needsUpdate = true;
     }
+    for (const f of this.flames) { f.life = 0; f.sprite.visible = false; }
     this.beam.material.opacity = 0;
     this.shake = 0;
   }

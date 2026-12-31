@@ -326,5 +326,5 @@ def home():
     return FileResponse(ROOT / "index.html")
 
 
-for folder in ("css", "js", "vendor", "engine"):
+for folder in ("css", "js", "vendor", "engine", "sounds", "textures"):
     app.mount(f"/{folder}", StaticFiles(directory=ROOT / folder), name=folder)

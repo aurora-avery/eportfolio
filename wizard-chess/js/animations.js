@@ -106,8 +106,8 @@ const walk = {
 
   async n(stage, piece, to, distance, height = 1.5) {
     const { body, armL, armR } = piece.userData.parts;
+    sfx.gallop();
     await pose(stage, piece, 200, { 'body.x': -0.28, armL: -1.9, armR: -1.6 }); // gather
-    sfx.swish();
     await slide(stage, piece, to, 380 + distance * 90, t => {
       piece.position.y = sin(t * PI) * height;
       body.rotation.x = lerp(-0.4, 0.42, t);
@@ -115,7 +115,7 @@ const walk = {
       armR.rotation.x = -1.6 + t * 1.5;
     }, ease.line);
     piece.position.y = 0;
-    sfx.thump();
+    sfx.hooves();
     stage.fx.puff(to, 6, 0.6);
     stage.fx.shake = 0.05;
   },
@@ -200,6 +200,7 @@ const BLOW = {
       pose(stage, piece, 130, { 'body.x': 0.38, armL: -0.7, armR: -0.6, riderArm: -1.1 }, ease.in),
       stage.tween(130, t => { press.y = size * (1 - 0.75 * max(0, t - 0.4) / 0.6); press.x = press.z = size * (1 + 0.25 * max(0, t - 0.4)); }),
     ]);
+    sfx.hooves();
     stage.fx.shake = 0.15;
     stage.fx.shockwave(victim.position, '#d8cdbb', 1.3);
     hit({ push: 0, up: 1.1, spread: 3.2, height: 0.35, count: 56 });
@@ -222,7 +223,9 @@ const BLOW = {
       victim.rotation.y += 0.06;
     });
     await pose(stage, piece, 90, { armR: -1.3, weapon: 0, 'body.x': 0.16 }, ease.in);
-    stage.fx.shockwave(victim.position, '#a9f5da', 2);
+    sfx.fire();
+    stage.fx.fire(victim.position, 1);
+    stage.fx.shockwave(victim.position, '#ff8a3c', 2.4);
     hit({ push: 0, up: 4.6, spread: 1.8, height: 1.9, count: 60 });
     await stage.tween(320, t => { beam.material.opacity = 0.3 * (1 - t); });
   },
@@ -250,6 +253,7 @@ const BLOW = {
     await stage.wait(170);
     sfx.swish();
     await pose(stage, piece, 130, { armR: -0.75, armL: -0.75, weapon: 0.35, 'body.x': 0.3 }, ease.in);
+    sfx.clang();
     stage.fx.shake = 0.2;
     stage.fx.shockwave(victim.position, '#ffd29a', 2.6);
     hit({ push: 1.2, up: 3.6, spread: 2.6, count: 64 });

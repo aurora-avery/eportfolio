@@ -41,102 +41,37 @@ function cloud(octaves) {
 const stains = cloud([[5, 1], [13, 0.6], [37, 0.35]]);
 const chips = cloud([[20, 0.6], [51, 0.7], [128, 0.6], [256, 0.5], [512, 0.4]]);
 
-// Rows of rough stones: a picture, and a normal map that gives them relief. It
-// tiles. `moss` is how much grows in the damp places.
-function masonry({ rows, wide, hue, sat, light, joint, wander, seed, moss, sharp = SHARP }) {
-  const size = 1024, face = canvasOf(sharp), relief = canvasOf(sharp); // drawn as if 1024 wide
-  const [c, r] = [face, relief].map(canvas => canvas.getContext('2d', { willReadFrequently: true }));
-  for (const k of [c, r]) k.scale(sharp / size, sharp / size);
-  let n = seed;
-  const random = () => (n = (n * 16807) % 2147483647) / 2147483647;
-  c.fillStyle = `hsl(${hue} ${sat}% ${light * 0.28}%)`;
-  c.fillRect(0, 0, size, size);
-  r.fillStyle = '#000';
-  r.fillRect(0, 0, size, size);
-  const stone = (x, y, w, h) => {
-    const g = joint / 2, wob = () => (random() - 0.5) * wander;
-    const at = [[x + g + wob(), y + g + wob()], [x + w / 2, y + g + wob()], [x + w - g + wob(), y + g + wob()], [x + w - g + wob(), y + h / 2],
-      [x + w - g + wob(), y + h - g + wob()], [x + w / 2, y + h - g + wob()], [x + g + wob(), y + h - g + wob()], [x + g + wob(), y + h / 2]];
-    const tone = light * (0.78 + random() * 0.4), tint = hue + (random() - 0.5) * 14, height = 130 + random() * 60;
-    for (const shift of [0, -size]) { // stones that run off one side come back on the other
-      if (shift && x + w <= size) continue;
-      for (const [k, ink] of [[c, `hsl(${tint} ${sat}% ${tone}%)`], [r, `rgb(${height} ${height} ${height})`]]) {
-        k.save();
-        k.translate(shift, 0);
-        k.beginPath();
-        at.forEach(([px, py], i) => k[i ? 'lineTo' : 'moveTo'](px, py));
-        k.closePath();
-        k.fillStyle = ink;
-        k.fill();
-        k.clip();
-        for (const [width, dark] of k === c ? [[14, 0.12], [5, 0.2]] : [[40, 0.07], [30, 0.08], [21, 0.1], [14, 0.13], [8, 0.17], [4, 0.22]]) { // edges worn round
-          k.lineWidth = width;
-          k.strokeStyle = `rgb(0 0 0 / ${dark})`;
-          k.stroke();
-        }
-        k.restore();
-      }
-    }
-  };
-  for (let row = 0, y = 0; row < rows; row++) {
-    const h = size / rows;
-    let x = random() * 0.8 * size / wide;
-    const end = x + size;
-    while (x < end - 1) {
-      let w = size / wide * (0.65 + random() * 0.75);
-      if (end - x - w < size / wide * 0.5) w = end - x;
-      stone(x, y, w, h);
-      x += w;
-    }
-    y += h;
-  }
+function repeating(texture, across, color) {
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1 / across, 1 / across); // `across` is how many units one tile covers
+  texture.anisotropy = 8;
+  if (color) texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
-  // Now pixel by pixel: chips and stains, dirt in the hollows, moss where it is damp.
-  const image = c.getImageData(0, 0, sharp, sharp), raised = r.getImageData(0, 0, sharp, sharp), px = image.data;
-  const heights = new Float32Array(sharp * sharp), mask = CLOUD - 1;
-  for (let y = 0, i = 0; y < sharp; y++) {
-    for (let x = 0; x < sharp; x++, i++) {
-      // Two sizes of chip, so that neither pattern is seen to repeat.
-      const chip = chips[(y & mask) * CLOUD + (x & mask)] + chips[((y >> 2) & mask) * CLOUD + ((x >> 2) & mask)];
-      const stain = stains[((y * CLOUD / sharp) | 0) * CLOUD + ((x * CLOUD / sharp) | 0)];
-      const h = raised.data[i * 4] / 255;
-      heights[i] = h + chip * 0.09;
-      const shade = Math.max(0.12, (0.42 + h * 0.8) * (1 + chip * 0.55 + stain * 0.55));
-      const green = Math.max(0, Math.min(1, (stain * 1.5 + chip * 0.5 + 0.5 - h) * 2.2)) * moss;
-      for (let k = 0; k < 3; k++) {
-        const stone = px[i * 4 + k] * shade;
-        px[i * 4 + k] = stone + ([34, 46, 24][k] * (1 + chip * 0.8) - stone) * green;
-      }
-    }
-  }
-  const slope = sharp / 1024 * 5, wrap = sharp - 1;
-  for (let y = 0, i = 0; y < sharp; y++) {
-    const up = ((y - 1) & wrap) * sharp, down = ((y + 1) & wrap) * sharp;
-    for (let x = 0; x < sharp; x++, i++) {
-      const nx = (heights[y * sharp + ((x - 1) & wrap)] - heights[y * sharp + ((x + 1) & wrap)]) * slope;
-      const ny = (heights[down + x] - heights[up + x]) * slope, long = 127 / Math.sqrt(nx * nx + ny * ny + 1);
-      raised.data[i * 4] = 128 + nx * long;
-      raised.data[i * 4 + 1] = 128 + ny * long;
-      raised.data[i * 4 + 2] = 128 + long;
-    }
+// Pale smooth stone for everything that was carved: columns, arches, torches.
+function carvedStone() {
+  const size = 1024, face = canvasOf(size), relief = canvasOf(size), mask = CLOUD - 1;
+  const [c, r] = [face, relief].map(canvas => canvas.getContext('2d'));
+  const image = c.createImageData(size, size), slopes = c.createImageData(size, size);
+  const chip = (x, y) => chips[(y & mask) * CLOUD + (x & mask)] + 0.7 * chips[((y >> 1) & mask) * CLOUD + ((x >> 1) & mask)];
+  for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i += 4) {
+    const stain = stains[(y >> 1) * CLOUD + (x >> 1)], shade = 1 + chip(x, y) * 0.22 + stain * 0.3;
+    image.data.set([112 * shade, 113 * shade, 104 * shade, 255], i);
+    const nx = (chip(x - 1, y) - chip(x + 1, y)) * 0.42, ny = (chip(x, y + 1) - chip(x, y - 1)) * 0.42, long = 127 / Math.sqrt(nx * nx + ny * ny + 1);
+    slopes.data.set([128 + nx * long, 128 + ny * long, 128 + long, 255], i);
   }
   c.putImageData(image, 0, 0);
-  r.putImageData(raised, 0, 0);
-  return [face, relief].map((canvas, i) => {
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-    texture.anisotropy = 8;
-    if (!i) texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
-  });
+  r.putImageData(slopes, 0, 0);
+  return { map: repeating(new THREE.CanvasTexture(face), 3.4, true), normalMap: repeating(new THREE.CanvasTexture(relief), 3.4) };
 }
 
-// `across` is how many units one tile covers. Wet stone shines, the rest is dull.
-function material(look, across, wet) {
-  const [map, normalMap] = masonry(look);
-  for (const t of [map, normalMap]) t.repeat.set(1 / across, 1 / across);
-  return wet ? new THREE.MeshStandardMaterial({ map, normalMap, roughness: 0.5 }) : new THREE.MeshLambertMaterial({ map, normalMap });
-}
+// Photographs of real stone, with a normal map that gives it relief.
+const loader = new THREE.TextureLoader();
+const photo = (name, across) => {
+  const load = kind => loader.load(new URL(`../textures/${name}-${kind}-${SHARP}.webp`, import.meta.url).href);
+  return { map: repeating(load('color'), across, true), normalMap: repeating(load('relief'), across) };
+};
 
 // A leaded window with the lake behind it: murky green, a little lighter above.
 function lakeWindow() {
@@ -168,25 +103,31 @@ function lakeWindow() {
 // ---------- one wall, facing +z, its foot at y = 0 ----------
 
 const RIB = 5.55, CAPITAL = 4.7; // where the vault's ribs stand, and how high they start
-const ARCH = 2.6, SPRING = 1.4; // the archway: half its width, and where the curve begins
+const ARCH = 2.6, SPRING = 1.15; // the archway: half its width, and where the curve begins
+const POINT = 1.2; // each side of a pointed arch is an arc this many times its half width
 const WINDOWS = [-6.9, 6.9], SILL = 1.35;
 
 const opening = (x, half, foot, spring) => {
-  const path = new THREE.Path();
+  const path = new THREE.Path(), r = half * POINT, tip = Math.acos((r - half) / r);
   path.moveTo(x - half, foot);
   path.lineTo(x - half, spring);
-  path.absarc(x, spring, half, PI, 0, true);
+  path.absarc(x - half + r, spring, r, PI, PI - tip, true);
+  path.absarc(x + half - r, spring, r, tip, 0, true);
   path.lineTo(x + half, foot);
   path.closePath();
   return path;
 };
+// How high a pointed arch is above its spring, `x` from the middle, and the reverse.
+const rise = x => Math.sqrt(Math.max(0, (ARCH * POINT) ** 2 - (Math.abs(x) + ARCH * (POINT - 1)) ** 2));
+const reach = y => Math.sqrt((ARCH * POINT) ** 2 - (y - SPRING) ** 2) - ARCH * (POINT - 1);
 
-// Wedge-shaped bricks round an arch.
-function archBricks(x, radius, spring, count, thick, z, deep) {
-  return Array.from({ length: count }, (_, i) => {
-    const a = (i + 0.5) / count * PI, w = PI * radius / count * 0.93;
-    return box(w, thick * 0.94, deep, x + cos(a) * radius, spring + sin(a) * radius, z, 0, 0, a - PI / 2);
-  });
+// Wedge-shaped stones round a pointed arch, `out` from the edge of its opening.
+function archStones(x, half, spring, count, thick, z, deep, out) {
+  const inner = half * POINT, r = inner + out + thick / 2, tip = Math.acos((inner - half) / r);
+  return [-1, 1].flatMap(side => Array.from({ length: count }, (_, i) => {
+    const a = (i + 0.5) / count * tip, w = tip * r / count * 0.97;
+    return box(w, thick, deep, x + side * (cos(a) * r + half - inner), spring + sin(a) * r, z, 0, 0, side * (a - PI / 2));
+  }));
 }
 
 function wall() {
@@ -199,29 +140,39 @@ function wall() {
   for (const side of [-1, 1]) { // a kerb runs along the wall on either side of the arch
     const long = HALF - ARCH - 0.5, x = side * (ARCH + 0.5 + long / 2);
     dressed.push(box(long, 0.24, 1.5, x, 0.12, 0.75), box(long + 0.12, 0.09, 1.62, x, 0.285, 0.75));
-    for (let i = 0; i < 4; i++) dressed.push(box(0.62 + (i % 2) * 0.12, SPRING / 4 - 0.03, 0.5, side * (ARCH + 0.3), (i + 0.5) * SPRING / 4, 0.02)); // jambs
+    // Three columns stepping forward on each side of the arch, one for each of its rings.
+    for (const [out, z] of [[0.12, -0.2], [0.38, 0.02], [0.66, 0.24]]) {
+      const x = side * (ARCH + out);
+      dressed.push(tube(0.115, 0.115, SPRING, x, SPRING / 2, z), box(0.32, 0.3, 0.32, x, 0.15, z), turned([[0.16, 0], [0.18, 0.05], [0.12, 0.13]], x, 0.3, z),
+        turned([[0.115, 0], [0.15, 0.03], [0.125, 0.07], [0.19, 0.2], [0.19, 0.25]], x, SPRING - 0.25, z));
+    }
   }
   for (const x of WINDOWS) {
-    dressed.push(box(1.5, 0.16, 0.5, x, SILL - 0.06, 0.05), ...archBricks(x, 0.68, SILL + 1.35, 9, 0.25, 0, 0.22));
+    dressed.push(box(1.5, 0.16, 0.5, x, SILL - 0.06, 0.05), ...archStones(x, 0.55, SILL + 1.35, 5, 0.25, 0, 0.22, 0));
     for (const side of [-1, 1]) for (let i = 0; i < 4; i++) dressed.push(box(0.25 + (i % 2) * 0.09, 0.31, 0.22, x + side * 0.68, SILL + 0.17 + i * 0.335, 0));
   }
-  const bricks = [...archBricks(0, ARCH + 0.13, SPRING, 34, 0.26, -0.18, 0.5), ...archBricks(0, ARCH + 0.4, SPRING, 38, 0.26, -0.08, 0.5), ...archBricks(0, ARCH + 0.67, SPRING, 42, 0.26, 0.02, 0.5)];
+  // Three rings of moulded stone, and a thin hood over them.
+  [[0, 0.24, -0.2], [0.26, 0.25, 0.02], [0.53, 0.26, 0.24]].forEach(([out, thick, z]) => dressed.push(...archStones(0, ARCH, SPRING, 13, thick, z, 0.34, out)));
+  dressed.push(...archStones(0, ARCH, SPRING, 16, 0.08, 0.28, 0.4, 0.8));
   // Slim shafts between the arch and the windows, which carry the vault.
   for (const x of [-RIB, RIB]) {
     dressed.push(box(0.95, 0.5, 0.8, x, 0.55, 0.3), box(0.8, 0.12, 0.7, x, 0.86, 0.3), box(0.85, 0.16, 0.75, x, CAPITAL, 0.3), box(0.7, 0.14, 0.6, x, CAPITAL - 0.15, 0.3));
     for (const [dx, z, r] of [[0, 0.38, 0.17], [-0.24, 0.22, 0.11], [0.24, 0.22, 0.11]]) dressed.push(tube(r, r, CAPITAL - 1.1, x + dx, (CAPITAL + 0.7) / 2, z), ring(r + 0.02, 0.035, x + dx, 2.4, z, PI / 2));
   }
-  // An iron gate closes the arch.
-  const bars = [];
-  for (let x = -ARCH + 0.32; x < ARCH; x += 0.42) {
-    const top = SPRING + Math.sqrt(ARCH * ARCH - x * x);
-    bars.push(tube(0.04, 0.04, top - 0.12, x, top / 2 + 0.06, -0.75), spike(0.06, 0.18, x, 0.1, -0.75, PI));
+  // An iron gate closes the arch, every other bar winding like a serpent.
+  const bars = [], z = -0.75;
+  [...Array(13)].forEach((_, i) => {
+    const x = (i - 6) * 0.41, top = SPRING + rise(x) - 0.03;
+    if (i % 2) {
+      const wind = y => [x + sin(y * 4.4) * 0.15, y, z + 0.05];
+      for (let y = 0.05; y < top - 0.12; y += 0.16) bars.push(bone(wind(y), wind(y + 0.17), 0.035));
+    } else bars.push(tube(0.04, 0.04, top - 0.1, x, top / 2 + 0.05, z), spike(0.06, 0.18, x, 0.1, z, PI));
+  });
+  for (const y of [0.5, 1.7, 2.9]) {
+    const half = y < SPRING ? ARCH : reach(y);
+    bars.push(box(half * 2, 0.09, 0.05, 0, y, z + 0.03));
   }
-  for (const y of [0.55, 1.4, 2.25, 3.1]) {
-    const half = y < SPRING ? ARCH : Math.sqrt(ARCH * ARCH - (y - SPRING) ** 2);
-    bars.push(box(half * 2, 0.07, 0.05, 0, y, -0.72));
-  }
-  return { blocks, dressed, bricks, bars };
+  return { blocks, dressed, bars };
 }
 
 // Round columns in the corners, where the arches of the hall would meet.
@@ -302,33 +253,25 @@ function furniture(which) {
 
 // ---------- putting it together ----------
 
-const PALETTE = {
-  blocks: { rows: 7, wide: 4.5, hue: 95, sat: 6, light: 33, joint: 9, wander: 15, seed: 5, moss: 0.75 },
-  dressed: { rows: 3, wide: 2, hue: 80, sat: 6, light: 42, joint: 6, wander: 5, seed: 23, moss: 0.45, sharp: 1024 },
-  carved: { rows: 1, wide: 1, hue: 60, sat: 8, light: 56, joint: 0, wander: 0, seed: 7, moss: 0.25, sharp: 1024 },
-  flags: { rows: 4, wide: 3, hue: 110, sat: 5, light: 27, joint: 6, wander: 5, seed: 41, moss: 0.35 },
-};
-
 export class Chamber {
   constructor() {
     this.group = new THREE.Group();
     this.group.position.y = FLOOR;
     const stuff = {
-      blocks: material(PALETTE.blocks, 4.4), dressed: material(PALETTE.dressed, 2.6),
-      bricks: null, bars: new THREE.MeshStandardMaterial({ color: '#23211f', roughness: 0.55, metalness: 0.4 }),
+      blocks: new THREE.MeshLambertMaterial({ ...photo('wall', 4.4), color: '#a3aca8' }),
+      dressed: new THREE.MeshLambertMaterial(carvedStone()),
+      bars: new THREE.MeshStandardMaterial({ color: '#2b2a28', roughness: 0.5, metalness: 0.4 }),
       wax: new THREE.MeshStandardMaterial({ color: '#d9c9a0', emissive: '#8a4a14', emissiveIntensity: 0.55, roughness: 0.6 }),
       flame: new THREE.MeshBasicMaterial({ color: '#ffb84a', fog: false }),
       iron: new THREE.MeshStandardMaterial({ color: '#6f7a86', roughness: 0.38, metalness: 0.3 }),
       wood: new THREE.MeshStandardMaterial({ color: '#5c4a33', roughness: 0.75 }),
       gilt: new THREE.MeshStandardMaterial({ color: '#b08a45', roughness: 0.5, metalness: 0.35 }),
     };
-    stuff.bricks = stuff.dressed.clone();
-    stuff.bricks.color.set('#a8846e');
-    this.stone = material(PALETTE.carved, 3.4); // for the torches, lifted a little where their own fire cannot reach
+    this.stone = stuff.dressed.clone(); // for the torches, lifted a little where their own fire cannot reach
     Object.assign(this.stone, { emissiveMap: this.stone.map, emissiveIntensity: 0.16 });
     this.stone.emissive.set('#fff0dc');
 
-    const flags = material(PALETTE.flags, 9, true);
+    const flags = new THREE.MeshStandardMaterial({ ...photo('floor', 6), color: '#77847f', roughness: 0.55 });
     const floor = new THREE.Mesh(grain(new THREE.PlaneGeometry(HALF * 2 + 9, HALF * 2 + 9).rotateX(-PI / 2)), flags);
     floor.receiveShadow = true;
     this.group.add(floor);
@@ -337,7 +280,7 @@ export class Chamber {
     const fabric = Object.entries(wall()).map(([name, list]) => [mergeGeometries(list.map(grain)), stuff[name]]);
     const pane = new THREE.MeshBasicMaterial({ map: lakeWindow(), fog: false });
     const glow = (color, opacity) => new THREE.SpriteMaterial({ map: dotTexture, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-    const candleGlow = glow('#ff9a3c', 0.55), lakeGlow = glow('#3f9c86', 0.16), farGlow = glow('#3f9c86', 0.2);
+    const candleGlow = glow('#ff9a3c', 0.55), lakeGlow = glow('#3f9c86', 0.16), farGlow = glow('#3f9c86', 0.34);
     const shine = (material, size, ...at) => {
       const sprite = new THREE.Sprite(material);
       sprite.scale.setScalar(size);
@@ -353,7 +296,7 @@ export class Chamber {
       const { lit, parts } = furniture(i);
       for (const [name, list] of Object.entries(parts)) if (list.length) side.add(mesh(list, name));
       for (const [x, z] of lit) side.add(shine(candleGlow, 1.9, x, 0.75, z));
-      side.add(shine(farGlow, 5, 0, 1.8, -3.4)); // something is alight down the passage
+      side.add(shine(farGlow, 6, 0, 1.8, -3.2)); // something is alight down the passage
       for (const x of WINDOWS) {
         const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.1), pane);
         glass.position.set(x, SILL + 0.97, -0.45);

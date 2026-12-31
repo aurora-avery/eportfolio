@@ -58,5 +58,11 @@ games in progress.
 They compare the rules with published move counts and with the python-chess
 library, solve every tutorial exercise, and play matches through the server.
 
+The stone in `textures/` is by [Poly Haven](https://polyhaven.com) (Medieval Blocks 03 and
+Large Grey Tiles). The recordings in `sounds/` are mixed from packs on
+[OpenGameArt](https://opengameart.org): 20 Sword Sound Effects by StarNinjas, 80 CC0 RPG SFX,
+100 CC0 SFX #2, 75 CC0 breaking/falling/hit SFX, Horse Trotting, Dull Explosion, Chunky
+Explosion, Catching Fire and Flare Ignition. All of it is CC0, free for any use.
+
 In `vendor/`: [three.js](https://threejs.org) for the 3D graphics (MIT licence) and
 [Brython](https://brython.info) for Python in the browser (BSD licence).
