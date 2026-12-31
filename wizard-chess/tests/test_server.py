@@ -102,5 +102,10 @@ def test_running_out_of_time_loses(client, monkeypatch):
         assert not srv.by_token
 
 
-def test_ten_minutes_each_by_default():
-    assert srv.GAME_TIME == 600
+def test_online_games_use_the_tournament_clock(client):
+    with client.websocket_connect("/ws") as a, client.websocket_connect("/ws") as b:
+        (white, start), _ = pair(a, b)
+        assert start["state"]["clock"]["w"] == 90 * 60
+        white.send_json({"type": "awake"})  # ignored
+        white.send_json({"type": "move", "uci": "e2e4"})
+        assert white.receive_json()["state"]["clock"]["w"] == pytest.approx(90 * 60 + 30, abs=1)

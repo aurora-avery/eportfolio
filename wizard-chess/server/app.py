@@ -30,14 +30,14 @@ from fastapi.staticfiles import StaticFiles
 
 from engine.board import move_to_uci
 from engine.bot import choose_move
-from engine.clock import ONLINE, Clock
+from engine.clock import TOURNAMENT, Clock
 from engine.game import Game, IllegalMove
 
 ROOT = Path(__file__).resolve().parent.parent
 MATCH_WAIT = float(os.environ.get("MATCH_WAIT", 300))      # seconds before a bot steps in
 REJOIN_WAIT = float(os.environ.get("REJOIN_WAIT", 60))     # seconds to reconnect
 BOT_PAUSE = float(os.environ.get("BOT_PAUSE", 1.2))        # so the bot's move can be seen
-GAME_TIME = float(os.environ.get("GAME_TIME", ONLINE["seconds"]))  # each player's clock
+GAME_TIME = float(os.environ.get("GAME_TIME", TOURNAMENT["seconds"]))  # each player's clock at the start
 # A turn's time starts once the last move has been acted out on the board.
 SHOW_MOVE, SHOW_CAPTURE = 2, 5
 # Web pages allowed to connect, separated by commas. Empty means any page.
@@ -79,7 +79,7 @@ class Match:
     def __init__(self, white, black):
         self.sides = {"w": white, "b": black}
         self.game = Game()
-        self.clock = Clock(GAME_TIME, now=time.monotonic)
+        self.clock = Clock(**{**TOURNAMENT, "seconds": GAME_TIME}, now=time.monotonic)
         self.bot_task = None
         self.flag_task = None
         for player in self.players():

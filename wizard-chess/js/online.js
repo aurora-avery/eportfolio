@@ -1,5 +1,9 @@
 // The connection to the match server (server/app.py).
 
+// A free host may shut down a server it hears nothing from for a while, and a
+// long think is quiet. So say something every few minutes during a game.
+const KEEP_AWAKE = 4 * 60 * 1000;
+
 // Put your server's address here once it is running, for example
 // 'wss://my-wizard-chess.onrender.com/ws'. A page handed out by a match
 // server itself (or run on your own computer) uses that server instead.
@@ -19,7 +23,14 @@ const seat = {
 
 export class Online {
   // on: { start, update, refused, opponent_away, opponent_back, gone, waiting, lost }
-  constructor(on) { this.on = on; }
+  constructor(on) {
+    this.on = on;
+    this.pulse = setInterval(() => {
+      if (!this.connected || !seat.get()) return;
+      this.send({ type: 'awake' }); // the server ignores this
+      fetch(serverAddress().replace(/^ws/, 'http').replace(/ws$/, 'health'), { mode: 'no-cors' }).catch(() => {});
+    }, KEEP_AWAKE);
+  }
 
   static get address() { return serverAddress(); }
   static get hasSeat() { return Boolean(serverAddress() && seat.get()); }
@@ -55,6 +66,7 @@ export class Online {
   close() {
     this.closed = true;
     clearTimeout(this.retry);
+    clearInterval(this.pulse);
     seat.set(null);
     this.socket?.close();
   }

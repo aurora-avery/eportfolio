@@ -159,6 +159,7 @@ async function botMoves(answer, here = visit) {
     busy = true;
     $('status').textContent = 'The bot takes its last move back.';
     say('The bot takes its last move back.');
+    sfx.rewind(reply.state.takeBacks.bot);
     await board.wait(900);
     board.setPosition(reply.tookBack.fen);
     board.clearMarks();
@@ -186,6 +187,10 @@ async function perform({ event, state: after }) {
   refresh();
   if (state.check) board.mark('check', [state.check]);
   if (state.over && $('promotion').open) $('promotion').close();
+  if (event && state.clock && !state.over && state.history.length === (mySide === 'w' ? 79 : 80)) {
+    sfx.chime();
+    $('status').textContent = `That was your 40th move, so you gain 30 minutes. ${$('status').textContent}.`;
+  }
   if (state.over) await board.finale(state.status === 'checkmate' ? state.winner : null);
 }
 
@@ -193,11 +198,15 @@ async function perform({ event, state: after }) {
 // Python keeps the real time (engine/clock.py). This only counts down between
 // the readings it sends: { w, b, turn, running, free }.
 
-let clock = null, warned = false;
+let clock = null, ticked = null;
+let rung = 0; // the last warning bell: 2 at five minutes, 1 at one minute
 
 function setClock(reading) {
   $('clocks').hidden = !reading;
-  if (!reading) warned = false;
+  if (!reading) {
+    rung = 0;
+    sound.set('tense', false);
+  }
   clock = reading ? { ...reading, read: performance.now() } : null;
   showClock();
 }
@@ -221,14 +230,28 @@ function showClock() {
     $(id).className = !mine ? '' : left < 30 ? 'low' : 'running';
   }
   const left = timeLeft(clock.turn);
-  if (left < 60 && clock.turn === mySide && clock.running && !warned) {
-    warned = true;
-    say('You have less than a minute left.');
-  }
+  if (clock.turn === mySide) warn(left);
+  else sound.set('tense', false);
   // Online, the server calls time. Against a bot, ask Python to.
   if (left === 0 && clock.running && mode === 'bot' && !busy) callTime();
 }
 setInterval(showClock, 100);
+
+// My own time is getting short: a bell at five minutes and at one, then ticking.
+function warn(left) {
+  const counting = clock.running && left > 0 && !state?.over;
+  sound.set('tense', counting && left <= 30);
+  if (!counting) return;
+  const mark = left <= 60 ? 1 : left <= 300 ? 2 : 0;
+  if (mark && (!rung || mark < rung)) {
+    rung = mark;
+    sfx.bell(mark === 1 ? 2 : 1);
+    say(mark === 1 ? 'You have less than a minute left.' : 'You have less than five minutes left.');
+  } else if (left > 360) rung = 0; // time was added, so the bells may ring again
+  const second = Math.ceil(left);
+  if (second <= 30 && second !== ticked) sfx.tick(second);
+  ticked = second;
+}
 
 function callTime() {
   busy = true;
@@ -316,6 +339,7 @@ $('undo').onclick = () => run(async () => {
   const reply = await ask('undo', { count });
   if (here !== visit) return;
   state = reply.state;
+  sfx.rewind(state.takeBacks?.player);
   setClock(state.clock);
   selected = null;
   busy = false;
@@ -442,6 +466,8 @@ function findOpponent() {
   const until = Date.now() + WAIT * 1000;
   const tick = () => {
     const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    if (left <= 10 && left > 0 && left !== ticked) sfx.tick(left);
+    ticked = left;
     $('countdown').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     if (left === 0 && here === visit) seatBot('Nobody turned up, so the bot sat down.');
   };
@@ -570,7 +596,10 @@ board.onZoom = (nearest, farthest) => {
   if ($('zoom-out').disabled !== farthest) $('zoom-out').disabled = farthest;
 };
 toggle('pace', on => { board.speed = on ? 3 : 1; });
-toggle('mute', on => { sound.on = !on; });
+$('music').setAttribute('aria-pressed', sound.music);
+toggle('music', on => sound.set('music', on));
+$('mute').setAttribute('aria-pressed', !sound.on);
+toggle('mute', on => sound.set('on', !on));
 
 openMenu();
 if (Online.hasSeat) { // the page was reloaded in the middle of an online game

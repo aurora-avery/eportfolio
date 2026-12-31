@@ -2,11 +2,8 @@
 
 import time
 
-# Online matches: ten minutes each for the whole game.
-ONLINE = {"seconds": 10 * 60}
-
-# The Difficult bot plays to the usual tournament clock: 90 minutes for the
-# first 40 moves, then 30 minutes more, and 30 seconds added for every move.
+# Online matches and the Difficult bot use the usual tournament clock: 90 minutes
+# for the first 40 moves, then 30 minutes more, and 30 seconds added for every move.
 TOURNAMENT = {"seconds": 90 * 60, "per_move": 30, "bonus_after": 40, "bonus": 30 * 60}
 
 
