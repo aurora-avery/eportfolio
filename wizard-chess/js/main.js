@@ -80,20 +80,27 @@ async function run(task) {
 
 const myTurn = () => state && !busy && !state.over && state.turn === mySide;
 
+// Only the easy bot and the tutorial show where a piece can go.
+const showsMoves = () => mode === 'tutorial' || (mode === 'bot' && level === 'easy');
+
 function canChoose(name) {
-  return myTurn() && Boolean(state.legal[name] || (selected && state.legal[selected]?.includes(name)));
+  return myTurn() && Boolean(state.legal[name] || (showsMoves() && selected && state.legal[selected]?.includes(name)));
 }
 
 function select(name) {
   selected = name;
   const targets = name ? state.legal[name] : [], there = state ? readFen(state.fen) : {};
   board.mark('selected', name ? [name] : []);
+  board.targets = targets;
   const enPassant = t => name && /p/i.test(there[name]) && t[0] !== name[0];
-  board.mark('capture', targets.filter(t => there[t] || enPassant(t)));
-  board.mark('move', targets.filter(t => !there[t] && !enPassant(t)));
+  const shown = showsMoves() ? targets : [];
+  board.mark('capture', shown.filter(t => there[t] || enPassant(t)));
+  board.mark('move', shown.filter(t => !there[t] && !enPassant(t)));
   board.mark('hint');
-  if (name) say(`${NAMES[there[name].toLowerCase()]} on ${name} can move to ${targets.join(', ')}`);
+  if (name) say(`${NAMES[there[name].toLowerCase()]} on ${name} ${shown.length ? `can move to ${shown.join(', ')}` : 'selected'}`);
 }
+
+const REFUSED = 'That piece cannot move there. Your move.';
 
 async function choose(name) {
   wakeSound();
@@ -109,7 +116,12 @@ async function choose(name) {
     select(null);
     play(uci);
   } else {
+    const refused = selected && name !== selected && !state.legal[name];
     select(state.legal[name] && name !== selected ? name : null);
+    if (refused && !showsMoves()) {
+      $('status').textContent = REFUSED;
+      say($('status').textContent);
+    } else if ($('status').textContent === REFUSED) refresh();
   }
 }
 

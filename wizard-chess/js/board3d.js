@@ -32,6 +32,7 @@ export class Board3D {
     this.speed = 1;          // 1 = full battles; higher is quicker
     this.pieces = new Map(); // square name -> figure
     this.leftovers = [];
+    this.targets = [];
     this.stir = 1;
     this.tweens = new Set();
     this.side = 'w';
@@ -219,7 +220,10 @@ export class Board3D {
       }
     });
   }
-  clearMarks() { for (const kind of Object.keys(this.kinds)) if (kind !== 'cursor') this.mark(kind); }
+  clearMarks() {
+    this.targets = [];
+    for (const kind of Object.keys(this.kinds)) if (kind !== 'cursor') this.mark(kind);
+  }
 
   // ---------- pointing at squares ----------
 
@@ -235,8 +239,8 @@ export class Board3D {
         const file = Math.floor(hit.x + 4), rank = Math.floor(4 - hit.z);
         if (file >= 0 && file < 8 && rank >= 0 && rank < 8) floor = nameAt(file, rank);
       }
-      // Tall figures hide squares behind them, so a marked square wins.
-      if (floor && this.isMarked(floor)) return floor;
+      // Tall figures hide squares behind them, so a square the piece can go to wins.
+      if (floor && this.isTarget(floor)) return floor;
       const touched = ray.intersectObjects([...this.pieces.values()], true)[0];
       if (touched) {
         let o = touched.object;
@@ -279,11 +283,8 @@ export class Board3D {
     this.canvas.addEventListener('blur', () => this.mark('cursor'));
   }
 
-  isMarked(name) {
-    const p = point(name);
-    return ['move', 'capture'].some(kind => this.kinds[kind].some(m =>
-      m.visible && Math.abs(m.position.x - p.x) < 0.1 && Math.abs(m.position.z - p.z) < 0.1));
-  }
+  // `targets` holds where the selected piece may go, whether or not it is shown.
+  isTarget(name) { return this.targets.includes(name); }
 
   // ---------- camera ----------
 
