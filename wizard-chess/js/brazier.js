@@ -106,7 +106,7 @@ export class Brazier {
     this.group.scale.setScalar(0.88);
     this.group.position.set(x, FLOOR * 0.12, z); // keeps its foot on the floor
     for (const [geometry, material] of parts.solid) this.group.add(new THREE.Mesh(geometry, material));
-    this.lamp = new THREE.PointLight('#ffae70', 34, 12, 1.8);
+    this.lamp = new THREE.PointLight('#ffa65e', 46, 13, 1.7);
     this.lamp.position.y = 2.6;
     const halo = new THREE.Sprite(parts.halo);
     halo.position.y = FIRE + 0.6;
@@ -128,7 +128,7 @@ export class Brazier {
 
   update(now) {
     const t = now + this.phase * 7;
-    this.lamp.intensity = 33 + sin(t * 9) * 4 + sin(t * 23) * 4;
+    this.lamp.intensity = 46 + sin(t * 9) * 5 + sin(t * 23) * 4;
     this.licks.forEach(({ sprite, r, a, wide, tall }, i) => {
       const flicker = 0.84 + 0.13 * sin(t * (6 + i % 4) + i * 2.1) + 0.08 * sin(t * 17 + i * 5);
       sprite.position.set(sin(a) * r + 0.03 * sin(t * 5 + i), FIRE - 0.14, cos(a) * r);

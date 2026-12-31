@@ -1,15 +1,20 @@
-// The castle hall around the board: block walls with brick arches and sunlit
-// windows, a flagstone floor, and what has been left lying about in it.
+// The castle dungeon around the board: damp block walls under a ribbed vault,
+// barred arches, windows that look out into a dark lake, and what has been
+// left lying about.
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
+import { dotTexture } from './effects.js';
 import { grain, shapes } from './pieces.js';
 
 const { box, tube, ring, ball, spike, bone, place, flesh, turned, leg, helm, pauldron } = shapes;
 const { PI, sin, cos } = Math;
 export const FLOOR = -0.5;
-const HALF = 10.5, HIGH = 7.5; // from the middle of the board to each wall, and floor to rafters
+const HALF = 10.5, HIGH = 7.5; // from the middle of the board to each wall, and floor to vault
 
 // ---------- textures ----------
+
+// Twice as sharp on a computer as on a phone, which has less memory to spare.
+const SHARP = Math.min(screen.width, screen.height) < 700 ? 1024 : 2048;
 
 const canvasOf = size => {
   const canvas = document.createElement('canvas');
@@ -17,10 +22,11 @@ const canvasOf = size => {
   return canvas;
 };
 
-// Mottled grey that repeats without a seam: large stains down to fine grit.
-const weathered = (() => {
-  const size = 512, canvas = canvasOf(size), c = canvas.getContext('2d'), image = c.createImageData(size, size), sum = new Float32Array(size * size);
-  for (const [cells, weight] of [[8, 0.7], [24, 0.6], [64, 0.7], [170, 0.7], [512, 0.6]]) {
+// Rough values that repeat without a seam, from broad stains down to fine grit.
+const CLOUD = 512;
+function cloud(octaves) {
+  const size = CLOUD, sum = new Float32Array(size * size);
+  for (const [cells, weight] of octaves) {
     const grid = Float32Array.from({ length: cells * cells }, () => Math.random() - 0.5), ease = t => t * t * (3 - 2 * t);
     for (let y = 0; y < size; y++) {
       const v = y / size * cells, y0 = Math.floor(v), fy = ease(v - y0), top = y0 * cells, low = (y0 + 1) % cells * cells;
@@ -30,15 +36,17 @@ const weathered = (() => {
       }
     }
   }
-  sum.forEach((v, i) => { const g = 128 + v * 105; image.data.set([g, g, g, 255], i * 4); });
-  c.putImageData(image, 0, 0);
-  return canvas;
-})();
+  return sum;
+}
+const stains = cloud([[5, 1], [13, 0.6], [37, 0.35]]);
+const chips = cloud([[20, 0.6], [51, 0.7], [128, 0.6], [256, 0.5], [512, 0.4]]);
 
-// Rows of rough stones, as a picture and as a height map. It tiles.
-function masonry({ rows, wide, hue, sat, light, joint, wander, seed }) {
-  const size = 1024, face = canvasOf(size), relief = canvasOf(size);
-  const c = face.getContext('2d'), r = relief.getContext('2d');
+// Rows of rough stones: a picture, and a normal map that gives them relief. It
+// tiles. `moss` is how much grows in the damp places.
+function masonry({ rows, wide, hue, sat, light, joint, wander, seed, moss, sharp = SHARP }) {
+  const size = 1024, face = canvasOf(sharp), relief = canvasOf(sharp); // drawn as if 1024 wide
+  const [c, r] = [face, relief].map(canvas => canvas.getContext('2d', { willReadFrequently: true }));
+  for (const k of [c, r]) k.scale(sharp / size, sharp / size);
   let n = seed;
   const random = () => (n = (n * 16807) % 2147483647) / 2147483647;
   c.fillStyle = `hsl(${hue} ${sat}% ${light * 0.28}%)`;
@@ -61,7 +69,7 @@ function masonry({ rows, wide, hue, sat, light, joint, wander, seed }) {
         k.fillStyle = ink;
         k.fill();
         k.clip();
-        for (const [width, dark] of [[30, 0.1], [17, 0.14], [7, 0.22]]) { // edges worn round
+        for (const [width, dark] of k === c ? [[14, 0.12], [5, 0.2]] : [[40, 0.07], [30, 0.08], [21, 0.1], [14, 0.13], [8, 0.17], [4, 0.22]]) { // edges worn round
           k.lineWidth = width;
           k.strokeStyle = `rgb(0 0 0 / ${dark})`;
           k.stroke();
@@ -82,11 +90,38 @@ function masonry({ rows, wide, hue, sat, light, joint, wander, seed }) {
     }
     y += h;
   }
-  for (const [k, strength] of [[c, 0.85], [r, 0.6]]) { // weathering
-    k.globalCompositeOperation = 'overlay';
-    k.globalAlpha = strength;
-    for (const x of [0, size / 2]) for (const y of [0, size / 2]) k.drawImage(weathered, x, y);
+
+  // Now pixel by pixel: chips and stains, dirt in the hollows, moss where it is damp.
+  const image = c.getImageData(0, 0, sharp, sharp), raised = r.getImageData(0, 0, sharp, sharp), px = image.data;
+  const heights = new Float32Array(sharp * sharp), mask = CLOUD - 1;
+  for (let y = 0, i = 0; y < sharp; y++) {
+    for (let x = 0; x < sharp; x++, i++) {
+      // Two sizes of chip, so that neither pattern is seen to repeat.
+      const chip = chips[(y & mask) * CLOUD + (x & mask)] + chips[((y >> 2) & mask) * CLOUD + ((x >> 2) & mask)];
+      const stain = stains[((y * CLOUD / sharp) | 0) * CLOUD + ((x * CLOUD / sharp) | 0)];
+      const h = raised.data[i * 4] / 255;
+      heights[i] = h + chip * 0.09;
+      const shade = Math.max(0.12, (0.42 + h * 0.8) * (1 + chip * 0.55 + stain * 0.55));
+      const green = Math.max(0, Math.min(1, (stain * 1.5 + chip * 0.5 + 0.5 - h) * 2.2)) * moss;
+      for (let k = 0; k < 3; k++) {
+        const stone = px[i * 4 + k] * shade;
+        px[i * 4 + k] = stone + ([34, 46, 24][k] * (1 + chip * 0.8) - stone) * green;
+      }
+    }
   }
+  const slope = sharp / 1024 * 5, wrap = sharp - 1;
+  for (let y = 0, i = 0; y < sharp; y++) {
+    const up = ((y - 1) & wrap) * sharp, down = ((y + 1) & wrap) * sharp;
+    for (let x = 0; x < sharp; x++, i++) {
+      const nx = (heights[y * sharp + ((x - 1) & wrap)] - heights[y * sharp + ((x + 1) & wrap)]) * slope;
+      const ny = (heights[down + x] - heights[up + x]) * slope, long = 127 / Math.sqrt(nx * nx + ny * ny + 1);
+      raised.data[i * 4] = 128 + nx * long;
+      raised.data[i * 4 + 1] = 128 + ny * long;
+      raised.data[i * 4 + 2] = 128 + long;
+    }
+  }
+  c.putImageData(image, 0, 0);
+  r.putImageData(raised, 0, 0);
   return [face, relief].map((canvas, i) => {
     const texture = new THREE.CanvasTexture(canvas);
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
@@ -96,31 +131,43 @@ function masonry({ rows, wide, hue, sat, light, joint, wander, seed }) {
   });
 }
 
-function material(look, across, extra) {
-  const [map, bumpMap] = masonry(look);
-  for (const t of [map, bumpMap]) t.repeat.set(1 / across, 1 / across); // `across` units to one tile
-  return new THREE.MeshLambertMaterial({ map, bumpMap, bumpScale: 5, ...extra });
+// `across` is how many units one tile covers. Wet stone shines, the rest is dull.
+function material(look, across, wet) {
+  const [map, normalMap] = masonry(look);
+  for (const t of [map, normalMap]) t.repeat.set(1 / across, 1 / across);
+  return wet ? new THREE.MeshStandardMaterial({ map, normalMap, roughness: 0.5 }) : new THREE.MeshLambertMaterial({ map, normalMap });
 }
 
-// Daylight through a leaded window: bright panes, soft at the edges.
-function daylight() {
-  const canvas = canvasOf(128), c = canvas.getContext('2d');
-  c.filter = 'blur(3px)'; // where a browser lacks this, the edges are only sharper
-  c.fillStyle = '#fff';
-  for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) c.fillRect(16 + i * 50, 12 + j * 36, 44, 30);
-  return new THREE.CanvasTexture(canvas);
-}
-function beam() { // strong at the window, gone by the floor
-  const canvas = canvasOf(64), c = canvas.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 64);
-  g.addColorStop(0, 'rgb(255 255 255 / 0.9)');
-  g.addColorStop(1, 'rgb(255 255 255 / 0)');
-  c.fillStyle = g;
-  c.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(canvas);
+// A leaded window with the lake behind it: murky green, a little lighter above.
+function lakeWindow() {
+  const w = 256, h = 448, canvas = canvasOf(w), c = canvas.getContext('2d');
+  canvas.height = h;
+  const water = c.createLinearGradient(0, 0, 0, h);
+  water.addColorStop(0, '#2c5a50');
+  water.addColorStop(0.5, '#123530');
+  water.addColorStop(1, '#05100f');
+  c.fillStyle = water;
+  c.fillRect(0, 0, w, h);
+  c.lineWidth = 5;
+  const step = 43;
+  for (let y = -1; y < h / step + 1; y++) for (let x = -1; x < w / step + 1; x++) {
+    const cx = (x + (y % 2 ? 0.5 : 0)) * step, cy = y * step * 0.8, v = Math.random();
+    c.beginPath();
+    for (const [dx, dy] of [[0, -0.8], [0.5, 0], [0, 0.8], [-0.5, 0]]) c.lineTo(cx + dx * step, cy + dy * step);
+    c.closePath();
+    c.fillStyle = v < 0.5 ? `rgb(0 0 0 / ${v * 0.6})` : `rgb(130 210 180 / ${(v - 0.5) * 0.22})`;
+    c.fill();
+    c.strokeStyle = '#030605';
+    c.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 // ---------- one wall, facing +z, its foot at y = 0 ----------
 
+const RIB = 5.55, CAPITAL = 4.7; // where the vault's ribs stand, and how high they start
 const ARCH = 2.6, SPRING = 1.4; // the archway: half its width, and where the curve begins
 const WINDOWS = [-6.9, 6.9], SILL = 1.35;
 
@@ -159,7 +206,22 @@ function wall() {
     for (const side of [-1, 1]) for (let i = 0; i < 4; i++) dressed.push(box(0.25 + (i % 2) * 0.09, 0.31, 0.22, x + side * 0.68, SILL + 0.17 + i * 0.335, 0));
   }
   const bricks = [...archBricks(0, ARCH + 0.13, SPRING, 34, 0.26, -0.18, 0.5), ...archBricks(0, ARCH + 0.4, SPRING, 38, 0.26, -0.08, 0.5), ...archBricks(0, ARCH + 0.67, SPRING, 42, 0.26, 0.02, 0.5)];
-  return { blocks, dressed, bricks };
+  // Slim shafts between the arch and the windows, which carry the vault.
+  for (const x of [-RIB, RIB]) {
+    dressed.push(box(0.95, 0.5, 0.8, x, 0.55, 0.3), box(0.8, 0.12, 0.7, x, 0.86, 0.3), box(0.85, 0.16, 0.75, x, CAPITAL, 0.3), box(0.7, 0.14, 0.6, x, CAPITAL - 0.15, 0.3));
+    for (const [dx, z, r] of [[0, 0.38, 0.17], [-0.24, 0.22, 0.11], [0.24, 0.22, 0.11]]) dressed.push(tube(r, r, CAPITAL - 1.1, x + dx, (CAPITAL + 0.7) / 2, z), ring(r + 0.02, 0.035, x + dx, 2.4, z, PI / 2));
+  }
+  // An iron gate closes the arch.
+  const bars = [];
+  for (let x = -ARCH + 0.32; x < ARCH; x += 0.42) {
+    const top = SPRING + Math.sqrt(ARCH * ARCH - x * x);
+    bars.push(tube(0.04, 0.04, top - 0.12, x, top / 2 + 0.06, -0.75), spike(0.06, 0.18, x, 0.1, -0.75, PI));
+  }
+  for (const y of [0.55, 1.4, 2.25, 3.1]) {
+    const half = y < SPRING ? ARCH : Math.sqrt(ARCH * ARCH - (y - SPRING) ** 2);
+    bars.push(box(half * 2, 0.07, 0.05, 0, y, -0.72));
+  }
+  return { blocks, dressed, bricks, bars };
 }
 
 // Round columns in the corners, where the arches of the hall would meet.
@@ -192,9 +254,24 @@ const globe = (x, z, y = 0.33) => ({
     ...[0, 1, 2].map(i => bone([x, y + 0.6, z], [x + sin(i * 2.1) * 0.36, y, z + cos(i * 2.1) * 0.36], 0.028, 0.02))],
 });
 
+// A few half-burnt candles standing together, their wax and their flames.
+function candles(x, z, y = 0.33) {
+  const wax = [], flame = [];
+  [[0, 0, 0.42], [0.17, 0.08, 0.27], [-0.15, 0.1, 0.33], [0.05, 0.2, 0.17], [-0.06, -0.14, 0.22]].forEach(([dx, dz, tall]) => {
+    wax.push(tube(0.05, 0.058, tall, x + dx, y + tall / 2, z + dz), tube(0.08, 0.1, 0.025, x + dx, y + 0.012, z + dz));
+    flame.push(place(new THREE.SphereGeometry(0.026, 6, 5).scale(1, 2.3, 1), x + dx, y + tall + 0.065, z + dz));
+  });
+  return { wax, flame };
+}
+
 // Four different arrangements, one for each wall.
 function furniture(which) {
-  const iron = [], wood = [], gilt = [];
+  const iron = [], wood = [], gilt = [], wax = [], flame = [], lit = [[-3.35, 0.95], [3.35, 0.95], [which % 2 ? -7.9 : 7.7, 1.0]];
+  for (const [x, z] of lit) {
+    const some = candles(x, z);
+    wax.push(...some.wax);
+    flame.push(...some.flame);
+  }
   const suit = (x, turn) => {
     wood.push(box(0.95, 0.16, 0.8, x, 0.41, 0.72), box(0.82, 0.08, 0.68, x, 0.53, 0.72));
     iron.push(...suitOfArmour().map(g => place(g, x, 0.57, 0.72, 0, turn)));
@@ -220,16 +297,16 @@ function furniture(which) {
     gilt.push(...frame(4.3, 0.65, 1.4, 2.1, -0.08), ...frame(-4.4, 0.65, 1.2, 1.7, 0.1));
     wood.push(...frame(5.1, 1.0, 0.9, 1.2, -0.25));
   }
-  return { iron, wood, gilt };
+  return { lit, parts: { iron, wood, gilt, wax, flame } };
 }
 
 // ---------- putting it together ----------
 
 const PALETTE = {
-  blocks: { rows: 7, wide: 4.5, hue: 62, sat: 9, light: 44, joint: 9, wander: 15, seed: 5 },
-  dressed: { rows: 3, wide: 2, hue: 50, sat: 12, light: 56, joint: 6, wander: 5, seed: 23 },
-  carved: { rows: 1, wide: 1, hue: 48, sat: 13, light: 60, joint: 0, wander: 0, seed: 7 },
-  flags: { rows: 4, wide: 3, hue: 48, sat: 14, light: 35, joint: 6, wander: 5, seed: 41 },
+  blocks: { rows: 7, wide: 4.5, hue: 95, sat: 6, light: 33, joint: 9, wander: 15, seed: 5, moss: 0.75 },
+  dressed: { rows: 3, wide: 2, hue: 80, sat: 6, light: 42, joint: 6, wander: 5, seed: 23, moss: 0.45, sharp: 1024 },
+  carved: { rows: 1, wide: 1, hue: 60, sat: 8, light: 56, joint: 0, wander: 0, seed: 7, moss: 0.25, sharp: 1024 },
+  flags: { rows: 4, wide: 3, hue: 110, sat: 5, light: 27, joint: 6, wander: 5, seed: 41, moss: 0.35 },
 };
 
 export class Chamber {
@@ -238,47 +315,49 @@ export class Chamber {
     this.group.position.y = FLOOR;
     const stuff = {
       blocks: material(PALETTE.blocks, 4.4), dressed: material(PALETTE.dressed, 2.6),
-      bricks: null, iron: new THREE.MeshStandardMaterial({ color: '#6f7a86', roughness: 0.38, metalness: 0.3 }),
+      bricks: null, bars: new THREE.MeshStandardMaterial({ color: '#23211f', roughness: 0.55, metalness: 0.4 }),
+      wax: new THREE.MeshStandardMaterial({ color: '#d9c9a0', emissive: '#8a4a14', emissiveIntensity: 0.55, roughness: 0.6 }),
+      flame: new THREE.MeshBasicMaterial({ color: '#ffb84a', fog: false }),
+      iron: new THREE.MeshStandardMaterial({ color: '#6f7a86', roughness: 0.38, metalness: 0.3 }),
       wood: new THREE.MeshStandardMaterial({ color: '#5c4a33', roughness: 0.75 }),
       gilt: new THREE.MeshStandardMaterial({ color: '#b08a45', roughness: 0.5, metalness: 0.35 }),
     };
     stuff.bricks = stuff.dressed.clone();
-    stuff.bricks.color.set('#b08066');
-    this.stone = material(PALETTE.carved, 3.4, { bumpScale: 1.5 }); // for the torches, lifted a little where their own fire cannot reach
+    stuff.bricks.color.set('#a8846e');
+    this.stone = material(PALETTE.carved, 3.4); // for the torches, lifted a little where their own fire cannot reach
     Object.assign(this.stone, { emissiveMap: this.stone.map, emissiveIntensity: 0.16 });
     this.stone.emissive.set('#fff0dc');
 
-    const flags = material(PALETTE.flags, 9);
+    const flags = material(PALETTE.flags, 9, true);
     const floor = new THREE.Mesh(grain(new THREE.PlaneGeometry(HALF * 2 + 9, HALF * 2 + 9).rotateX(-PI / 2)), flags);
     floor.receiveShadow = true;
     this.group.add(floor);
 
     const mesh = (list, name) => new THREE.Mesh(mergeGeometries(list.map(grain)), stuff[name]);
     const fabric = Object.entries(wall()).map(([name, list]) => [mergeGeometries(list.map(grain)), stuff[name]]);
-    const pane = new THREE.MeshBasicMaterial({ color: '#fff3d6', fog: false });
-    const additive = (map, opacity) => new THREE.MeshBasicMaterial({ map, color: '#ffe9bd', opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-    const patch = additive(daylight(), 0.5), shaft = additive(beam(), 0.13);
+    const pane = new THREE.MeshBasicMaterial({ map: lakeWindow(), fog: false });
+    const glow = (color, opacity) => new THREE.SpriteMaterial({ map: dotTexture, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const candleGlow = glow('#ff9a3c', 0.55), lakeGlow = glow('#3f9c86', 0.16), farGlow = glow('#3f9c86', 0.2);
+    const shine = (material, size, ...at) => {
+      const sprite = new THREE.Sprite(material);
+      sprite.scale.setScalar(size);
+      sprite.position.set(...at);
+      return sprite;
+    };
 
     this.walls = [0, 1, 2, 3].map(i => {
       const side = new THREE.Group(), turn = i * PI / 2;
       side.rotation.y = turn;
       side.position.set(-sin(turn) * HALF, 0, -cos(turn) * HALF);
       fabric.forEach(([geometry, stone]) => side.add(new THREE.Mesh(geometry, stone)));
-      for (const [name, list] of Object.entries(furniture(i))) if (list.length) side.add(mesh(list, name));
+      const { lit, parts } = furniture(i);
+      for (const [name, list] of Object.entries(parts)) if (list.length) side.add(mesh(list, name));
+      for (const [x, z] of lit) side.add(shine(candleGlow, 1.9, x, 0.75, z));
+      side.add(shine(farGlow, 5, 0, 1.8, -3.4)); // something is alight down the passage
       for (const x of WINDOWS) {
-        const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2), pane);
-        glass.position.set(x, SILL + 0.95, -0.7);
-        side.add(glass);
-        if (i % 2) continue; // the sun is on one side of the castle only
-        const lit = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.6), patch);
-        lit.rotation.set(-PI / 2, 0, 0.16);
-        lit.position.set(x + 0.5, 0.012, 3.5);
-        // The slanting light between the window and its patch on the floor.
-        const from = [SILL + 1.9, 0], to = [0, 4.6], length = Math.hypot(from[0], to[1]);
-        const ray = new THREE.Mesh(new THREE.PlaneGeometry(1.15, length), shaft);
-        ray.position.set(x + 0.25, from[0] / 2, to[1] / 2);
-        ray.rotation.x = -Math.atan2(to[1], from[0]);
-        side.add(lit, ray);
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.1), pane);
+        glass.position.set(x, SILL + 0.97, -0.45);
+        side.add(glass, shine(lakeGlow, 3, x, SILL + 1, 0.1));
       }
       this.group.add(side);
       return side;
@@ -292,10 +371,14 @@ export class Chamber {
       return post;
     });
 
-    // Rafters and boards overhead, for anyone who looks up from low down.
-    const roof = [box(HALF * 2 + 2, 0.12, HALF * 2 + 2, 0, HIGH + 0.4, 0)];
-    for (let i = -4; i <= 4; i++) roof.push(box(0.34, 0.5, HALF * 2 + 2, i * 2.4, HIGH + 0.1, 0));
-    this.roof = mesh(roof, 'wood');
+    // The vault: stone ribs from shaft to shaft, for anyone who looks up from low down.
+    const vault = [box(HALF * 2 + 2, 0.2, HALF * 2 + 2, 0, HIGH + 0.6, 0)];
+    for (const x of [-RIB, RIB]) for (const turn of [0, PI / 2]) for (let i = 0; i < 26; i++) {
+      const at = k => [-cos(k / 26 * PI) * (HALF - 0.3), CAPITAL + sin(k / 26 * PI) ** 0.8 * (HIGH + 0.4 - CAPITAL)];
+      const [z0, y0] = at(i), [z1, y1] = at(i + 1);
+      vault.push(place(box(0.5, 0.42, Math.hypot(z1 - z0, y1 - y0) + 0.06, x, (y0 + y1) / 2, (z0 + z1) / 2, Math.atan2(y0 - y1, z1 - z0)), 0, 0, 0, 0, turn));
+    }
+    this.roof = mesh(vault, 'dressed');
     this.group.add(this.roof);
   }
 

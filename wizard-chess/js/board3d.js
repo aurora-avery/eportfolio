@@ -53,8 +53,8 @@ export class Board3D {
     host.append(this.canvas);
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#0e0c0a');
-    this.scene.fog = new THREE.Fog('#0e0c0a', 13, 34);
+    this.scene.background = new THREE.Color('#050908');
+    this.scene.fog = new THREE.Fog('#050908', 13, 34);
     this.root = new THREE.Group();
     this.scene.add(this.root);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
@@ -82,8 +82,8 @@ export class Board3D {
 
   buildChamber() {
     const s = this.scene;
-    s.add(new THREE.HemisphereLight('#b4bcc4', '#4a4136', 1.35));
-    const moon = new THREE.DirectionalLight('#f4ecdc', 2.3); // daylight from the high windows
+    s.add(new THREE.HemisphereLight('#9fb4b0', '#2e3029', 1.25));
+    const moon = new THREE.DirectionalLight('#dfe9e4', 1.9); // a cold light from somewhere above the board
     moon.position.set(-5, 12, 4);
     moon.castShadow = true;
     moon.shadow.mapSize.set(2048, 2048);
