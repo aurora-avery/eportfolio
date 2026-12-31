@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wizard's Chess</title>
+<meta name="claude:search" content="A 3D chess game in a torchlit stone chamber, where carved statues march across the board and smash each other when they capture. Play a bot at easy, medium or hard, look for an online opponent, or learn how each piece moves in a step by step tutorial. A fan-made battle chess game with a Python rules engine.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3D battle chess with stone armies: play online, play a bot, or learn the pieces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap">
+<link rel="icon" type="image/x-icon" href="../images/favicon.ico?v=2">
+<!-- Shared by every page of the site: header, and the light and animation switches -->
+<link rel="stylesheet" href="../css/theme.css">
+<script src="../js/theme.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/footer.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/motion.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<site-header></site-header>
+<main>
+  <aside id="panel">
+
+    <section id="menu">
+      <h1>Wizard’s Chess</h1>
+      <p class="lead">Command an army of living stone. They take captures personally.</p>
+
+      <h2>Play online</h2>
+      <button id="find" class="main">Find an opponent</button>
+      <p class="note">If nobody turns up within five minutes, the medium bot takes the seat.</p>
+
+      <h2>Play a bot</h2>
+      <fieldset id="side" class="choice"><legend>Your army</legend>
+        <label><input type="radio" name="side" value="w" checked><span>Light, moves first</span></label>
+        <label><input type="radio" name="side" value="b"><span>Dark</span></label>
+      </fieldset>
+      <div class="row" id="levels">
+        <button data-level="easy">Easy</button>
+        <button data-level="medium">Medium</button>
+        <button data-level="hard">Difficult</button>
+      </div>
+
+      <h2>Learn the pieces</h2>
+      <div class="lessons" id="lessons"></div>
+      <p class="fine">A fan-made project, not connected with the makers of Harry Potter.</p>
+    </section>
+
+    <section id="search" hidden>
+      <h2 class="big">Looking for an opponent</h2>
+      <p id="countdown" role="timer">5:00</p>
+      <p id="search-note"></p>
+      <button id="bot-now" class="main">Play the medium bot now</button>
+      <button id="cancel">Stop looking</button>
+    </section>
+
+    <section id="game" hidden>
+      <h2 class="big" id="opponent"></h2>
+      <p id="status"></p>
+      <p id="taken" aria-label="Captured pieces"></p>
+      <ol id="moves" aria-label="Moves"></ol>
+      <div class="row">
+        <button id="hint">Hint</button>
+        <button id="undo">Take back</button>
+        <button id="resign">Resign</button>
+      </div>
+      <button id="again" class="main" hidden>Play again</button>
+      <button id="leave" hidden>Main menu</button>
+    </section>
+
+    <section id="tutorial" hidden>
+      <h2 class="big" id="lesson-name"></h2>
+      <ul id="rules"></ul>
+      <p id="tip"></p>
+      <div id="steps" aria-hidden="true"></div>
+      <p id="task" role="status"></p>
+      <button id="next" class="main">Next</button>
+      <div class="row">
+        <button id="reset">Start over</button>
+        <button id="free">Free practice</button>
+      </div>
+      <div class="lessons" id="lessons-again"></div>
+      <button id="lesson-leave">Main menu</button>
+    </section>
+  </aside>
+
+  <div id="stage">
+    <div id="tools">
+      <button id="view" aria-pressed="false">View from above</button>
+      <button id="pace" aria-pressed="false">Quick battles</button>
+      <button id="mute" aria-pressed="false">Mute</button>
+    </div>
+    <p id="loading" role="status"></p>
+  </div>
+</main>
+
+<dialog id="promotion" aria-labelledby="promotion-title">
+  <h2 id="promotion-title">Your pawn becomes a</h2>
+  <div class="row">
+    <button value="q">Queen</button><button value="r">Rook</button>
+    <button value="b">Bishop</button><button value="n">Knight</button>
+  </div>
+</dialog>
+<p id="live" class="unseen" aria-live="polite"></p>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

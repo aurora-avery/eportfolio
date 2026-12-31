@@ -24,6 +24,7 @@ window.SITE_HEADER = `
         <a href="menu/">Restaurant Menu</a>
         <a href="menu/reports/">Restaurant Menu Reports</a>
         <a href="budget.html">Budget Tracker</a>
+        <a href="wizard-chess/">Wizard's Chess</a>
       </div>
     </li>
 

@@ -1,0 +1,17 @@
+# Lets Render.com run the Wizard's Chess match server (wizard-chess/server/app.py).
+# Everything else on this site is served by GitHub Pages and does not need it.
+# In Render: New > Blueprint, then pick this repository.
+services:
+  - type: web
+    name: aurora-wizard-chess
+    runtime: python
+    plan: free
+    rootDir: wizard-chess
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT --ws-max-size 1000
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: ALLOWED_ORIGINS # only these web pages may use the server
+        value: https://aurora-avery.github.io
