@@ -161,6 +161,14 @@ const walk = {
 // ---------- fighting ----------
 // Each attack breaks `victim` by calling hit() exactly once.
 
+// The queen's two slashes: she leans in and cuts down at pawns, and swings
+// level at anyone taller. `meets` is how far round she is when the blade
+// reaches the victim, `height` is where it lands and `slope` how steeply.
+const SLASH = {
+  low: { pose: { 'body.x': 0.3, armR: -0.5, 'armR.z': 0, weapon: 1 }, meets: 0.96, height: 0.59, slope: 0.9 },
+  level: { pose: { 'body.x': 0.1, armR: -0.35, 'armR.z': -0.9, weapon: 1.1 }, meets: 0.82, height: 0.93, slope: 0.5 },
+};
+
 const BLOW = {
   async p(stage, piece, victim, hit) {
     sfx.swish();
@@ -231,18 +239,19 @@ const BLOW = {
   },
 
   async q(stage, piece, victim, hit, dir) {
-    const { body } = piece.userData.parts;
-    await pose(stage, piece, 240, { armR: -1.55, 'armR.z': -0.9, weapon: 1.5, armL: -0.7, 'armL.z': 0.9 });
+    const { body } = piece.userData.parts, swing = victim.userData.kind === 'p' ? SLASH.low : SLASH.level;
+    await pose(stage, piece, 260, { ...swing.pose, armL: -0.7, 'armL.z': 0.9 });
     sfx.swish();
     let cut = null;
-    await stage.tween(430, t => {
-      body.rotation.y = -t * PI * 2;
-      if (t > 0.72 && !cut) { // the blade comes round and passes through
+    await stage.tween(470, t => {
+      const turned = t * 1.2; // once round, and on through the stone
+      body.rotation.y = -turned * PI * 2;
+      if (turned >= swing.meets && !cut) {
         sfx.clang();
-        cut = sliceInTwo(stage, victim, dir);
+        cut = sliceInTwo(stage, victim, dir, swing);
       }
     }, ease.inOut);
-    body.rotation.y = 0;
+    body.rotation.y += PI * 2;
     await cut;
     hit({ push: 0.7, up: 1.5, spread: 1.3, height: 0.8, count: 48 });
     await stage.wait(140);
@@ -268,11 +277,10 @@ function recoil(stage, victim) {
 
 // Show the figure twice, each copy hiding one side of a slanted cut. Sliding
 // the upper copy along the cut keeps the two faces together.
-async function sliceInTwo(stage, victim, dir) {
-  const middle = HEIGHT[victim.userData.kind] * 0.52;
+async function sliceInTwo(stage, victim, dir, { height, slope: steep }) {
   // The cut slopes down and away from the queen, so the top slides off backwards.
-  const normal = new THREE.Vector3(0, 1, 0).addScaledVector(dir, 0.5).normalize();
-  const point = victim.position.clone().setY(middle);
+  const normal = new THREE.Vector3(0, 1, 0).addScaledVector(dir, steep).normalize();
+  const point = victim.position.clone().setY(height);
   const materials = [];
   const half = facing => {
     const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal.clone().multiplyScalar(facing), point);
