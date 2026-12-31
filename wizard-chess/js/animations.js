@@ -276,7 +276,10 @@ async function sliceInTwo(stage, victim, dir) {
   const materials = [];
   const half = facing => {
     const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal.clone().multiplyScalar(facing), point);
+    const { userData } = victim; // three.js would write all of this out as text, whole figures and all
+    victim.userData = {};
     const copy = victim.clone();
+    victim.userData = userData;
     copy.traverse(o => {
       if (!o.isMesh) return;
       o.material = o.material.clone();

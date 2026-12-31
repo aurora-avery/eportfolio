@@ -13,6 +13,11 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // ---------- sheets ----------
 
 let detail = 1; // 1 up close; less for a suit seen from across the room
+export function drawn(howFine, make) { // make something with more or less detail
+  detail = howFine;
+  make();
+  detail = 1;
+}
 const some = (n, least) => Math.max(least, Math.round(n * detail));
 
 // f(u, v) gives a point, shade(u, v) how light it is, uv(u, v) where the engraving lies.
@@ -47,7 +52,7 @@ export function plain(g, shade = 1) {
 export const at = (g, x, y, z, rx = 0, ry = 0, rz = 0) => g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z));
 export const ball = (r, x, y, z, w = 10, h = 7) => at(plain(new THREE.SphereGeometry(r, some(w, 5), some(h, 3))), x, y, z);
 export const lathe = (pairs, n = 24) => plain(new THREE.LatheGeometry(pairs.map(([r, y]) => new THREE.Vector2(r, y)), some(n, 8)));
-const between = (a, b, r1, r2 = r1, n = 10) => {
+export const between = (a, b, r1, r2 = r1, n = 10) => {
   const g = plain(new THREE.CylinderGeometry(r2, r1, a.distanceTo(b), some(n, 5), 1, detail < 1));
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()));
   return at(g, ...a.clone().add(b).multiplyScalar(0.5).toArray());
@@ -95,12 +100,12 @@ const lames = (rings, count, opts = {}) => {
 
 // Engraved borders. Along the plate from side to side, or up and down it.
 const TILE = 0.17;
-const hem = (rings, y, high, { arc = [-PI, PI], out = 0.003, ridge = 0, edge = () => 0, n = 36 } = {}) => {
+export const hem = (rings, y, high, { arc = [-PI, PI], out = 0.003, ridge = 0, edge = () => 0, n = 36 } = {}) => {
   const long = Math.round(section(rings, y)[0] * abs(arc[1] - arc[0]) / TILE) || 1;
   return sheet((u, v) => { const a = arc[0] + (arc[1] - arc[0]) * u; return on(rings, a, y + edge(a) - high * (v - 0.5), out + 0.004 * sin(v * PI), ridge); },
     n, 3, () => 1, (u, v) => [u * long, v]);
 };
-const stripe = (rings, angle, wide, from, to, { out = 0.003, ridge = 0, lean = 0 } = {}) => {
+export const stripe = (rings, angle, wide, from, to, { out = 0.003, ridge = 0, lean = 0 } = {}) => {
   const long = Math.round(abs(from - to) / TILE) || 1;
   return sheet((u, v) => {
     const y = from + (to - from) * u, w = wide / section(rings, y)[0];
@@ -110,7 +115,7 @@ const stripe = (rings, angle, wide, from, to, { out = 0.003, ridge = 0, lean = 0
 
 // Limbs are made hanging straight down from 0 to -length, then swung into place.
 // `front` is roughly where the limb's front should face.
-function swing(parts, a, b, front) {
+export function swing(parts, a, b, front) {
   const y = a.clone().sub(b).normalize(), x = y.clone().cross(front).normalize(), z = x.clone().cross(y);
   const m = new THREE.Matrix4().makeBasis(x, y, z).setPosition(a);
   parts.forEach(g => g.applyMatrix4(m));
@@ -126,28 +131,30 @@ const fan = (r, side, x, y, z) => at(sheet((u, v) => {
 // ---------- the parts ----------
 
 function leg(s, add) {
-  const hip = V(s * 0.095, 0.93, 0), knee = V(s * 0.13, 0.52, 0.03), ankle = V(s * 0.145, 0.1, -0.015), ahead = V(s * 0.3, 0, 1);
-  const thigh = hip.distanceTo(knee), shin = knee.distanceTo(ankle);
+  const hip = V(s * 0.095, 0.93, 0), knee = V(s * 0.13, 0.52, 0.03), ankle = V(s * 0.145, 0.1, -0.015);
   add('mail', between(hip, knee, 0.07, 0.05), between(knee, ankle, 0.046, 0.034));
-
-  const cuisse = [[0, 0.088, 0.094, 0.085], [-0.16, 0.09, 0.098, 0.086], [-0.29, 0.074, 0.084, 0.07], [-thigh, 0.06, 0.066, 0.056]];
+  legPlates(s, hip, knee, ankle, V(s * 0.3, 0, 1), s * 0.3, add);
+}
+export function legPlates(s, hip, knee, ankle, ahead, turn, add) {
+  const thigh = hip.distanceTo(knee), shin = knee.distanceTo(ankle), f = shin / 0.42;
+  const cuisse = [[0, 0.088, 0.094, 0.085], [-0.39 * thigh, 0.09, 0.098, 0.086], [-0.71 * thigh, 0.074, 0.084, 0.07], [-thigh, 0.06, 0.066, 0.056]];
   add('steel', ...swing([plate(cuisse, { to: -thigh + 0.07, ridge: 0.008 })], hip, knee, ahead));
   add('etched', ...swing([hem(cuisse, -thigh + 0.084, 0.022, { ridge: 0.008 })], hip, knee, ahead));
 
-  const greave = [[0, 0.056, 0.06, 0.05], [-0.1, 0.06, 0.058, 0.07], [-0.2, 0.054, 0.052, 0.064], [-0.33, 0.04, 0.044, 0.042], [-shin, 0.046, 0.052, 0.046]];
+  const greave = [[0, 0.056, 0.06, 0.05], [-0.1 * f, 0.06, 0.058, 0.07], [-0.2 * f, 0.054, 0.052, 0.064], [-0.33 * f, 0.04, 0.044, 0.042], [-shin, 0.046, 0.052, 0.046]];
   add('steel', ...swing([plate(greave, { from: -0.05, ridge: 0.012, m: 14 })], knee, ankle, ahead));
   add('etched', ...swing([hem(greave, -0.075, 0.03, { ridge: 0.012 })], knee, ankle, ahead));
 
   // The knee: a domed cap with a fan on its outer side, on narrow plates that let it bend.
   const cop = [[0.075, 0.056, 0.064, 0.05], [0.03, 0.068, 0.088, 0.056], [0, 0.071, 0.098, 0.058], [-0.03, 0.068, 0.088, 0.056], [-0.075, 0.054, 0.06, 0.05]];
-  const low = V(knee.x, knee.y - 1, knee.z - 0.04);
+  const low = knee.clone().add(ankle).sub(hip);
   add('steel', ...swing([plate(cop, { arc: [-2, 2], ridge: 0.014, from: 0.045, to: -0.045 }), ...lames(cop, 2, { arc: [-1.9, 1.9], from: 0.095, to: 0.035, out: 0.003 }), ...lames(cop, 2, { arc: [-1.9, 1.9], from: -0.035, to: -0.09, out: -0.001 }),
     fan(0.062, s, s * 0.072, 0, 0.012)], knee, low, ahead));
   add('etched', ...swing([hem(cop, 0.044, 0.018, { arc: [-1.9, 1.9], out: 0.004, ridge: 0.012 }), hem(cop, -0.044, 0.018, { arc: [-1.9, 1.9], out: 0.004, ridge: 0.012 })], knee, low, ahead));
   add('brass', ...swing([ball(0.011, s * 0.086, 0, 0.012)], knee, low, ahead));
 
   // The shoe: eight plates down to a rounded toe, and a cup round the heel.
-  const turn = s * 0.3, shoe = [];
+  const shoe = [];
   const across = (k, a, lift) => { // k: 0 at the ankle, 1 at the toe
     const w = (0.043 + 0.012 * sin(PI * min(1, k * 1.25))) * (k > 0.8 ? Math.sqrt(max(0, 1 - ((k - 0.8) / 0.2) ** 2)) * 0.8 + 0.2 * (1 - (k - 0.8) / 0.2) : 1);
     const h = 0.03 + 0.075 * (1 - k) ** 1.6;
@@ -158,13 +165,13 @@ function leg(s, add) {
     shoe.push(sheet((u, v) => across(a + (b - a) * min(1, v), max(0.0001, u * PI * 0.9999), 0.0045 * (i < 7 ? v : 1 - v) + (v === 1 && i < 7 ? 0.002 : 0)), 20, 4, (u, v) => 0.6 + 0.5 * v));
   }
   shoe.push(plate([[0.115, 0.043, 0.02, 0.05], [0.05, 0.046, 0.02, 0.06], [0, 0.043, 0.02, 0.056]], { arc: [1.2, 2 * PI - 1.2], n: 20, m: 4, lip: 0.003 }));
-  add('steel', ...shoe.map(g => at(g, ankle.x, 0, ankle.z + 0.02, 0, turn)));
+  add('steel', ...shoe.map(g => at(g, ankle.x, ankle.y - 0.1, ankle.z + 0.02, 0, turn)));
 }
 
 const BODY = [[1.45, 0.075, 0.07, 0.07], [1.4, 0.13, 0.1, 0.098], [1.31, 0.17, 0.142, 0.125], [1.2, 0.176, 0.168, 0.128], [1.1, 0.155, 0.156, 0.112], [1.03, 0.137, 0.126, 0.102], [0.985, 0.146, 0.13, 0.11]];
 const HIPS = [[1.02, 0.14, 0.128, 0.108], [0.96, 0.17, 0.145, 0.135], [0.86, 0.205, 0.172, 0.165], [0.7, 0.215, 0.185, 0.175]];
 
-function trunk(add) {
+export function cuirass(add) {
   add('steel', plate(BODY, { from: 1.43, n: 72, m: 18, ridge: 0.016, dent: (a, t) => abs(a) < 1.2 ? 0.0025 * abs(cos(a * 7)) * t : 0 }),
     // A second plate rising to a point over the belly.
     plate(BODY, { from: 1.1, to: 0.995, arc: [-1.5, 1.5], out: 0.007, ridge: 0.016, top: a => 0.11 * max(0, 1 - abs(a) / 0.75) ** 1.4 - 0.02, n: 48 }));
@@ -172,14 +179,21 @@ function trunk(add) {
     ...[-1, 1].flatMap(s => [stripe(BODY, s * 0.72, 0.036, 1.385, 1.02, { lean: 0.35, out: 0.008 })]),
     hem(BODY, 1.402, 0.032, { out: 0.006 }));
 
+  for (let i = -5; i <= 5; i++) if (i) add('brass', ball(0.0055, ...on(BODY, i * 0.27, 1.028, 0.012), 6, 4));
+}
+
+function throat(add) {
   const throat = [[1.56, 0.074, 0.08, 0.074], [1.5, 0.076, 0.082, 0.078], [1.45, 0.1, 0.1, 0.095], [1.405, 0.15, 0.128, 0.118]];
   add('steel', ...lames(throat, 3, { out: 0.006, grow: 0.002, to: 1.412 }));
   add('etched', hem(throat, 1.413, 0.026, { out: 0.017 }));
 
+}
+
+export function hips(add, thighs = true) {
   // Hoops round the hips, then a skirt of chain mail, and a layered plate over each thigh.
   add('steel', ...lames(HIPS, 3, { from: 1.012, to: 0.9, out: 0.006, grow: 0.002, foot: a => -0.012 * max(0, cos(a)) }));
   add('mail', sheet((u, v) => { const a = u * 2 * PI; return on(HIPS, a, 0.93 - v * 0.2, -0.012 + 0.006 * v * cos(a * 11)); }, 72, 6));
-  for (const s of [-1, 1]) {
+  for (const s of thighs ? [-1, 1] : []) {
     const arc = s > 0 ? [0.12, 1.75] : [-1.75, -0.12], shape = a => -0.045 * sin(PI * (abs(a) - 0.12) / 1.63) + 0.012;
     add('steel', ...lames(HIPS, 5, { arc, from: 0.9, to: 0.7, out: 0.014, grow: 0.0035, foot: shape, top: a => shape(a) * 0.6, n: 24 }));
     add('etched', hem(HIPS, 0.668, 0.024, { arc, out: 0.04, edge: shape, n: 24 }), stripe(HIPS, s * 0.2, 0.026, 0.89, 0.685, { out: 0.034 }));
@@ -190,12 +204,11 @@ function trunk(add) {
   }
   add('leather', plate(HIPS, { from: 1.008, to: 0.982, out: 0.017, lip: 0.002, m: 2 }));
   add('brass', at(plain(new THREE.TorusGeometry(0.02, 0.005, 6, 4)), 0, 0.994, 0.158, 0, 0, PI / 4));
-  for (let i = -5; i <= 5; i++) if (i) add('brass', ball(0.0055, ...on(BODY, i * 0.27, 1.028, 0.012), 6, 4));
 }
 
 const SKULL = [[1.835, 0.012, 0.014, 0.014], [1.825, 0.04, 0.045, 0.05], [1.79, 0.075, 0.084, 0.092], [1.735, 0.094, 0.108, 0.114], [1.67, 0.098, 0.12, 0.12], [1.6, 0.088, 0.112, 0.11], [1.545, 0.079, 0.094, 0.096]];
 
-function helm(add) {
+export function helm(add, crested = true) {
   const face = [[1.7, 0.1, 0.124, 0.12], [1.66, 0.102, 0.138, 0.12], [1.61, 0.096, 0.136, 0.115], [1.55, 0.082, 0.108, 0.1]];
   add('dark', plate(SKULL, { from: 1.72, to: 1.62, arc: [-1.5, 1.5], out: 0.002, m: 2 })); // what shows through the slits
   add('steel', plate(SKULL, { from: 1.832, to: 1.552, m: 18, n: 44, arc: [1.45, 2 * PI - 1.45] }), plate(SKULL, { from: 1.832, to: 1.712, m: 9, arc: [-1.5, 1.5] }),
@@ -214,7 +227,7 @@ function helm(add) {
     const a = 0.45 + u * 2.25, across = (v - 0.5) * 2, r = 1 + (high * sin(PI * min(1, 0.1 + u * 0.88)) ** 0.6 * (1 - abs(across) ** 1.6) - 0.004) / 0.125;
     return [across * 0.012, 1.702 + sin(a) * 0.131 * r, cos(a) * 0.117 * r];
   };
-  add('steel', sheet(comb(0.05), 24, 8, (u, v) => 0.7 + 0.6 * (1 - abs(v - 0.5) * 2)));
+  if (crested) add('steel', sheet(comb(0.05), 24, 8, (u, v) => 0.7 + 0.6 * (1 - abs(v - 0.5) * 2)));
   for (const s of [-1, 1]) {
     add('steel', at(lathe([[0, 0.012], [0.012, 0.012], [0.016, 0.006], [0.026, 0.005], [0.028, 0]], 20), s * 0.105, 1.688, 0.012, 0, 0, -s * PI / 2));
     add('brass', ball(0.008, s * 0.118, 1.688, 0.012));
@@ -226,15 +239,25 @@ function arm(s, elbow, wrist, reach, add) {
   const shoulder = V(s * 0.192, 1.362, -0.005), out = V(s, 0, 0.15);
   add('mail', ball(0.075, ...shoulder.toArray()), between(shoulder, elbow, 0.05, 0.042), between(elbow, wrist, 0.042, 0.03));
 
-  // The shoulder: a broad cap that wraps over the chest, and four plates running down the arm.
+  const fore = V(0, 0, 1), drop = V(shoulder.x + (elbow.x - shoulder.x) * 0.7, elbow.y, shoulder.z + (elbow.z - shoulder.z) * 0.4);
+  shoulderCap(s, shoulder, drop, add);
+  armPlates(s, shoulder, elbow, wrist, reach[1], reach[2], out, add);
+}
+
+// The shoulder: a broad cap that wraps over the chest, and four plates running down the arm.
+export function shoulderCap(s, shoulder, drop, add) {
   const cap = [[0.085, 0.016, 0.016, 0.016], [0.078, 0.062, 0.064, 0.062], [0.045, 0.102, 0.114, 0.108], [0, 0.116, 0.142, 0.13], [-0.045, 0.113, 0.146, 0.13], [-0.1, 0.09, 0.1, 0.096], [-0.2, 0.066, 0.068, 0.068]];
-  const wrap = [s * PI / 2 - 2.15, s * PI / 2 + 2.15], drop = V(shoulder.x + (elbow.x - shoulder.x) * 0.7, elbow.y, shoulder.z + (elbow.z - shoulder.z) * 0.4), fore = V(0, 0, 1);
+  const wrap = [s * PI / 2 - 2.15, s * PI / 2 + 2.15], fore = V(0, 0, 1);
   const breast = a => -0.035 * max(0, cos(a));
   add('steel', ...swing([plate(cap, { from: 0.084, to: -0.045, arc: wrap, foot: breast, m: 12, n: 44 }), ...lames(cap, 4, { from: -0.035, to: -0.155, arc: wrap, out: -0.002 })], shoulder, drop, fore));
   add('etched', ...swing([hem(cap, -0.038, 0.026, { arc: wrap, edge: breast, out: 0.004 }), hem(cap, 0.036, 0.02, { arc: wrap, out: 0.002 })], shoulder, drop, fore));
 
-  const L = shoulder.distanceTo(elbow), upper = [[0, 0.06, 0.06, 0.06], [-0.15, 0.056, 0.058, 0.056], [-L, 0.046, 0.048, 0.048]];
-  add('steel', ...swing([plate(upper, { from: -0.12, to: -L + 0.03, n: 26 })], shoulder, elbow, fore));
+}
+
+// `lead` is which way the fingers go, `back` where the back of the hand faces, `out` away from the body.
+export function armPlates(s, shoulder, elbow, wrist, lead, back, out, add) {
+  const L = shoulder.distanceTo(elbow), upper = [[0, 0.06, 0.06, 0.06], [-0.55 * L, 0.056, 0.058, 0.056], [-L, 0.046, 0.048, 0.048]];
+  add('steel', ...swing([plate(upper, { from: -0.42 * L, to: -L + 0.03, n: 26 })], shoulder, elbow, back));
 
   const bend = elbow.clone().sub(shoulder.clone().add(wrist).multiplyScalar(0.5)).normalize(), across = elbow.clone().add(wrist.clone().sub(shoulder));
   const cop = [[0.06, 0.044, 0.048, 0.04], [0.025, 0.055, 0.068, 0.045], [0, 0.058, 0.076, 0.046], [-0.025, 0.055, 0.068, 0.045], [-0.06, 0.042, 0.046, 0.04]];
@@ -242,7 +265,7 @@ function arm(s, elbow, wrist, reach, add) {
   add('steel', ...swing([plate(cop, { arc: [-2, 2], ridge: 0.012, n: 26 }), fan(0.046, flank, flank * 0.058, 0, 0.005), fan(0.036, -flank, -flank * 0.056, 0, 0.005)], elbow, across, bend));
   add('etched', ...swing([hem(cop, 0.05, 0.014, { arc: [-1.9, 1.9], n: 20 }), hem(cop, -0.05, 0.014, { arc: [-1.9, 1.9], n: 20 })], elbow, across, bend));
 
-  const [grip, lead, back] = reach, F = elbow.distanceTo(wrist);
+  const F = elbow.distanceTo(wrist);
   const lower = [[0, 0.05, 0.052, 0.05], [-0.08, 0.053, 0.056, 0.052], [-F, 0.034, 0.036, 0.034]];
   const cuff = [[-F + 0.13, 0.066, 0.068, 0.064], [-F + 0.07, 0.05, 0.052, 0.05], [-F + 0.01, 0.036, 0.038, 0.036], [-F - 0.02, 0.038, 0.036, 0.034]];
   add('steel', ...swing([plate(lower, { from: -0.045, to: -F + 0.04, n: 26 }), plate(cuff, { n: 28, ridge: 0.006 })], elbow, wrist, back));
@@ -307,7 +330,9 @@ export function suitOfArmour(weapon, howFine = 1) {
   const lists = {}, add = (name, ...parts) => (lists[name] ??= []).push(...parts);
   leg(1, add);
   leg(-1, add);
-  trunk(add);
+  cuirass(add);
+  throat(add);
+  hips(add);
   // The helm, a little larger than life and set down on the collar.
   helm((name, ...parts) => add(name, ...parts.map(g => g.translate(0, -1.545, 0).scale(1.13, 1.1, 1.13).translate(0, 1.532, 0))));
   if (weapon === 'sword') {
@@ -356,10 +381,12 @@ function relief(canvas, depth) {
   });
 }
 
-export function metals(reflections) {
+let made;
+export function surfaces() {
+  if (made) return made;
   // Leafy scrolls between two raised lines, joining end to end.
   const scroll = canvasOf(512, 128, (c, w, h) => {
-    c.fillStyle = '#3c3c3c';
+    c.fillStyle = '#6a6a6a';
     c.fillRect(0, 0, w, h);
     c.strokeStyle = c.fillStyle = '#e8e8e8';
     c.lineCap = 'round';
@@ -405,10 +432,15 @@ export function metals(reflections) {
   const mail = texture(links, true), knit = texture(relief(links, 1.4)), scratches = texture(worn);
   mail.repeat.set(7, 7);
   knit.repeat.set(7, 7);
+  return made = { scroll: texture(scroll, true), scrollRelief: texture(relief(scroll, 2.2)), mail, knit, scratches };
+}
+
+export function metals(reflections) {
+  const { scroll, scrollRelief, mail, knit, scratches } = surfaces();
   const metal = options => new THREE.MeshStandardMaterial({ envMap: reflections, vertexColors: true, side: THREE.DoubleSide, metalness: 1, ...options });
   return {
     steel: metal({ color: '#a9adb3', roughness: 0.42, roughnessMap: scratches, envMapIntensity: 1.5 }),
-    etched: metal({ color: '#b9b4a8', map: texture(scroll, true), normalMap: texture(relief(scroll, 2.2)), roughness: 0.4, envMapIntensity: 1.7 }),
+    etched: metal({ color: '#b9b4a8', map: scroll, normalMap: scrollRelief, roughness: 0.4, envMapIntensity: 1.7 }),
     brass: metal({ color: '#b98a3e', roughness: 0.35, envMapIntensity: 1.4 }),
     mail: metal({ color: '#8b8d90', map: mail, normalMap: knit, roughness: 0.5, metalness: 0.8, envMapIntensity: 1.2 }),
     leather: metal({ color: '#3a2417', roughness: 0.7, metalness: 0 }),

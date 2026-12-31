@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { dotTexture } from './effects.js';
+import { flames } from './fire.js';
 import { grain, shapes } from './pieces.js';
 
 const { box, tube, ring, turned, place, bone, ball, egg, spike, octagon, shield } = shapes;
@@ -56,43 +57,22 @@ function firewood() {
     const a = i * 2.4, r = 0.5;
     logs.push(bone([sin(a) * r, 1.6 + (i % 3) * 0.03, cos(a) * r], [-sin(a + 0.5) * r * 0.6, 1.68 + (i % 2) * 0.09, -cos(a + 0.5) * r * 0.6], 0.06, 0.05));
   }
-  return logs;
-}
-
-// One lick of flame: wide near the bottom and drawn out to a bent tip.
-function flameTexture() {
-  const w = 64, h = 128, canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const c = canvas.getContext('2d'), image = c.createImageData(w, h);
-  for (let j = 0; j < h; j++) {
-    const up = 1 - (j + 0.5) / h, half = 0.8 * up ** 0.45 * (1 - up) ** 0.85, bend = 0.2 * sin(up * 5.5) * up;
-    for (let i = 0; i < w; i++) {
-      const across = Math.abs((i + 0.5) / w * 2 - 1 - bend), edge = Math.max(0, 1 - across / Math.max(half, 0.001));
-      image.data.set([255, 255, 255, 255 * Math.min(1, edge * 1.7) * Math.min(1, up * 7) * (1 - up * 0.35)], (j * w + i) * 4);
-    }
+  for (let i = 0; i < 26; i++) { // coals
+    const a = i * 2.4, r = 0.13 * Math.sqrt(i);
+    logs.push(place(new THREE.DodecahedronGeometry(0.07 + (i % 4) * 0.012), sin(a) * r * 0.9, 1.6 + 0.05 * (1 - r), cos(a) * r * 0.9, i, i * 2, i * 3));
   }
-  c.putImageData(image, 0, 0);
-  return new THREE.CanvasTexture(canvas);
+  return logs;
 }
 
 let parts;
 function build(stone) {
-  const flame = flameTexture();
   const glow = (map, color, opacity) => new THREE.SpriteMaterial({ map, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   return {
     solid: [
       [stonework(), stone],
       [letters(), new THREE.MeshStandardMaterial({ color: '#2b2522', roughness: 0.6 })],
-      [firewood(), new THREE.MeshStandardMaterial({ color: '#4a2413', emissive: '#c23c08', emissiveIntensity: 0.55, roughness: 1 })],
+      [firewood(), new THREE.MeshStandardMaterial({ color: '#2e1a10', emissive: '#ff3a08', emissiveIntensity: 0.16, roughness: 1 })],
     ].map(([shapes, material]) => [mergeGeometries(shapes.map(grain)), material]),
-    // From the outside in: red, orange, yellow, nearly white.
-    fire: [
-      ...[0, 1, 2, 3, 4].map(i => ({ r: 0.34, a: i * 1.257, wide: 1.05, tall: 1.5, material: glow(flame, '#e8420c', 0.6) })),
-      ...[0, 1, 2].map(i => ({ r: 0.18, a: i * 2.09 + 0.6, wide: 1.05, tall: 2.0, material: glow(flame, '#ff7416', 0.6) })),
-      ...[0, 1].map(i => ({ r: 0.1, a: i * PI, wide: 0.8, tall: 1.35, material: glow(flame, '#ffc04a', 0.7) })),
-      { r: 0, a: 0, wide: 0.6, tall: 0.9, material: glow(flame, '#fff0c0', 0.8) },
-    ],
     halo: glow(dotTexture, '#ff7a28', 0.3),
     spark: glow(dotTexture, '#ffb45a', 0.9),
   };
@@ -112,13 +92,9 @@ export class Brazier {
     halo.position.y = FIRE + 0.6;
     halo.scale.setScalar(3);
     this.group.add(this.lamp, halo);
-    this.licks = parts.fire.map((shape, i) => {
-      const sprite = new THREE.Sprite(shape.material);
-      sprite.center.set(0.5, 0); // it grows from its foot
-      sprite.renderOrder = i;
-      this.group.add(sprite);
-      return { sprite, ...shape };
-    });
+    // A ring of low fire round the bowl, and taller fire in the middle.
+    const list = [0, 1, 2, 3].map(i => [sin(i * PI / 2 + 0.5) * 0.3, FIRE - 0.16, cos(i * PI / 2 + 0.5) * 0.3, 1.15, 1.35]);
+    this.group.add(flames('blaze', [[0.06, FIRE - 0.14, 0.05, 1.4, 2.2], ...list]));
     this.sparks = Array.from({ length: 6 }, () => {
       const sprite = new THREE.Sprite(parts.spark);
       this.group.add(sprite);
@@ -128,12 +104,7 @@ export class Brazier {
 
   update(now) {
     const t = now + this.phase * 7;
-    this.lamp.intensity = 46 + sin(t * 9) * 5 + sin(t * 23) * 4;
-    this.licks.forEach(({ sprite, r, a, wide, tall }, i) => {
-      const flicker = 0.84 + 0.13 * sin(t * (6 + i % 4) + i * 2.1) + 0.08 * sin(t * 17 + i * 5);
-      sprite.position.set(sin(a) * r + 0.03 * sin(t * 5 + i), FIRE - 0.14, cos(a) * r);
-      sprite.scale.set((i % 2 ? -1 : 1) * wide * (1.12 - flicker * 0.15), tall * flicker, 1);
-    });
+    this.lamp.intensity = 46 + sin(t * 9) * 4 + sin(t * 13.7) * 4 + sin(t * 23) * 3;
     this.sparks.forEach((sprite, i) => {
       const life = (t * 0.45 + i / 6) % 1, drift = i * 2.4 + t * 0.8;
       sprite.position.set(sin(drift) * (0.12 + life * 0.35), FIRE + 0.6 + life * 1.8, cos(drift) * (0.12 + life * 0.35));

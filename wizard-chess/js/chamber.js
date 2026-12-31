@@ -6,6 +6,8 @@ import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { dotTexture } from './effects.js';
 import { metals, suitOfArmour } from './armour.js';
 import { crest } from './crest.js';
+import { flames } from './fire.js';
+import { Globe } from './globe.js';
 import { grain, shapes } from './pieces.js';
 
 const { box, tube, ring, ball, spike, bone, place, turned } = shapes;
@@ -183,46 +185,42 @@ const corner = () => [box(1.5, 0.35, 1.5, 0, 0.175, 0), turned([[0.68, 0], [0.7,
 
 // ---------- what stands along the walls ----------
 
-const globe = (x, z, y = 0.33) => ({
-  wood: [ball(0.46, x, y + 1.72, z)],
-  iron: [ring(0.55, 0.022, x, y + 1.72, z, 0, 0.5, 0.35), ring(0.52, 0.018, x, y + 1.72, z, PI / 2), tube(0.02, 0.02, 1.25, x, y + 1.72, z, 0, 0, 0.35), tube(0.03, 0.03, 0.75, x, y + 0.85, z),
-    ...[0, 1, 2].map(i => bone([x, y + 0.6, z], [x + sin(i * 2.1) * 0.36, y, z + cos(i * 2.1) * 0.36], 0.028, 0.02))],
-});
-
-// A few half-burnt candles standing together, their wax and their flames.
+// A few half-burnt candles standing together, wax running down their sides.
 function candles(x, z, y = 0.33) {
-  const wax = [], flame = [];
-  [[0, 0, 0.42], [0.17, 0.08, 0.27], [-0.15, 0.1, 0.33], [0.05, 0.2, 0.17], [-0.06, -0.14, 0.22]].forEach(([dx, dz, tall]) => {
-    wax.push(tube(0.05, 0.058, tall, x + dx, y + tall / 2, z + dz), tube(0.08, 0.1, 0.025, x + dx, y + 0.012, z + dz));
-    flame.push(place(new THREE.SphereGeometry(0.026, 6, 5).scale(1, 2.3, 1), x + dx, y + tall + 0.065, z + dz));
+  const wax = [], wicks = [], flame = [];
+  [[0, 0, 0.42], [0.17, 0.08, 0.27], [-0.15, 0.1, 0.33], [0.05, 0.2, 0.17], [-0.06, -0.14, 0.22]].forEach(([dx, dz, tall], i) => {
+    const cx = x + dx, cz = z + dz;
+    wax.push(turned([[0.1, 0], [0.085, 0.022], [0.06, 0.03], [0.054, 0.08], [0.05, tall - 0.012], [0.044, tall], [0.03, tall - 0.012], [0, tall - 0.016]], cx, y, cz));
+    for (let k = 0; k < 4; k++) { // drips
+      const a = i * 2 + k * 1.7, long = tall * (0.25 + 0.17 * ((i + k * 3) % 4)), dripX = cx + sin(a) * 0.049, dripZ = cz + cos(a) * 0.049;
+      wax.push(bone([dripX, y + tall - 0.01, dripZ], [dripX, y + tall - long, dripZ], 0.009, 0.012), ball(0.015, dripX, y + tall - long, dripZ));
+    }
+    wicks.push(bone([cx, y + tall - 0.02, cz], [cx + 0.004, y + tall + 0.03, cz], 0.005));
+    flame.push([cx, y + tall + 0.008, cz, 0.13, 0.2 + 0.03 * (i % 3)]);
   });
-  return { wax, flame };
+  return { wax, wicks, flame };
 }
 
 // The stone block a suit of armour stands on, 0.62 high.
 const pedestal = x => [box(1.12, 0.14, 1.0, x, 0.4, 0.74), box(1.02, 0.06, 0.9, x, 0.5, 0.74), box(0.9, 0.26, 0.78, x, 0.66, 0.74), box(1.0, 0.05, 0.88, x, 0.81, 0.74), box(1.08, 0.12, 0.96, x, 0.89, 0.74)];
 const GUARDS = [ // for each wall: how far along, which way turned, holding what
   [[-4.35, 0.16, 'sword'], [4.35, -0.16, 'sword'], [8.75, -0.4, 'halberd'], [-8.75, 0.4, 'halberd']],
-  [[-4.35, 0.16, 'halberd']],
+  [[4.35, -0.16, 'halberd']],
   [[4.35, -0.16, 'sword'], [-4.35, 0.16, 'sword']],
   [[4.35, -0.16, 'halberd']],
 ];
 
 // What else stands along each wall.
 function furniture(which) {
-  const iron = [], wood = [], wax = [], flame = [], dressed = GUARDS[which].flatMap(([x]) => pedestal(x));
+  const wax = [], wicks = [], flame = [], dressed = GUARDS[which].flatMap(([x]) => pedestal(x));
   const lit = [[-3.35, 0.95], [3.35, 0.95], [which % 2 ? -7.7 : 7.7, 1.0]];
   for (const [x, z] of lit) {
     const some = candles(x, z);
     wax.push(...some.wax);
+    wicks.push(...some.wicks);
     flame.push(...some.flame);
   }
-  if (which % 2) {
-    const g = globe(which === 1 ? 4.7 : -4.6, 0.8);
-    wood.push(...g.wood);
-    iron.push(...g.iron);
-  }
-  return { lit, parts: { iron, wood, dressed, wax, flame } };
+  return { lit, flame, parts: { wicks, dressed, wax } };
 }
 
 // ---------- putting it together ----------
@@ -238,9 +236,7 @@ export class Chamber {
       dressed: new THREE.MeshLambertMaterial(carvedStone()),
       bars: new THREE.MeshStandardMaterial({ color: '#2b2a28', roughness: 0.5, metalness: 0.4 }),
       wax: new THREE.MeshStandardMaterial({ color: '#d9c9a0', emissive: '#8a4a14', emissiveIntensity: 0.55, roughness: 0.6 }),
-      flame: new THREE.MeshBasicMaterial({ color: '#ffb84a', fog: false }),
-      iron: new THREE.MeshStandardMaterial({ color: '#6f7a86', roughness: 0.38, metalness: 0.3 }),
-      wood: new THREE.MeshStandardMaterial({ color: '#5c4a33', roughness: 0.75 }),
+      wicks: new THREE.MeshLambertMaterial({ color: '#17120e' }),
     };
     this.stone = stuff.dressed.clone(); // for the torches, lifted a little where their own fire cannot reach
     Object.assign(this.stone, { emissiveMap: this.stone.map, emissiveIntensity: 0.16 });
@@ -255,6 +251,7 @@ export class Chamber {
     const fabric = Object.entries(wall()).map(([name, list]) => [mergeGeometries(list.map(grain)), stuff[name]]);
     const metal = metals(reflections), arms = crest(), suits = { sword: suitOfArmour('sword', 0.34), halberd: suitOfArmour('halberd', 0.34) };
     this.guards = [];
+    this.globes = [];
     this.fine = {};
     const guard = ([x, turn, weapon]) => {
       const suit = new THREE.Group(), meshes = {};
@@ -280,9 +277,14 @@ export class Chamber {
       side.rotation.y = turn;
       side.position.set(-sin(turn) * HALF, 0, -cos(turn) * HALF);
       fabric.forEach(([geometry, stone]) => side.add(new THREE.Mesh(geometry, stone)));
-      const { lit, parts } = furniture(i);
+      const { lit, flame, parts } = furniture(i);
       for (const [name, list] of Object.entries(parts)) if (list.length) side.add(mesh(list, name));
-      side.add(...GUARDS[i].map(guard));
+      side.add(...GUARDS[i].map(guard), flames('candle', flame));
+      const globe = new Globe(metal.brass, reflections);
+      globe.group.position.set(i % 2 ? -4.6 : 4.95, i % 2 ? 0.33 : 0, i % 2 ? 0.95 : 2.3);
+      globe.group.rotation.y = i % 2 ? 0.5 : -0.5;
+      side.add(globe.group);
+      this.globes.push(globe);
       for (const [geometry, material] of [[arms.bronze, metal.bronze], [arms.gold, metal.brass]]) {
         const shield = new THREE.Mesh(geometry, material);
         shield.position.set(0, 6.12, 0.42);
@@ -320,7 +322,8 @@ export class Chamber {
   }
 
   // Whatever would stand between the camera and the board steps aside.
-  update(eye) {
+  update(eye, now) {
+    this.globes.forEach(globe => globe.update(now));
     // Someone who comes close to a suit of armour gets to see every rivet and rolled edge.
     for (const guard of this.guards) {
       const near = guard.suit.getWorldPosition(spot).distanceTo(eye) < (guard.near ? 9 : 8);

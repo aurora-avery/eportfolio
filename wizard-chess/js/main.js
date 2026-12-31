@@ -36,6 +36,7 @@ function show(section) {
   for (const id of ['menu', 'search', 'game', 'tutorial']) $(id).hidden = id !== section;
   document.querySelector('main').classList.toggle('playing', section === 'game' || section === 'tutorial');
   $('panel').scrollTop = 0;
+  $('view').hidden = section !== 'game' && section !== 'tutorial'; // the battle on the front page has its own camera
 }
 
 // Start something new, abandoning whatever was going on.
@@ -560,7 +561,8 @@ function openMenu() {
   const here = enter('menu');
   show('menu');
   board.setPosition(START);
-  board.look('w');
+  $('view').setAttribute('aria-pressed', false);
+  board.look('w', false);
   if (board.calm) return;
   run(async () => {
     const demo = await (await fetch(new URL('demo-game.json', import.meta.url))).json();
@@ -598,8 +600,8 @@ board.onZoom = (nearest, farthest) => {
 toggle('pace', on => { board.speed = on ? 3 : 1; });
 $('music').setAttribute('aria-pressed', sound.music);
 toggle('music', on => sound.set('music', on));
-$('mute').setAttribute('aria-pressed', !sound.on);
-toggle('mute', on => sound.set('on', !on));
+$('effects').setAttribute('aria-pressed', sound.effects);
+toggle('effects', on => sound.set('effects', on));
 
 openMenu();
 if (Online.hasSeat) { // the page was reloaded in the middle of an online game

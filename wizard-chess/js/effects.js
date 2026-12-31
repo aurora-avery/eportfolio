@@ -22,7 +22,7 @@ export class Effects {
     this.shake = 0;
     this.rubble = {};
     for (const side of ['w', 'b']) {
-      const mesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), stone[side].stone, RUBBLE);
+      const mesh = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), stone[side].rubble, RUBBLE);
       mesh.castShadow = true;
       mesh.frustumCulled = false;
       for (let i = 0; i < RUBBLE; i++) mesh.setMatrixAt(i, hidden);

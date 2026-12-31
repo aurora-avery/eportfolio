@@ -8,13 +8,14 @@ const store = {
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } },
 };
 export const sound = {
-  on: store.get('wizard-chess-sound') !== 'off',     // everything
-  music: store.get('wizard-chess-music') !== 'off',
+  // 'wizard-chess-sound' is what the old Mute all button saved, for both at once.
+  effects: (store.get('wizard-chess-effects') ?? store.get('wizard-chess-sound')) !== 'off', // battles, clocks and bells
+  music: (store.get('wizard-chess-music') ?? store.get('wizard-chess-sound')) !== 'off',
   tense: false, // time is short, so the music steps back
   set(what, value) {
     if (this[what] === value) return;
     this[what] = value;
-    if (what === 'on') store.set('wizard-chess-sound', value ? 'on' : 'off');
+    if (what === 'effects') store.set('wizard-chess-effects', value ? 'on' : 'off');
     if (what === 'music') store.set('wizard-chess-music', value ? 'on' : 'off');
     playMusic();
   },
@@ -22,7 +23,7 @@ export const sound = {
 
 function playMusic() {
   if (!audio) return;
-  if (sound.on && sound.music && !document.hidden) (music ??= new Music(audio, out)).start(sound.tense ? 0.18 : 0.5);
+  if (sound.music && !document.hidden) (music ??= new Music(audio, out)).start(sound.tense ? 0.18 : 0.5);
   else music?.stop();
 }
 document.addEventListener('visibilitychange', playMusic);
@@ -66,7 +67,7 @@ function playClip(name) {
   return true;
 }
 
-const ready = () => audio && sound.on && audio.state === 'running';
+const ready = () => audio && sound.effects && audio.state === 'running';
 
 // Filtered noise: wind, grit, fire. `q` narrows it to a hollow knock.
 function rush(seconds, from, to, volume, type = 'lowpass', attack = 0.005, delay = 0, q = 0.7) {

@@ -5,8 +5,9 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { Brazier } from './brazier.js';
 import { reflectionsOf } from './armour.js';
 import { Chamber, SHARP, repeating } from './chamber.js';
-import { STONE, boardTextures, makePiece } from './pieces.js';
+import { STONE, boardTextures, dress, makePiece, polish } from './pieces.js';
 import { Effects, dotTexture } from './effects.js';
+import { burn } from './fire.js';
 import { castleRook, ease, moveTo, rise, salute, strike, surrender } from './animations.js';
 import { sfx } from './sound.js';
 
@@ -87,6 +88,7 @@ export class Board3D {
     this.controls.target.set(0, 0.2, 0);
 
     this.reflections = reflectionsOf(this.renderer); // what polished steel and marble mirror
+    polish(this.reflections);
     this.buildChamber();
     this.buildBoard();
     this.fx = new Effects(this.scene, STONE);
@@ -132,6 +134,7 @@ export class Board3D {
       loader.load(new URL(`../textures/${name}-marble-${name === 'rim' ? 1024 : SHARP}.webp`, import.meta.url).href, map => {
         Object.assign(material, { map: repeating(map, 1, true), needsUpdate: true });
         material.color.set('#ffffff');
+        if (name !== 'rim') dress(name === 'pale' ? 'w' : 'b', map); // the pieces are cut from the same quarry
       });
       return material;
     };
@@ -417,6 +420,7 @@ export class Board3D {
     // Shadows are redrawn only while something moves, and until the rubble settles.
     this.stir = this.tweens.size ? 3.5 : this.stir - dt;
     if (this.stir > 0) this.renderer.shadowMap.needsUpdate = true;
+    burn(now);
     this.braziers.forEach(b => b.update(now));
     this.motes.rotation.y = now * 0.012;
     const glow = 0.7 + Math.sin(now * 4) * 0.25;
@@ -426,7 +430,7 @@ export class Board3D {
     const eye = this.camera.position, back = this.distance;
     this.scene.fog.near = back + 1;
     this.scene.fog.far = back + 22;
-    this.chamber.update(eye);
+    this.chamber.update(eye, now);
     const shake = this.calm ? 0 : this.fx.shake;
     const jolt = [Math.random() - 0.5, Math.random() - 0.5].map(v => v * shake);
     this.camera.position.x += jolt[0];

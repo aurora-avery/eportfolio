@@ -81,7 +81,7 @@ button.main + button { width: 100%; margin-top: 8px; }
 #tutorial .lessons { margin-top: 22px; }
 #lesson-leave { width: 100%; margin-top: 8px; }
 
-#tools { position: absolute; z-index: 1; top: 12px; right: 12px; display: flex; gap: 6px; }
+#tools { position: absolute; z-index: 1; top: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 16px); gap: 6px; }
 #tools button { background: rgb(23 26 36 / 0.78); font-size: 16px; }
 #tools button:hover { background: #343a4e; }
 #tools button[aria-pressed="true"] { background: var(--bone); color: var(--stone); }
