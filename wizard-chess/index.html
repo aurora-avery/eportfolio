@@ -30,7 +30,7 @@
 
       <h2>Play online</h2>
       <button id="find" class="main">Find an opponent</button>
-      <p class="note">If nobody turns up within five minutes, the medium bot takes the seat.</p>
+      <p class="note">If nobody turns up within five minutes, the medium bot takes the seat. Each player has ten minutes for the whole game.</p>
 
       <h2>Play a bot</h2>
       <fieldset id="side" class="choice"><legend>Your army</legend>
@@ -42,6 +42,7 @@
         <button data-level="medium">Medium</button>
         <button data-level="hard">Difficult</button>
       </div>
+      <p class="note">Difficult uses the tournament clock: 90 minutes for 40 moves, then 30 more, plus 30 seconds a move.</p>
 
       <h2>Learn the pieces</h2>
       <div class="lessons" id="lessons"></div>
@@ -58,6 +59,10 @@
 
     <section id="game" hidden>
       <h2 class="big" id="opponent"></h2>
+      <div id="clocks" hidden>
+        <p id="my-clock"><span>You</span><b role="timer"></b></p>
+        <p id="their-clock"><span>Them</span><b role="timer"></b></p>
+      </div>
       <p id="status"></p>
       <p id="taken" aria-label="Captured pieces"></p>
       <ol id="moves" aria-label="Moves"></ol>

@@ -48,6 +48,7 @@ class Game:
         self.moves = []
         self.history = []
         self.resigned = None  # 'w' or 'b' once a side gives up
+        self.out_of_time = None  # 'w' or 'b' once a side's clock runs out
 
     def move(self, uci):
         """Play a move such as 'e2e4'. Raises IllegalMove if the rules forbid it."""
@@ -79,6 +80,11 @@ class Game:
             status, winner = "resignation", "b" if self.resigned == "w" else "w"
         elif status == "checkmate":
             winner = "b" if self.board.turn == "w" else "w"
+        elif status == "playing" and self.out_of_time:
+            status, winner = "time", "b" if self.out_of_time == "w" else "w"
+            army = str.isupper if winner == "w" else str.islower
+            if sum(1 for piece in self.board.squares if army(piece)) == 1:
+                winner = None  # a king by himself can never give checkmate
         over = status != "playing"
         king = self.board.kings[self.board.turn]
         return {

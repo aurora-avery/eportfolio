@@ -20,10 +20,11 @@ in two browser windows and press "Find an opponent" in both.
 |---|---|
 | `engine/board.py` | The rules: how pieces move, check, castling, en passant, draws |
 | `engine/bot.py` | The bot. `LEVELS` at the top sets how strong each difficulty is |
+| `engine/clock.py` | The chess clock, with the time limits at the top |
 | `engine/lessons.py` | The tutorial's rules text and exercises |
 | `engine/game.py` | One game, described so the 3D board can act it out |
 | `engine/bridge.py` | Lets the web page call the engine |
-| `server/app.py` | Pairs up online players and referees. `MATCH_WAIT` is the five minutes |
+| `server/app.py` | Pairs up online players and referees. `MATCH_WAIT` is the five minutes, `GAME_TIME` each player's clock |
 | `js/pieces.js` | Carves the 3D figures: crouching pawns, riders, tower guards and the rest |
 | `js/animations.js` | How each kind of piece walks and fights |
 | `js/board3d.js`, `js/effects.js`, `js/sound.js` | The chamber and camera, rubble and dust, sounds |

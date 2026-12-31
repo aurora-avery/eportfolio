@@ -30,12 +30,16 @@ from fastapi.staticfiles import StaticFiles
 
 from engine.board import move_to_uci
 from engine.bot import choose_move
+from engine.clock import ONLINE, Clock
 from engine.game import Game, IllegalMove
 
 ROOT = Path(__file__).resolve().parent.parent
 MATCH_WAIT = float(os.environ.get("MATCH_WAIT", 300))      # seconds before a bot steps in
 REJOIN_WAIT = float(os.environ.get("REJOIN_WAIT", 60))     # seconds to reconnect
 BOT_PAUSE = float(os.environ.get("BOT_PAUSE", 1.2))        # so the bot's move can be seen
+GAME_TIME = float(os.environ.get("GAME_TIME", ONLINE["seconds"]))  # each player's clock
+# A turn's time starts once the last move has been acted out on the board.
+SHOW_MOVE, SHOW_CAPTURE = 2, 5
 # Web pages allowed to connect, separated by commas. Empty means any page.
 ORIGINS = {o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()}
 MAX_PLAYERS = int(os.environ.get("MAX_PLAYERS", 200))
@@ -75,12 +79,17 @@ class Match:
     def __init__(self, white, black):
         self.sides = {"w": white, "b": black}
         self.game = Game()
+        self.clock = Clock(GAME_TIME, now=time.monotonic)
         self.bot_task = None
+        self.flag_task = None
         for player in self.players():
             player.match = self
 
     def players(self):
         return [p for p in self.sides.values() if p]
+
+    def state(self):
+        return {**self.game.state(), "clock": self.clock.read()}
 
     def side_of(self, player):
         return "w" if self.sides["w"] is player else "b"
@@ -97,10 +106,11 @@ class Match:
             "you": player.name,
             "opponent": rival.name if rival else "Medium bot",
             "bot": rival is None,
-            "state": self.game.state(),
+            "state": self.state(),
         }
 
     async def begin(self):
+        self.start_clock(SHOW_MOVE)
         for player in self.players():
             await player.send(**self.welcome(player))
         self.wake_bot()
@@ -108,13 +118,39 @@ class Match:
     async def play(self, player, uci):
         if self.game.board.turn != self.side_of(player):
             raise IllegalMove("it is not your turn")
-        await self.announce(self.game.move(uci))
+        if self.clock.expired():
+            await self.time_up()
+            return
+        await self.moved(self.game.move(uci))
         self.wake_bot()
 
+    async def moved(self, event):
+        self.clock.press()
+        if not self.game.state()["over"]:
+            self.start_clock(SHOW_CAPTURE if event["captured"] else SHOW_MOVE)
+        await self.announce(event)
+
+    def start_clock(self, free):
+        if self.flag_task:
+            self.flag_task.cancel()
+        self.clock.start(free)
+        self.flag_task = asyncio.create_task(self.watch_clock(free + self.clock.left(self.clock.turn)))
+
+    async def watch_clock(self, seconds):
+        await asyncio.sleep(seconds + 0.02)
+        self.flag_task = None  # this very task; it must not cancel itself
+        await self.time_up()
+
+    async def time_up(self):
+        if not self.game.state()["over"]:
+            self.game.out_of_time = self.clock.turn
+            await self.announce()
+
     async def announce(self, event=None):
-        state = self.game.state()
-        if state["over"]:
+        if self.game.state()["over"]:
+            self.clock.stop()
             self.close()
+        state = self.state()
         for player in self.players():
             await player.send(type="update", event=event, state=state)
 
@@ -127,7 +163,7 @@ class Match:
         # Think in a thread, so other games carry on meanwhile.
         move = await asyncio.to_thread(choose_move, self.game.board, "medium")
         if not self.game.state()["over"]:
-            await self.announce(self.game.move(move_to_uci(move)))
+            await self.moved(self.game.move(move_to_uci(move)))
 
     async def resign(self, player):
         if not self.game.state()["over"]:
@@ -135,6 +171,9 @@ class Match:
             await self.announce()
 
     def close(self):
+        if self.flag_task:
+            self.flag_task.cancel()
+            self.flag_task = None
         for player in self.players():
             player.stop_timer()
             player.match = None
@@ -224,7 +263,8 @@ app = FastAPI(title="Wizard's Chess")
 
 @app.get("/health")
 def health():
-    return {"ok": True, "waiting": len(waiting), "playing": len(by_token)}
+    return {"ok": True, "waiting": len(waiting), "playing": len(by_token),
+            "minutes": GAME_TIME / 60}
 
 
 @app.websocket("/ws")
@@ -265,7 +305,7 @@ async def play_online(socket: WebSocket):
                     await player.match.play(player, message.get("uci"))
                 except IllegalMove as error:
                     await player.send(type="refused", reason=str(error),
-                                      state=player.match.game.state())
+                                      state=player.match.state())
             elif kind == "rejoin" and not player.match:
                 returned = await rejoin(socket, message.get("token"))
                 if returned:

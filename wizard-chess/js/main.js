@@ -45,6 +45,7 @@ function enter(newMode) {
   busy = false;
   state = null;
   clearInterval(countdown);
+  setClock(null);
   if (online && newMode !== 'online' && newMode !== 'search') {
     online.close();
     online = null;
@@ -102,7 +103,7 @@ async function choose(name) {
     let uci = from + name;
     if (letter.toLowerCase() === 'p' && '18'.includes(name[1])) {
       const piece = await askPromotion();
-      if (!piece || here !== visit) return;
+      if (!piece || here !== visit || !myTurn()) return;
       uci += piece;
     }
     select(null);
@@ -127,6 +128,7 @@ function play(uci) {
   run(async () => {
     const reply = await ask('move', { uci });
     if (here !== visit) return;
+    setClock(reply.state?.clock);
     if (mode === 'tutorial') return lessonMoved(reply);
     // Let the bot start thinking while the move is still being acted out.
     const answer = reply.state?.over ? null : ask('bot');
@@ -139,7 +141,10 @@ function play(uci) {
 async function botMoves(answer, here = visit) {
   busy = true;
   const reply = await answer;
-  if (here === visit) await perform(reply);
+  if (here !== visit) return;
+  setClock(reply.state.clock);
+  await perform(reply);
+  if (here === visit) await startMyClock();
 }
 
 // Act out a move, then bring the panel up to date.
@@ -157,7 +162,66 @@ async function perform({ event, state: after }) {
   busy = false;
   refresh();
   if (state.check) board.mark('check', [state.check]);
+  if (state.over && $('promotion').open) $('promotion').close();
   if (state.over) await board.finale(state.status === 'checkmate' ? state.winner : null);
+}
+
+// ---------- the clock ----------
+// Python keeps the real time (engine/clock.py). This only counts down between
+// the readings it sends: { w, b, turn, running, free }.
+
+let clock = null, warned = false;
+
+function setClock(reading) {
+  $('clocks').hidden = !reading;
+  if (!reading) warned = false;
+  clock = reading ? { ...reading, read: performance.now() } : null;
+  showClock();
+}
+
+function timeLeft(side) {
+  if (!clock.running || side !== clock.turn) return clock[side];
+  return Math.max(0, clock[side] - Math.max(0, (performance.now() - clock.read) / 1000 - clock.free));
+}
+
+function clockText(seconds) {
+  if (seconds < 10) return `0:0${(Math.floor(seconds * 10) / 10).toFixed(1)}`;
+  const s = Math.ceil(seconds), two = n => String(n).padStart(2, '0');
+  return s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+}
+
+function showClock() {
+  if (!clock) return;
+  for (const [id, side] of [['my-clock', mySide], ['their-clock', mySide === 'w' ? 'b' : 'w']]) {
+    const left = timeLeft(side), mine = clock.turn === side && !state?.over;
+    $(id).lastElementChild.textContent = clockText(left);
+    $(id).className = !mine ? '' : left < 30 ? 'low' : 'running';
+  }
+  const left = timeLeft(clock.turn);
+  if (left < 60 && clock.turn === mySide && clock.running && !warned) {
+    warned = true;
+    say('You have less than a minute left.');
+  }
+  // Online, the server calls time. Against a bot, ask Python to.
+  if (left === 0 && clock.running && mode === 'bot' && !busy) callTime();
+}
+setInterval(showClock, 100);
+
+function callTime() {
+  busy = true;
+  const here = visit;
+  run(async () => {
+    const reply = await ask('flag');
+    if (here !== visit) return;
+    setClock(reply.state.clock);
+    await perform(reply);
+  });
+}
+
+async function startMyClock() {
+  if (!clock || state.over) return;
+  const here = visit, turns = state.history.length, reply = await ask('ready');
+  if (here === visit && state.history.length === turns && !busy) setClock(reply.state.clock);
 }
 
 // ---------- the panel during a game ----------
@@ -166,6 +230,7 @@ const REASONS = {
   'stalemate': 'Stalemate. No legal move is left, so it is a draw.',
   'fifty-move rule': 'A draw: fifty moves without a capture or a pawn move.',
   'threefold repetition': 'A draw: the same position came up three times.',
+  'time': 'Time ran out, but a king by himself cannot win, so it is a draw.',
   'insufficient material': 'A draw: neither army has enough left to give checkmate.',
 };
 
@@ -176,6 +241,7 @@ function refresh() {
   if (!over) line = (turn === mySide ? 'Your move' : 'Your opponent is thinking') + (check ? '. Check!' : '');
   else if (status === 'checkmate') line = winner === mySide ? 'Checkmate. You win.' : 'Checkmate. You lose.';
   else if (status === 'resignation') line = winner === mySide ? 'Your opponent gave up. You win.' : 'You resigned.';
+  else if (status === 'time' && winner) line = winner === mySide ? 'Your opponent ran out of time. You win.' : 'You ran out of time. You lose.';
   else line = REASONS[status];
   $('status').textContent = line;
   if (over) say(line);
@@ -199,7 +265,7 @@ function refresh() {
 
   $('hint').hidden = $('undo').hidden = mode === 'online';
   $('hint').disabled = !myTurn();
-  $('undo').disabled = busy || history.length < (mySide === 'w' ? 2 : 3);
+  $('undo').disabled = busy || status === 'time' || history.length < (mySide === 'w' ? 2 : 3);
   $('resign').disabled = over;
   $('again').hidden = $('leave').hidden = !over;
 }
@@ -224,6 +290,7 @@ $('undo').onclick = () => run(async () => {
   const reply = await ask('undo', { count });
   if (here !== visit) return;
   state = reply.state;
+  setClock(state.clock);
   selected = null;
   busy = false;
   board.setPosition(state.fen);
@@ -248,6 +315,7 @@ $('resign').onclick = () => {
   run(async () => {
     const reply = await ask('resign', { side: mySide });
     if (here !== visit) return;
+    setClock(reply.state.clock);
     board.setPosition(reply.state.fen);
     await perform(reply);
   });
@@ -273,9 +341,11 @@ function startBot(chosen, note = '') {
     const reply = await ask('new', { level });
     if (here !== visit) return;
     state = reply.state;
+    setClock(state.clock);
     refresh();
     if (note) $('status').textContent = `${note} ${$('status').textContent}.`;
     if (mySide === 'b') await botMoves(ask('bot'));
+    else await startMyClock();
   });
 }
 
@@ -294,6 +364,7 @@ const handlers = {
     mySide = message.side;
     state = message.state;
     show('game');
+    setClock(state.clock);
     $('opponent').textContent = message.opponent;
     board.setPosition(state.fen);
     board.look(mySide);
@@ -302,9 +373,10 @@ const handlers = {
     sfx.chime();
   },
   waiting() { if (mode === 'search') $('search-note').textContent = 'Connected. You will be seated as soon as someone else joins.'; },
-  update(message) { queue(message); },
+  update(message) { setClock(message.state.clock); queue(message); },
   refused(message) {
     state = message.state;
+    setClock(state.clock);
     busy = false;
     board.setPosition(state.fen);
     refresh();

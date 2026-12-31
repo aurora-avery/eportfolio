@@ -86,3 +86,21 @@ def test_junk_is_ignored(client):
         assert a.receive_json()["type"] == "gone"
         a.send_json({"type": "find"})
         assert a.receive_json()["type"] == "waiting"
+
+
+def test_running_out_of_time_loses(client, monkeypatch):
+    monkeypatch.setattr(srv, "GAME_TIME", 0.5)
+    monkeypatch.setattr(srv, "SHOW_MOVE", 0)
+    with client.websocket_connect("/ws") as a, client.websocket_connect("/ws") as b:
+        (white, start), (black, _) = pair(a, b)
+        assert start["state"]["clock"]["w"] <= 0.5
+        white.send_json({"type": "move", "uci": "e2e4"})
+        for ws in (white, black):
+            assert ws.receive_json()["state"]["clock"]["turn"] == "b"
+            end = ws.receive_json()["state"]
+            assert (end["status"], end["winner"]) == ("time", "w")
+        assert not srv.by_token
+
+
+def test_ten_minutes_each_by_default():
+    assert srv.GAME_TIME == 600

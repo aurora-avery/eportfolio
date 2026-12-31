@@ -56,6 +56,11 @@ button.main + button { width: 100%; margin-top: 8px; }
 .lessons button:last-child { grid-column: 1 / -1; }
 
 #countdown { font: 700 84px/1 "Grenze Gotisch", Grenze, serif; font-variant-numeric: tabular-nums; margin: 8px 0 12px; }
+#clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+#clocks p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 6px 10px; background: var(--cloth-deep); border-radius: 3px; color: var(--bone-dim); font-size: 16px; }
+#clocks b { font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#clocks p.running { background: var(--bone); color: var(--cloth-deep); }
+#clocks p.low { background: #c8322f; color: #fff; }
 #status { font-size: 21px; min-height: 1.4em; }
 #taken { font: 24px/1.1 "Segoe UI Symbol", "Noto Sans Symbols 2", serif; letter-spacing: 1px; min-height: 27px; color: var(--bone-dim); }
 #moves { list-style: none; margin: 0 0 14px; padding: 10px 12px; background: var(--cloth-deep); border-radius: 3px; height: min(36vh, 300px); overflow-y: auto; font-variant-numeric: tabular-nums; }
@@ -101,6 +106,9 @@ dialog h2 { margin-top: 0; }
   h2.big { font-size: 30px; margin-bottom: 4px; }
   #tools { top: 8px; right: 8px; }
   #tools button { font-size: 15px; padding: 8px 9px; }
+  #clocks { margin-bottom: 6px; }
+  #clocks p { padding: 3px 10px; }
+  #clocks b { font-size: 21px; }
   #status { margin-bottom: 4px; }
   #moves { height: 86px; margin-bottom: 8px; }
 }

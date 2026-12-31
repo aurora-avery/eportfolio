@@ -1,6 +1,6 @@
 // Starts Python in the browser and loads the engine/ folder into it.
 // Brython translates Python to JavaScript, so there is nothing to install.
-const FILES = ['__init__', 'board', 'bot', 'game', 'lessons', 'bridge'];
+const FILES = ['__init__', 'board', 'bot', 'clock', 'game', 'lessons', 'bridge'];
 
 async function bootPython(root, loadScript) {
   const sources = Promise.all(FILES.map(async name => {
