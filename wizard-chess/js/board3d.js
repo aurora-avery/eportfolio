@@ -1,8 +1,10 @@
 // The chamber, the board and the pieces on it.
 import * as THREE from 'three';
+import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { Brazier } from './brazier.js';
-import { Chamber } from './chamber.js';
+import { reflectionsOf } from './armour.js';
+import { Chamber, SHARP, repeating } from './chamber.js';
 import { STONE, boardTextures, makePiece } from './pieces.js';
 import { Effects, dotTexture } from './effects.js';
 import { castleRook, ease, moveTo, rise, salute, strike, surrender } from './animations.js';
@@ -26,6 +28,24 @@ export function readFen(fen) {
     }
   });
   return pieces;
+}
+
+// One square of the board with its top edge cut at a slant, so it catches the light.
+function tile(x, z) {
+  const w = 0.4925, cut = 0.016, low = -0.3, inner = w - cut;
+  const loops = [[w, low], [w, -cut], [inner, 0]].map(([r, y]) => [[-r, y, r], [r, y, r], [r, y, -r], [-r, y, -r]]);
+  const p = [], quad = (a, b, c, d) => p.push(...a, ...b, ...c, ...a, ...c, ...d);
+  for (const [below, above] of [[loops[0], loops[1]], [loops[1], loops[2]]]) for (let i = 0; i < 4; i++) quad(below[i], below[(i + 1) % 4], above[(i + 1) % 4], above[i]);
+  quad(...loops[2]);
+  const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  g.computeVertexNormals();
+  const u = Math.random(), v = Math.random(), turn = Math.floor(Math.random() * 4) * Math.PI / 2, part = 0.42, uv = [];
+  for (let i = 0; i < p.length; i += 3) {
+    const a = p[i] + p[i + 1] * 0.7, b = p[i + 2] + p[i + 1] * 0.7;
+    uv.push(u + (a * Math.cos(turn) - b * Math.sin(turn)) * part, v + (a * Math.sin(turn) + b * Math.cos(turn)) * part);
+  }
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return g.translate(x, 0, z);
 }
 
 export class Board3D {
@@ -66,6 +86,7 @@ export class Board3D {
     });
     this.controls.target.set(0, 0.2, 0);
 
+    this.reflections = reflectionsOf(this.renderer); // what polished steel and marble mirror
     this.buildChamber();
     this.buildBoard();
     this.fx = new Effects(this.scene, STONE);
@@ -92,7 +113,7 @@ export class Board3D {
     Object.assign(moon.shadow.camera, { left: -6.5, right: 6.5, top: 6.5, bottom: -6.5, near: 2, far: 24 });
     s.add(moon);
 
-    this.chamber = new Chamber();
+    this.chamber = new Chamber(this.reflections);
     s.add(this.chamber.group);
 
     this.braziers = [[-6.4, -6.4], [6.4, -6.4], [-6.4, 6.4], [6.4, 6.4]].map(([x, z], i) => new Brazier(x, z, i, this.chamber.stone));
@@ -105,40 +126,64 @@ export class Board3D {
   }
 
   buildBoard() {
-    const tile = new THREE.BoxGeometry(0.985, 0.3, 0.985);
-    const pale = new THREE.MeshStandardMaterial({ map: boardTextures.light, color: '#d5cdc0', roughness: 0.6 });
-    const deep = new THREE.MeshStandardMaterial({ map: boardTextures.dark, color: '#a59fae', roughness: 0.45 });
+    // Polished marble. Every square is cut from a different part of the slab, as real tiles are.
+    const marble = (name, stand, color) => {
+      const material = new THREE.MeshStandardMaterial({ map: stand, color, roughness: 0.2, envMap: this.reflections, envMapIntensity: 0.9 });
+      loader.load(new URL(`../textures/${name}-marble-${name === 'rim' ? 1024 : SHARP}.webp`, import.meta.url).href, map => {
+        Object.assign(material, { map: repeating(map, 1, true), needsUpdate: true });
+        material.color.set('#ffffff');
+      });
+      return material;
+    };
+    const loader = new THREE.TextureLoader();
+    const slabs = [[], []];
     for (let file = 0; file < 8; file++) {
       for (let rank = 0; rank < 8; rank++) {
-        const mesh = new THREE.Mesh(tile, (file + rank) % 2 ? pale : deep);
-        mesh.position.copy(point(nameAt(file, rank))).setY(-0.15);
-        mesh.receiveShadow = true;
-        this.scene.add(mesh);
+        const { x, z } = point(nameAt(file, rank));
+        slabs[(file + rank) % 2].push(tile(x, z));
       }
     }
-    // A stone rim with the coordinates cut into it.
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1024;
-    const c = canvas.getContext('2d'), unit = 1024 / 9.2;
-    c.fillStyle = '#3b3742';
-    c.fillRect(0, 0, 1024, 1024);
-    c.fillStyle = '#c9bda6';
-    c.font = '600 40px "Grenze Gotisch", Georgia, serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    for (let i = 0; i < 8; i++) {
-      const along = (1.1 + i) * unit;
-      for (const edge of [0.3, 8.9]) {
-        c.fillText('abcdefgh'[i], along, edge * unit);
-        c.fillText(8 - i, edge * unit, along);
-      }
-    }
-    const face = new THREE.CanvasTexture(canvas);
+    [marble('black', boardTextures.dark, '#a59fae'), marble('pale', boardTextures.light, '#d5cdc0')].forEach((material, i) => {
+      const mesh = new THREE.Mesh(mergeGeometries(slabs[i]), material);
+      mesh.receiveShadow = true;
+      this.scene.add(mesh);
+    });
+    // A black marble rim with a gold line and gold letters let into it.
+    const size = 2048, canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const c = canvas.getContext('2d'), unit = size / 9.2, face = new THREE.CanvasTexture(canvas);
     face.colorSpace = THREE.SRGBColorSpace;
     face.anisotropy = 8;
-    const side = new THREE.MeshStandardMaterial({ map: boardTextures.dark, color: '#8f8b9c', roughness: 0.8 });
-    const rim = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.48, 9.2),
-      [side, side, new THREE.MeshStandardMaterial({ map: face, roughness: 0.8 }), side, side, side]);
+    const engrave = stone => {
+      c.fillStyle = '#26232b';
+      c.fillRect(0, 0, size, size);
+      if (stone) for (const x of [0, 1]) for (const y of [0, 1]) c.drawImage(stone, x * size / 2, y * size / 2, size / 2, size / 2);
+      c.strokeStyle = '#a9854a';
+      for (const [inset, wide] of [[0.075, 5], [0.525, 9]]) {
+        c.lineWidth = wide;
+        c.strokeRect(inset * unit, inset * unit, size - 2 * inset * unit, size - 2 * inset * unit);
+      }
+      c.fillStyle = '#e3c88e';
+      c.font = '600 76px "Grenze Gotisch", Georgia, serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      for (let i = 0; i < 8; i++) {
+        const along = (1.1 + i) * unit;
+        for (const edge of [0.3, 8.9]) {
+          c.fillText('abcdefgh'[i], along, edge * unit);
+          c.fillText(8 - i, edge * unit, along);
+        }
+      }
+      face.needsUpdate = true;
+    };
+    engrave();
+    const side = marble('rim', boardTextures.dark, '#8f8b9c');
+    const top = new THREE.MeshStandardMaterial({ map: face, roughness: 0.25, envMap: this.reflections, envMapIntensity: 0.9 });
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.48, 9.2), [side, side, top, side, side, side]);
+    loader.load(new URL('../textures/rim-marble-1024.webp', import.meta.url).href, async map => {
+      await document.fonts.load('600 76px "Grenze Gotisch"').catch(() => {});
+      engrave(map.image);
+    });
     rim.position.y = -0.26;
     rim.receiveShadow = true;
     this.scene.add(rim);

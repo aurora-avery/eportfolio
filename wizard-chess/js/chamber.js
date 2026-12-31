@@ -4,9 +4,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { dotTexture } from './effects.js';
+import { metals, suitOfArmour } from './armour.js';
+import { crest } from './crest.js';
 import { grain, shapes } from './pieces.js';
 
-const { box, tube, ring, ball, spike, bone, place, flesh, turned, leg, helm, pauldron } = shapes;
+const { box, tube, ring, ball, spike, bone, place, turned } = shapes;
 const { PI, sin, cos } = Math;
 export const FLOOR = -0.5;
 const HALF = 10.5, HIGH = 7.5; // from the middle of the board to each wall, and floor to vault
@@ -14,7 +16,7 @@ const HALF = 10.5, HIGH = 7.5; // from the middle of the board to each wall, and
 // ---------- textures ----------
 
 // Twice as sharp on a computer as on a phone, which has less memory to spare.
-const SHARP = Math.min(screen.width, screen.height) < 700 ? 1024 : 2048;
+export const SHARP = Math.min(screen.width, screen.height) < 700 ? 1024 : 2048;
 
 const canvasOf = size => {
   const canvas = document.createElement('canvas');
@@ -41,7 +43,7 @@ function cloud(octaves) {
 const stains = cloud([[5, 1], [13, 0.6], [37, 0.35]]);
 const chips = cloud([[20, 0.6], [51, 0.7], [128, 0.6], [256, 0.5], [512, 0.4]]);
 
-function repeating(texture, across, color) {
+export function repeating(texture, across, color) {
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.repeat.set(1 / across, 1 / across); // `across` is how many units one tile covers
   texture.anisotropy = 8;
@@ -181,24 +183,6 @@ const corner = () => [box(1.5, 0.35, 1.5, 0, 0.175, 0), turned([[0.68, 0], [0.7,
 
 // ---------- what stands along the walls ----------
 
-function suitOfArmour() {
-  const head = helm(1.42, 0.01, 0.1);
-  const arm = side => [bone([side * 0.2, 1.22, 0], [side * 0.27, 0.98, -0.02], 0.055, 0.045), ball(0.055, side * 0.27, 0.98, -0.02),
-    bone([side * 0.27, 0.98, -0.02], [side * 0.24, 0.76, 0.08], 0.05, 0.036), ball(0.048, side * 0.24, 0.75, 0.085)];
-  return [...leg([0.085, 0.72, 0], [0.1, 0.4, 0.04], [0.11, 0, 0], 0.062), ...leg([-0.085, 0.72, 0], [-0.1, 0.4, 0.04], [-0.11, 0, 0], 0.062),
-    flesh([[0, 0.72, 0, 0.13, 0.1], [0, 0.86, 0, 0.115, 0.09], [0, 1.05, 0.015, 0.17, 0.135], [0, 1.2, 0, 0.165, 0.1], [0, 1.31, 0, 0.06, 0.055]], 12),
-    turned([[0.13, 0.12], [0.2, 0], [0.18, 0]], 0, 0.7, 0), ...arm(1), ...arm(-1), ...pauldron(0.2, 1.22, 0, 0.1), ...pauldron(-0.2, 1.22, 0, 0.1),
-    ...head.stone, ...head.trim, tube(0.016, 0.016, 1.9, -0.24, 0.95, 0.1), spike(0.035, 0.24, -0.24, 2.0, 0.1), box(0.02, 0.2, 0.17, -0.24, 1.75, 0.19)]
-    .map(g => g.scale(1.45, 1.45, 1.45));
-}
-
-// An empty picture frame leaning on the wall. x, how far out its foot is, size, turn.
-function frame(x, out, w, h, turn = 0, y = 0.33) {
-  const t = 0.09, parts = [box(w, t, 0.07, 0, t / 2, 0), box(w, t, 0.07, 0, h - t / 2, 0), box(t, h, 0.07, -w / 2 + t / 2, h / 2, 0), box(t, h, 0.07, w / 2 - t / 2, h / 2, 0),
-    box(w - 0.1, 0.03, 0.1, 0, t + 0.02, 0), box(w - 0.1, 0.03, 0.1, 0, h - t - 0.02, 0)];
-  return parts.map(g => place(place(g, 0, 0, 0, -0.2), x, y, out, 0, turn));
-}
-
 const globe = (x, z, y = 0.33) => ({
   wood: [ball(0.46, x, y + 1.72, z)],
   iron: [ring(0.55, 0.022, x, y + 1.72, z, 0, 0.5, 0.35), ring(0.52, 0.018, x, y + 1.72, z, PI / 2), tube(0.02, 0.02, 1.25, x, y + 1.72, z, 0, 0, 0.35), tube(0.03, 0.03, 0.75, x, y + 0.85, z),
@@ -215,46 +199,38 @@ function candles(x, z, y = 0.33) {
   return { wax, flame };
 }
 
-// Four different arrangements, one for each wall.
+// The stone block a suit of armour stands on, 0.62 high.
+const pedestal = x => [box(1.12, 0.14, 1.0, x, 0.4, 0.74), box(1.02, 0.06, 0.9, x, 0.5, 0.74), box(0.9, 0.26, 0.78, x, 0.66, 0.74), box(1.0, 0.05, 0.88, x, 0.81, 0.74), box(1.08, 0.12, 0.96, x, 0.89, 0.74)];
+const GUARDS = [ // for each wall: how far along, which way turned, holding what
+  [[-4.35, 0.16, 'sword'], [4.35, -0.16, 'sword'], [8.75, -0.4, 'halberd'], [-8.75, 0.4, 'halberd']],
+  [[-4.35, 0.16, 'halberd']],
+  [[4.35, -0.16, 'sword'], [-4.35, 0.16, 'sword']],
+  [[4.35, -0.16, 'halberd']],
+];
+
+// What else stands along each wall.
 function furniture(which) {
-  const iron = [], wood = [], gilt = [], wax = [], flame = [], lit = [[-3.35, 0.95], [3.35, 0.95], [which % 2 ? -7.9 : 7.7, 1.0]];
+  const iron = [], wood = [], wax = [], flame = [], dressed = GUARDS[which].flatMap(([x]) => pedestal(x));
+  const lit = [[-3.35, 0.95], [3.35, 0.95], [which % 2 ? -7.7 : 7.7, 1.0]];
   for (const [x, z] of lit) {
     const some = candles(x, z);
     wax.push(...some.wax);
     flame.push(...some.flame);
   }
-  const suit = (x, turn) => {
-    wood.push(box(0.95, 0.16, 0.8, x, 0.41, 0.72), box(0.82, 0.08, 0.68, x, 0.53, 0.72));
-    iron.push(...suitOfArmour().map(g => place(g, x, 0.57, 0.72, 0, turn)));
-  };
-  if (which === 0) {
-    suit(-4.35, 0.2);
-    suit(4.35, -0.2);
-    gilt.push(...frame(8.75, 0.62, 1.25, 2.2, -0.1), ...frame(-9.1, 0.6, 1.1, 1.7, 0.12));
-    wood.push(...frame(8.1, 1.0, 1.0, 1.35, 0.15), ...frame(-8.45, 0.95, 0.85, 1.1, -0.2));
-  } else if (which === 1) {
-    const g = globe(4.7, 0.8);
-    wood.push(...g.wood, ...frame(-4.2, 0.75, 1.3, 1.9, 0.1));
+  if (which % 2) {
+    const g = globe(which === 1 ? 4.7 : -4.6, 0.8);
+    wood.push(...g.wood);
     iron.push(...g.iron);
-    gilt.push(...frame(-5.0, 1.05, 0.9, 1.25, 0.25));
-    suit(8.9, -0.35);
-  } else if (which === 2) {
-    suit(4.5, 0);
-    const g = globe(-4.6, 0.8);
-    wood.push(...g.wood, ...frame(8.9, 0.7, 1.2, 1.6));
-    iron.push(...g.iron);
-  } else {
-    suit(-8.9, 0.35);
-    gilt.push(...frame(4.3, 0.65, 1.4, 2.1, -0.08), ...frame(-4.4, 0.65, 1.2, 1.7, 0.1));
-    wood.push(...frame(5.1, 1.0, 0.9, 1.2, -0.25));
   }
-  return { lit, parts: { iron, wood, gilt, wax, flame } };
+  return { lit, parts: { iron, wood, dressed, wax, flame } };
 }
 
 // ---------- putting it together ----------
 
+const spot = new THREE.Vector3();
+
 export class Chamber {
-  constructor() {
+  constructor(reflections) {
     this.group = new THREE.Group();
     this.group.position.y = FLOOR;
     const stuff = {
@@ -265,7 +241,6 @@ export class Chamber {
       flame: new THREE.MeshBasicMaterial({ color: '#ffb84a', fog: false }),
       iron: new THREE.MeshStandardMaterial({ color: '#6f7a86', roughness: 0.38, metalness: 0.3 }),
       wood: new THREE.MeshStandardMaterial({ color: '#5c4a33', roughness: 0.75 }),
-      gilt: new THREE.MeshStandardMaterial({ color: '#b08a45', roughness: 0.5, metalness: 0.35 }),
     };
     this.stone = stuff.dressed.clone(); // for the torches, lifted a little where their own fire cannot reach
     Object.assign(this.stone, { emissiveMap: this.stone.map, emissiveIntensity: 0.16 });
@@ -278,6 +253,18 @@ export class Chamber {
 
     const mesh = (list, name) => new THREE.Mesh(mergeGeometries(list.map(grain)), stuff[name]);
     const fabric = Object.entries(wall()).map(([name, list]) => [mergeGeometries(list.map(grain)), stuff[name]]);
+    const metal = metals(reflections), arms = crest(), suits = { sword: suitOfArmour('sword', 0.34), halberd: suitOfArmour('halberd', 0.34) };
+    this.guards = [];
+    this.fine = {};
+    const guard = ([x, turn, weapon]) => {
+      const suit = new THREE.Group(), meshes = {};
+      for (const [name, geometry] of Object.entries(suits[weapon])) suit.add(meshes[name] = new THREE.Mesh(geometry, metal[name]));
+      this.guards.push({ suit, meshes, weapon, plain: suits[weapon], near: false });
+      suit.position.set(x, 0.95, 0.72);
+      suit.rotation.y = turn;
+      suit.scale.setScalar(1.3);
+      return suit;
+    };
     const pane = new THREE.MeshBasicMaterial({ map: lakeWindow(), fog: false });
     const glow = (color, opacity) => new THREE.SpriteMaterial({ map: dotTexture, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const candleGlow = glow('#ff9a3c', 0.55), lakeGlow = glow('#3f9c86', 0.16), farGlow = glow('#3f9c86', 0.34);
@@ -295,6 +282,13 @@ export class Chamber {
       fabric.forEach(([geometry, stone]) => side.add(new THREE.Mesh(geometry, stone)));
       const { lit, parts } = furniture(i);
       for (const [name, list] of Object.entries(parts)) if (list.length) side.add(mesh(list, name));
+      side.add(...GUARDS[i].map(guard));
+      for (const [geometry, material] of [[arms.bronze, metal.bronze], [arms.gold, metal.brass]]) {
+        const shield = new THREE.Mesh(geometry, material);
+        shield.position.set(0, 6.12, 0.42);
+        shield.scale.setScalar(0.8);
+        side.add(shield);
+      }
       for (const [x, z] of lit) side.add(shine(candleGlow, 1.9, x, 0.75, z));
       side.add(shine(farGlow, 6, 0, 1.8, -3.2)); // something is alight down the passage
       for (const x of WINDOWS) {
@@ -327,6 +321,14 @@ export class Chamber {
 
   // Whatever would stand between the camera and the board steps aside.
   update(eye) {
+    // Someone who comes close to a suit of armour gets to see every rivet and rolled edge.
+    for (const guard of this.guards) {
+      const near = guard.suit.getWorldPosition(spot).distanceTo(eye) < (guard.near ? 9 : 8);
+      if (near === guard.near) continue;
+      guard.near = near;
+      const from = near ? this.fine[guard.weapon] ??= suitOfArmour(guard.weapon) : guard.plain;
+      for (const name in guard.meshes) guard.meshes[name].geometry = from[name];
+    }
     const near = HALF - 1.8;
     const out = [eye.z < -near, eye.x < -near, eye.z > near, eye.x > near];
     this.walls.forEach((side, i) => { side.visible = !out[i]; });

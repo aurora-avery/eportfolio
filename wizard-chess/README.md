@@ -28,6 +28,7 @@ in two browser windows and press "Find an opponent" in both.
 | `js/pieces.js` | Carves the 3D figures: crouching pawns, riders, tower guards and the rest |
 | `js/animations.js` | How each kind of piece walks and fights |
 | `js/chamber.js`, `js/brazier.js` | The castle dungeon, and its four torch pillars |
+| `js/armour.js`, `js/crest.js` | The suits of armour on guard, and the coat of arms over each gate |
 | `js/music.js` | The background music, composed as it plays |
 | `js/board3d.js`, `js/effects.js`, `js/sound.js` | The board and camera, rubble and dust, sounds |
 | `js/main.js` | Menus and game flow |
@@ -59,7 +60,8 @@ They compare the rules with published move counts and with the python-chess
 library, solve every tutorial exercise, and play matches through the server.
 
 The stone in `textures/` is by [Poly Haven](https://polyhaven.com) (Medieval Blocks 03 and
-Large Grey Tiles). The recordings in `sounds/` are mixed from packs on
+Large Grey Tiles) and the marble by [ambientCG](https://ambientcg.com) (Marble 006, 014 and
+016). The recordings in `sounds/` are mixed from packs on
 [OpenGameArt](https://opengameart.org): 20 Sword Sound Effects by StarNinjas, 80 CC0 RPG SFX,
 100 CC0 SFX #2, 75 CC0 breaking/falling/hit SFX, Horse Trotting, Dull Explosion, Chunky
 Explosion, Catching Fire and Flare Ignition. All of it is CC0, free for any use.
