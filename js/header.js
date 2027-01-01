@@ -25,6 +25,7 @@ window.SITE_HEADER = `
         <a href="menu/reports/">Restaurant Menu Reports</a>
         <a href="budget.html">Budget Tracker</a>
         <a href="wizard-chess/">Wizard's Chess</a>
+        <a href="https://tennis-predictor-app.streamlit.app/" target="_blank" rel="noopener">Tennis Match Predictor</a>
       </div>
     </li>
 
